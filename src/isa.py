@@ -1,6 +1,7 @@
 """Система команд и бинарное представление программы."""
 
 from enum import IntEnum
+from pathlib import Path
 
 
 class Opcode(IntEnum):
@@ -135,12 +136,10 @@ def to_bytes(words: list[int]) -> bytes:
 
 def from_bytes(data: bytes) -> list[int]:
     """Читает 32-битные слова из байтов little-endian."""
-    assert len(data) % 4 == 0
+    if len(data) % 4:
+        raise ValueError("binary data length must be divisible by 4")
 
-    return [
-        int.from_bytes(data[offset : offset + 4], byteorder="little")
-        for offset in range(0, len(data), 4)
-    ]
+    return [int.from_bytes(data[offset : offset + 4], byteorder="little") for offset in range(0, len(data), 4)]
 
 
 def write_code(path: str, code: list[int], vector_count: int) -> None:
@@ -157,10 +156,12 @@ def read_code(path: str) -> tuple[list[int], int]:
     with open(path, "rb") as file:
         words = from_bytes(file.read())
 
-    assert words
+    if not words:
+        raise ValueError("program file has no vector-count header")
     vector_count = words[0]
     code = words[1:]
-    assert 1 <= vector_count <= len(code)
+    if not 1 <= vector_count <= len(code):
+        raise ValueError("invalid vector table size")
 
     return code, vector_count
 
@@ -174,16 +175,31 @@ def write_data(path: str, data: list[int]) -> None:
         file.write(to_bytes(words))
 
 
+def write_data_listing(path: str, data: list[int]) -> None:
+    """Записывает адреса и значения начальных слов памяти данных."""
+    lines: list[str] = []
+    for index, value in enumerate(data):
+        word = value & 0xFFFFFFFF
+        suffix = ""
+        if word == 0:
+            suffix = " - '\\0'"
+        elif 32 <= word < 127:
+            suffix = f" - {chr(word)!r}"
+        lines.append(f"{index * 4:04X} - {word:08X}{suffix}\n")
+    Path(path).write_text("".join(lines), encoding="utf-8")
+
+
 def read_data(path: str) -> list[int]:
     """Читает начальные слова памяти данных без заголовка."""
     with open(path, "rb") as file:
         data = file.read()
 
-    assert len(data) < DATA_MEMORY_SIZE
+    if len(data) > DATA_MEMORY_SIZE:
+        raise ValueError("data image exceeds data memory")
     return from_bytes(data)
 
 
-def to_mnemonic(word: int) -> str:
+def to_mnemonic(word: int, labels: dict[int, str] | None = None) -> str:
     """Возвращает текстовое представление инструкции."""
     instruction = decode(word)
     opcode = Opcode(instruction["opcode"])
@@ -207,15 +223,20 @@ def to_mnemonic(word: int) -> str:
         return f"{name} r{rd}, r{rs1}, {imm}"
 
     if opcode in {Opcode.JMP, Opcode.CALL}:
-        return f"{name} {instruction['address']}"
+        address = instruction["address"]
+        target = labels.get(address, str(address)) if labels else str(address)
+        return f"{name} {target}"
 
     return name
 
 
-def write_listing(path: str, code: list[int]) -> None:
+def write_listing(path: str, code: list[int], labels: dict[int, str] | None = None) -> None:
     """Записывает адреса, машинные слова и мнемоники инструкций."""
     with open(path, "w", encoding="utf-8") as file:
-        file.writelines(
-            f"{index * 4} - {word:08X} - {to_mnemonic(word)}\n"
-            for index, word in enumerate(code)
-        )
+        lines: list[str] = []
+        for index, word in enumerate(code):
+            address = index * 4
+            if labels and address in labels:
+                lines.append(f"{labels[address]}:\n")
+            lines.append(f"{address} - {word:08X} - {to_mnemonic(word, labels)}\n")
+        file.writelines(lines)

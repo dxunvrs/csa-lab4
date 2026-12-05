@@ -41,6 +41,7 @@ class Node:
     children: list["Node"] = field(default_factory=list)
     line: int = 0
 
+
 # Отсортированы по приоритету (от меньшего к большему)
 BINARY_LEVELS = (
     (TokenKind.OR,),
@@ -48,8 +49,9 @@ BINARY_LEVELS = (
     (TokenKind.EQ, TokenKind.NE),
     (TokenKind.LT, TokenKind.LE, TokenKind.GT, TokenKind.GE),
     (TokenKind.PLUS, TokenKind.MINUS),
-    (TokenKind.STAR, TokenKind.SLASH, TokenKind.PERCENT)
+    (TokenKind.STAR, TokenKind.SLASH, TokenKind.PERCENT),
 )
+
 
 class Parser:
     def __init__(self, tokens: list[Token]) -> None:
@@ -94,21 +96,14 @@ class Parser:
         if self.current().kind != TokenKind.RPAREN:
             while True:
                 parameter = self.expect(TokenKind.IDENTIFIER)
-                parameters.append(
-                    Node(NodeKind.PARAMETER, parameter.text, line=parameter.line)
-                )
+                parameters.append(Node(NodeKind.PARAMETER, parameter.text, line=parameter.line))
                 if not self.match(TokenKind.COMMA):
                     break
 
         self.expect(TokenKind.RPAREN)
         body = self.parse_block("function")
 
-        return Node(
-            NodeKind.FUNCTION,
-            name,
-            [Node(NodeKind.PARAMETERS, children=parameters), body],
-            token.line
-        )
+        return Node(NodeKind.FUNCTION, name, [Node(NodeKind.PARAMETERS, children=parameters), body], token.line)
 
     def parse_handler(self) -> Node:
         token = self.expect(TokenKind.HANDLER)
@@ -146,21 +141,16 @@ class Parser:
         expression = self.parse_expresion()
 
         if self.match(TokenKind.ASSIGN):
-            assert kind == TokenKind.IDENTIFIER and expression.kind in {NodeKind.NAME, NodeKind.INDEX}, f"Line {expression.line}: invalid assignment target"
+            assert kind == TokenKind.IDENTIFIER and expression.kind in {
+                NodeKind.NAME,
+                NodeKind.INDEX,
+            }, f"Line {expression.line}: invalid assignment target"
             value = self.parse_expresion()
             self.expect(TokenKind.SEMICOLON)
-            return Node(
-                NodeKind.ASSIGNMENT,
-                children=[expression, value],
-                line=expression.line
-            )
+            return Node(NodeKind.ASSIGNMENT, children=[expression, value], line=expression.line)
 
         self.expect(TokenKind.SEMICOLON)
-        return Node(
-            NodeKind.EXPRESSION_STATEMENT,
-            children=[expression],
-            line=expression.line
-        )
+        return Node(NodeKind.EXPRESSION_STATEMENT, children=[expression], line=expression.line)
 
     def parse_variable(self, global_scope: bool) -> Node:
         token = self.expect(TokenKind.VAR)
@@ -184,14 +174,13 @@ class Parser:
         if token.kind == TokenKind.MINUS:
             self.expect(TokenKind.MINUS)
             number = self.expect(TokenKind.INTEGER)
-            return Node(
-                NodeKind.UNARY,
-                "-",
-                [Node(NodeKind.INTEGER, number.text, line=number.line)],
-                token.line
-            )
+            return Node(NodeKind.UNARY, "-", [Node(NodeKind.INTEGER, number.text, line=number.line)], token.line)
 
-        assert token.kind in {TokenKind.INTEGER, TokenKind.CHAR, TokenKind.STRING}, f"Line {token.line}: expected static global initializer"
+        assert token.kind in {
+            TokenKind.INTEGER,
+            TokenKind.CHAR,
+            TokenKind.STRING,
+        }, f"Line {token.line}: expected static global initializer"
         self.position += 1
         return Node(NodeKind(token.kind.value), token.text, line=token.line)
 
@@ -259,12 +248,12 @@ class Parser:
         if level == len(BINARY_LEVELS):
             return self.parse_unary()
 
-        left = self.parse_expresion(level+1)
+        left = self.parse_expresion(level + 1)
 
         while self.current().kind in BINARY_LEVELS[level]:
             operator = self.current()
             self.position += 1
-            right = self.parse_expresion(level+1)
+            right = self.parse_expresion(level + 1)
             left = Node(NodeKind.BINARY, operator.text, [left, right], operator.line)
 
         return left
@@ -323,9 +312,11 @@ class Parser:
 
         raise AssertionError(f"Line {token.line}: expected expression, got {token.kind}")
 
+
 def parse(source: str) -> Node:
     """Строит AST программы из исходного текста."""
     return Parser(tokenize(source)).parse_program()
+
 
 def format_ast(node: Node, depth: int = 0) -> str:
     """Возвращает читаемое дерево."""

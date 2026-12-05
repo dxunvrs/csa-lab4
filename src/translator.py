@@ -15,9 +15,10 @@ from isa import (
     encode_r,
     write_code,
     write_data,
+    write_data_listing,
     write_listing,
 )
-from parser import Node, NodeKind, parse
+from parser import Node, NodeKind, format_ast, parse
 
 WORD_BYTES = 4
 WORD_SIGN_BIT = 1 << 31
@@ -43,27 +44,13 @@ class Context(StrEnum):
     FUNCTION = "function"
     HANDLER = "handler"
 
-BINARY_OPCODES = {
-    "+": Opcode.ADD,
-    "-": Opcode.SUB,
-    "*": Opcode.MUL,
-    "/": Opcode.DIV,
-    "%": Opcode.MOD
-}
 
-BRANCH_OPCODES = {
-    "==": Opcode.BEQ,
-    "!=": Opcode.BNE,
-    "<": Opcode.BLT,
-    ">=": Opcode.BGE
-}
+BINARY_OPCODES = {"+": Opcode.ADD, "-": Opcode.SUB, "*": Opcode.MUL, "/": Opcode.DIV, "%": Opcode.MOD}
 
-LITERAL_KINDS = {
-    NodeKind.INTEGER,
-    NodeKind.CHAR,
-    NodeKind.STRING,
-    NodeKind.ARRAY
-}
+BRANCH_OPCODES = {"==": Opcode.BEQ, "!=": Opcode.BNE, "<": Opcode.BLT, ">=": Opcode.BGE}
+
+LITERAL_KINDS = {NodeKind.INTEGER, NodeKind.CHAR, NodeKind.STRING, NodeKind.ARRAY}
+
 
 @dataclass
 class Variable:
@@ -71,6 +58,7 @@ class Variable:
 
     storage: Storage
     location: int
+
 
 @dataclass
 class Frame:
@@ -82,6 +70,7 @@ class Frame:
     local_size: int = 0
     saved_registers: list[int] = field(default_factory=list)
     returns: list[int] = field(default_factory=list)
+
 
 class Translator:
     def __init__(self, source: str) -> None:
@@ -99,6 +88,8 @@ class Translator:
         self.function_addresses: dict[str, int] = {}
         self.calls: list[tuple[int, str]] = []
         self.static_values: dict[int, int] = {}
+        self.labels: dict[int, str] = {}
+        self.label_counter = 0
 
         self.frame = Frame(Context.MAIN)
         self.visible_globals: set[str] = set()
@@ -110,15 +101,9 @@ class Translator:
         self.code.append(word)
 
         if node is None:
-            self.debug[index * WORD_BYTES] = {
-                "line": 0,
-                "text": "<generated>"
-            }
+            self.debug[index * WORD_BYTES] = {"line": 0, "text": "<generated>"}
         else:
-            self.debug[index * WORD_BYTES] = {
-                "line": node.line,
-                "text": self.lines[node.line - 1]
-            }
+            self.debug[index * WORD_BYTES] = {"line": node.line, "text": self.lines[node.line - 1]}
 
         return index
 
@@ -133,19 +118,26 @@ class Translator:
     def patch_jump(self, index: int, address: int) -> None:
         self.code[index] = encode_j(Opcode.JMP, address)
 
-    def patch_branch(
-        self,
-        index: int,
-        opcode: Opcode,
-        rs1: int,
-        rd: int,
-        address: int
-    ) -> None:
+    def patch_branch(self, index: int, opcode: Opcode, rs1: int, rd: int, address: int) -> None:
         offset = address - index * WORD_BYTES
         self.code[index] = encode_i(opcode, rd, rs1, offset)
 
     def address(self) -> int:
         return len(self.code) * WORD_BYTES
+
+    def add_label(self, name: str, address: int | None = None) -> None:
+        """Добавляет подсказку для отладочного ассемблерного листинга."""
+        target = self.address() if address is None else address
+        if target in self.labels:
+            self.labels[target] = f"{self.labels[target]}|{name}"
+        else:
+            self.labels[target] = name
+
+    def new_label(self, prefix: str) -> str:
+        """Возвращает уникальную подсказку метки управляющего потока."""
+        label = f"{prefix}_{self.label_counter}"
+        self.label_counter += 1
+        return label
 
     def append_data(self, values: list[int]) -> int:
         """Добавляет слова в секцию данных и возвращает байтовый адрес."""
@@ -317,6 +309,8 @@ class Translator:
         self.generate_expression(left)
 
         branch_opcode = Opcode.BEQ if node.value == "&&" else Opcode.BNE
+        shortcut_label = self.new_label("logic_short")
+        finish_label = self.new_label("logic_end")
         shortcut = self.emit(encode_i(branch_opcode, Register.ZERO, Register.RESULT, 0), node)
 
         self.generate_expression(right)
@@ -326,8 +320,10 @@ class Translator:
         finish = self.emit(encode_j(Opcode.JMP), node)
 
         self.patch_branch(shortcut, branch_opcode, Register.RESULT, Register.ZERO, self.address())
+        self.add_label(shortcut_label)
         self.emit(encode_i(Opcode.ADDI, Register.RESULT, Register.ZERO, 0 if node.value == "&&" else 1), node)
         self.patch_jump(finish, self.address())
+        self.add_label(finish_label)
 
     def generate_binary(self, node: Node) -> None:
         if node.value in {"&&", "||"}:
@@ -352,12 +348,16 @@ class Translator:
             opcode, rs1, rd = BRANCH_OPCODES[node.value], 5, 1
 
         true_branch = self.emit(encode_i(opcode, rd, rs1, 0), node)
+        true_label = self.new_label("compare_true")
+        finish_label = self.new_label("compare_end")
         self.emit(encode_i(Opcode.ADDI, Register.RESULT, Register.ZERO, 0), node)
         finish = self.emit(encode_j(Opcode.JMP), node)
 
         self.patch_branch(true_branch, opcode, rs1, rd, self.address())
+        self.add_label(true_label)
         self.emit(encode_i(Opcode.ADDI, Register.RESULT, Register.ZERO, 1), node)
         self.patch_jump(finish, self.address())
+        self.add_label(finish_label)
 
     def generate_expression(self, node: Node) -> None:
         if node.kind in LITERAL_KINDS:
@@ -430,27 +430,36 @@ class Translator:
         elif node.kind == NodeKind.EXPRESSION_STATEMENT:
             self.generate_expression(node.children[0])
         elif node.kind == NodeKind.IF:
+            else_label = self.new_label("if_else")
+            end_label = self.new_label("if_end")
             self.generate_expression(node.children[0])
             false_branch = self.emit(encode_i(Opcode.BEQ, Register.ZERO, Register.RESULT, 0), node)
             self.generate_block(node.children[1])
             if len(node.children) == 3:
                 finish = self.emit(encode_j(Opcode.JMP), node)
                 self.patch_branch(false_branch, Opcode.BEQ, Register.RESULT, Register.ZERO, self.address())
+                self.add_label(else_label)
                 alternative = node.children[2]
                 if alternative.kind == NodeKind.IF:
                     self.generate_statement(alternative)
                 else:
                     self.generate_block(alternative)
                 self.patch_jump(finish, self.address())
+                self.add_label(end_label)
             else:
                 self.patch_branch(false_branch, Opcode.BEQ, Register.RESULT, Register.ZERO, self.address())
+                self.add_label(end_label)
         elif node.kind == NodeKind.WHILE:
+            start_label = self.new_label("while_start")
+            end_label = self.new_label("while_end")
             start = self.address()
+            self.add_label(start_label, start)
             self.generate_expression(node.children[0])
             finish = self.emit(encode_i(Opcode.BEQ, Register.ZERO, Register.RESULT, 0), node)
             self.generate_block(node.children[1])
             self.emit(encode_j(Opcode.JMP, start), node)
             self.patch_branch(finish, Opcode.BEQ, Register.RESULT, Register.ZERO, self.address())
+            self.add_label(end_label)
         elif node.kind == NodeKind.RETURN:
             if node.children:
                 self.generate_expression(node.children[0])
@@ -461,6 +470,7 @@ class Translator:
             raise ValueError(f"Line {node.line}: unsupported statement {node.kind}")
 
     def generate_function(self, node: Node) -> None:
+        self.add_label(f"function_{node.value}")
         self.function_addresses[node.value] = self.address()
         self.frame = Frame(Context.FUNCTION)
         parameters, body = node.children[0].children, node.children[1]
@@ -484,6 +494,7 @@ class Translator:
         self.generate_block(body, new_scope=False)
         self.emit(encode_i(Opcode.ADDI, Register.RESULT, Register.ZERO, 0))
         epilogue = self.address()
+        self.add_label(f"function_{node.value}_epilogue", epilogue)
         for index in self.frame.returns:
             self.patch_jump(index, epilogue)
         for register in reversed(self.frame.saved_registers):
@@ -494,11 +505,12 @@ class Translator:
         self.emit(encode_j(Opcode.RET))
 
     def generate_handler(self, number: int, node: Node) -> None:
+        self.add_label(f"handler_{number}")
         self.code[number] = encode_j(Opcode.JMP, self.address())
         self.frame = Frame(Context.HANDLER)
         body = node.children[0]
         self.allocate_locals(body)
-        registers = list(range(1, 13)) + [14, 15]
+        registers = [*range(1, 13), 14, 15]
         self.record_frame_size(len(registers) * WORD_BYTES)
         for register in registers:
             self.push(register)
@@ -515,7 +527,10 @@ class Translator:
         vector_count = self.collect_declarations()
         for _ in range(vector_count):
             self.emit(encode_j(Opcode.HALT))
+        for number in range(vector_count):
+            self.add_label("vector_start" if number == 0 else f"vector_{number}", number * WORD_BYTES)
         self.code[0] = encode_j(Opcode.JMP, self.address())
+        self.add_label("start")
         self.frame = Frame(Context.MAIN)
         for node in self.program.children:
             if node.kind not in {NodeKind.FUNCTION, NodeKind.HANDLER}:
@@ -552,7 +567,9 @@ def main() -> None:
     code, data, vector_count, debug = translator.translate()
     write_code(args.program, code, vector_count)
     write_data(args.data, data)
-    write_listing(f"{args.program}.hex", code)
+    write_data_listing(f"{args.data}.hex", data)
+    write_listing(f"{args.program}.hex", code, translator.labels)
+    Path(f"{args.program}.ast.txt").write_text(format_ast(translator.program) + "\n", encoding="utf-8")
     Path(f"{args.program}.debug.json").write_text(
         json.dumps(debug, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

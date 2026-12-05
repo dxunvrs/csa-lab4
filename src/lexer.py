@@ -50,38 +50,19 @@ class Token(NamedTuple):
     text: str
     line: int
 
-KEYWORDS = {
-    "var",
-    "fun",
-    "handler",
-    "if",
-    "else",
-    "while",
-    "return",
-    "arr",
-    "in",
-    "out"
-}
 
-DOUBLE_OPERATORS = {
-    "==",
-    "!=",
-    "<=",
-    ">=",
-    "&&",
-    "||"
-}
+class LexerError(ValueError):
+    """Некорректный символ или литерал исходной программы."""
+
+
+KEYWORDS = {"var", "fun", "handler", "if", "else", "while", "return", "arr", "in", "out"}
+
+DOUBLE_OPERATORS = {"==", "!=", "<=", ">=", "&&", "||"}
 
 SINGLE_OPERATORS = set("+-*/%!=<>(){}[],;")
 
-ESCAPES = {
-    "n": "\n",
-    "t": "\t",
-    "0": "\0",
-    "\\": "\\",
-    '"': '"',
-    "'": "'"
-}
+ESCAPES = {"n": "\n", "t": "\t", "0": "\0", "\\": "\\", '"': '"', "'": "'"}
+
 
 def is_letter(char: str) -> bool:
     """Проверяет, является ли символ латинской буквой."""
@@ -92,36 +73,42 @@ def is_digit(char: str) -> bool:
     """Проверяет, является ли символ десятичной цифрой."""
     return "0" <= char <= "9"
 
+
 def read_literal(source: str, start: int) -> tuple[str, int]:
     """Читает литерал и возвращает его значение и следующую позицию."""
     quote = source[start]
     position = start + 1
-    value = []
+    value: list[str] = []
 
     while position < len(source):
         char = source[position]
 
         if char == quote:
             text = "".join(value)
-            if quote == "'":
-                assert len(text) == 1, "Character literal must contain one character"
+            if quote == "'" and len(text) != 1:
+                raise LexerError("character literal must contain one character")
             return text, position + 1
 
-        assert char not in "\r\n", "Newline inside literal"
-        assert ord(char) < 128, "Non-ASCII character inside literal"
+        if char in "\r\n":
+            raise LexerError("newline inside literal")
+        if not char.isascii():
+            raise LexerError("non-ASCII character inside literal")
 
         if char == "\\":
             position += 1
-            assert position < len(source), "Unfinished escape sequence"
+            if position >= len(source):
+                raise LexerError("unfinished escape sequence")
             char = source[position]
-            assert char in ESCAPES, "Unknown escape sequence"
+            if char not in ESCAPES:
+                raise LexerError("unknown escape sequence")
             value.append(ESCAPES[char])
         else:
             value.append(char)
 
         position += 1
 
-    raise AssertionError("Unterminated literal")
+    raise LexerError("unterminated literal")
+
 
 def tokenize(source: str) -> list[Token]:
     """Разбивает исходный код на токены."""
@@ -169,7 +156,7 @@ def tokenize(source: str) -> list[Token]:
             tokens.append(Token(kind, text, line))
             continue
 
-        operator = source[position:position+2]
+        operator = source[position : position + 2]
         if operator in DOUBLE_OPERATORS:
             tokens.append(Token(TokenKind(operator), operator, line))
             position += 2
@@ -180,7 +167,7 @@ def tokenize(source: str) -> list[Token]:
             position += 1
             continue
 
-        raise AssertionError(f"Unexpected character at line {line}: {char!r}")
+        raise LexerError(f"unexpected character at line {line}: {char!r}")
 
     tokens.append(Token(TokenKind.EOF, "", line))
     return tokens
