@@ -1,0 +1,485 @@
+name: hello_user_name
+source: |-
+  var prompt = "What is your name?\n";
+  var greeting = "Hello, ";
+  var name = arr(32);
+  var length = 0;
+  var done = 0;
+  
+  fun print_string(value) {
+      var index = 0;
+      while (value[index] != 0) {
+          out(1, value[index]);
+          index = index + 1;
+      }
+  }
+  
+  handler 1 {
+      var char = in(1);
+      if (char == '\n') {
+          name[length] = 0;
+          done = 1;
+      } else {
+          if (length < 31) {
+              name[length] = char;
+              length = length + 1;
+          }
+      }
+  }
+  
+  print_string(prompt);
+  while (!done) {
+  }
+  print_string(greeting);
+  print_string(name);
+  out(1, '!');
+  out(1, '\n');
+ast: |-
+  program
+   global_variable 'prompt'
+    string 'What is your name?\n'
+   global_variable 'greeting'
+    string 'Hello, '
+   global_variable 'name'
+    array '32'
+   global_variable 'length'
+    integer '0'
+   global_variable 'done'
+    integer '0'
+   function 'print_string'
+    parameters
+     parameter 'value'
+    block
+     variable 'index'
+      integer '0'
+     while
+      binary '!='
+       index
+        name 'value'
+        name 'index'
+       integer '0'
+      block
+       out '1'
+        index
+         name 'value'
+         name 'index'
+       assignment
+        name 'index'
+        binary '+'
+         name 'index'
+         integer '1'
+   handler '1'
+    block
+     variable 'char'
+      in '1'
+     if
+      binary '=='
+       name 'char'
+       char '\n'
+      block
+       assignment
+        index
+         name 'name'
+         name 'length'
+        integer '0'
+       assignment
+        name 'done'
+        integer '1'
+      block
+       if
+        binary '<'
+         name 'length'
+         integer '31'
+        block
+         assignment
+          index
+           name 'name'
+           name 'length'
+          name 'char'
+         assignment
+          name 'length'
+          binary '+'
+           name 'length'
+           integer '1'
+   expression_statement
+    call 'print_string'
+     name 'prompt'
+   while
+    unary '!'
+     name 'done'
+    block
+   expression_statement
+    call 'print_string'
+     name 'greeting'
+   expression_statement
+    call 'print_string'
+     name 'name'
+   out '1'
+    char '!'
+   out '1'
+    char '\n'
+input: [[200, 1, "A"], [600, 1, "l"], [1000, 1, "i"], [1400, 1, "c"], [1800, 1, "e"], [2200, 1, "\n"]]
+vector_count: 2
+data_words: [87, 104, 97, 116, 32, 105, 115, 32, 121, 111, 117, 114, 32, 110, 97, 109, 101, 63, 10, 0, 0, 72, 101, 108, 108, 111, 44, 32, 0, 84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 120, 0, 0]
+instruction_memory_base64: CAAAgHwBAIAAALRDAAAAlFAAQET8/3dDAAB0SAAAdEQEAHRDjAAAhAABQEQAAEQlAEBAJABARRwBAEBBAEBUCAgABFQoAACAdABARPz/d0MAAHRIAAB0RAQAdEOMAACE+ABARPz/d0MAAHRIAAB0RAQAdEOMAACEIQBAQAEAQGgKAEBAAQBAaAAAAJD8/3dDAAD0S/z/d0MAALRLAAC0Q/z/d0P8/3dDAAB0SgAAREIAAEBA/P97SAAAZED8/3dDAAB0SPz/e0QEAEBBAEBFDAAAdEUEAHRDAEBUBAAARET8/3dDAAB0SAAAQEAAAHRFBAB0QwwAVFgAAEBABAEAgAEAQEBUAARUAABkQPz/d0MAAHRI/P97RAQAQEEAQEUMAAB0RQQAdEMAQFQEAABERAEAQGj8/3tE/P93QwAAdEgBAEBAAAB0RQQAdEMAQFQE/P97SLgAAIAAAEBAAAB0RgQAdEMAAHhDAAC0RwQAdEMAAPRHBAB0QwAAAIj8/3dDAAB0SPz/d0MAALRI/P93QwAA9Ej8/3dDAAA0Sfz/d0MAAHRJ/P93QwAAtEn8/3dDAAD0Sfz/d0MAADRK/P93QwAAdEr8/3dDAAC0Svz/d0MAAPRK/P93QwAANEv8/3dDAAC0S/z/d0MAAPRLAAC0Q/z/d0MBAEBk/P97SPz/e0T8/3dDAAB0SAoAQEAAAHRFBAB0QwwAVFQAAEBAJAIAgAEAQEBMAARU+ABARPz/d0MAAHRI/ABARAQAQEEAQEUMAAB0RQQAdEMAQFQE/P93QwAAdEgAAEBAAAB0RQQAdEMAAFRIAQBAQAABQEj4AgCA/ABARPz/d0MAAHRIHwBAQAAAdEUEAHRDDABUXAAAQECYAgCAAQBAQGAABFT4AEBE/P93QwAAdEj8AEBEBABAQQBARQwAAHRFBAB0QwBAVAT8/3dDAAB0SPz/e0QAAHRFBAB0QwAAVEj8AEBE/P93QwAAdEgBAEBAAAB0RQQAdEMAQFQE/ABASAAAeEMAAPRHBAB0QwAAtEcEAHRDAAA0RwQAdEMAAPRGBAB0QwAAtEYEAHRDAAB0RgQAdEMAADRGBAB0QwAA9EUEAHRDAAC0RQQAdEMAAHRFBAB0QwAANEUEAHRDAAD0RAQAdEMAALREBAB0QwAAdEQEAHRDAAAAjA==
+program_file_base64: AgAAAAgAAIB8AQCAAAC0QwAAAJRQAEBE/P93QwAAdEgAAHREBAB0Q4wAAIQAAUBEAABEJQBAQCQAQEUcAQBAQQBAVAgIAARUKAAAgHQAQET8/3dDAAB0SAAAdEQEAHRDjAAAhPgAQET8/3dDAAB0SAAAdEQEAHRDjAAAhCEAQEABAEBoCgBAQAEAQGgAAACQ/P93QwAA9Ev8/3dDAAC0SwAAtEP8/3dD/P93QwAAdEoAAERCAABAQPz/e0gAAGRA/P93QwAAdEj8/3tEBABAQQBARQwAAHRFBAB0QwBAVAQAAERE/P93QwAAdEgAAEBAAAB0RQQAdEMMAFRYAABAQAQBAIABAEBAVAAEVAAAZED8/3dDAAB0SPz/e0QEAEBBAEBFDAAAdEUEAHRDAEBUBAAAREQBAEBo/P97RPz/d0MAAHRIAQBAQAAAdEUEAHRDAEBUBPz/e0i4AACAAABAQAAAdEYEAHRDAAB4QwAAtEcEAHRDAAD0RwQAdEMAAACI/P93QwAAdEj8/3dDAAC0SPz/d0MAAPRI/P93QwAANEn8/3dDAAB0Sfz/d0MAALRJ/P93QwAA9En8/3dDAAA0Svz/d0MAAHRK/P93QwAAtEr8/3dDAAD0Svz/d0MAADRL/P93QwAAtEv8/3dDAAD0SwAAtEP8/3dDAQBAZPz/e0j8/3tE/P93QwAAdEgKAEBAAAB0RQQAdEMMAFRUAABAQCQCAIABAEBATAAEVPgAQET8/3dDAAB0SPwAQEQEAEBBAEBFDAAAdEUEAHRDAEBUBPz/d0MAAHRIAABAQAAAdEUEAHRDAABUSAEAQEAAAUBI+AIAgPwAQET8/3dDAAB0SB8AQEAAAHRFBAB0QwwAVFwAAEBAmAIAgAEAQEBgAARU+ABARPz/d0MAAHRI/ABARAQAQEEAQEUMAAB0RQQAdEMAQFQE/P93QwAAdEj8/3tEAAB0RQQAdEMAAFRI/ABARPz/d0MAAHRIAQBAQAAAdEUEAHRDAEBUBPwAQEgAAHhDAAD0RwQAdEMAALRHBAB0QwAANEcEAHRDAAD0RgQAdEMAALRGBAB0QwAAdEYEAHRDAAA0RgQAdEMAAPRFBAB0QwAAtEUEAHRDAAB0RQQAdEMAADRFBAB0QwAA9EQEAHRDAAC0RAQAdEMAAHREBAB0QwAAAIw=
+data_file_base64: VwAAAGgAAABhAAAAdAAAACAAAABpAAAAcwAAACAAAAB5AAAAbwAAAHUAAAByAAAAIAAAAG4AAABhAAAAbQAAAGUAAAA/AAAACgAAAAAAAAAAAAAASAAAAGUAAABsAAAAbAAAAG8AAAAsAAAAIAAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA=
+debug_map: {"0": {"line": 0, "text": "<generated>"}, "4": {"line": 0, "text": "<generated>"}, "8": {"line": 0, "text": "<generated>"}, "12": {"line": 0, "text": "<generated>"}, "16": {"line": 28, "text": "print_string(prompt);"}, "20": {"line": 28, "text": "print_string(prompt);"}, "24": {"line": 28, "text": "print_string(prompt);"}, "28": {"line": 28, "text": "print_string(prompt);"}, "32": {"line": 28, "text": "print_string(prompt);"}, "36": {"line": 28, "text": "print_string(prompt);"}, "40": {"line": 29, "text": "while (!done) {"}, "44": {"line": 29, "text": "while (!done) {"}, "48": {"line": 29, "text": "while (!done) {"}, "52": {"line": 29, "text": "while (!done) {"}, "56": {"line": 29, "text": "while (!done) {"}, "60": {"line": 29, "text": "while (!done) {"}, "64": {"line": 29, "text": "while (!done) {"}, "68": {"line": 29, "text": "while (!done) {"}, "72": {"line": 31, "text": "print_string(greeting);"}, "76": {"line": 31, "text": "print_string(greeting);"}, "80": {"line": 31, "text": "print_string(greeting);"}, "84": {"line": 31, "text": "print_string(greeting);"}, "88": {"line": 31, "text": "print_string(greeting);"}, "92": {"line": 31, "text": "print_string(greeting);"}, "96": {"line": 32, "text": "print_string(name);"}, "100": {"line": 32, "text": "print_string(name);"}, "104": {"line": 32, "text": "print_string(name);"}, "108": {"line": 32, "text": "print_string(name);"}, "112": {"line": 32, "text": "print_string(name);"}, "116": {"line": 32, "text": "print_string(name);"}, "120": {"line": 33, "text": "out(1, '!');"}, "124": {"line": 33, "text": "out(1, '!');"}, "128": {"line": 34, "text": "out(1, '\\n');"}, "132": {"line": 34, "text": "out(1, '\\n');"}, "136": {"line": 0, "text": "<generated>"}, "140": {"line": 0, "text": "<generated>"}, "144": {"line": 0, "text": "<generated>"}, "148": {"line": 0, "text": "<generated>"}, "152": {"line": 0, "text": "<generated>"}, "156": {"line": 0, "text": "<generated>"}, "160": {"line": 0, "text": "<generated>"}, "164": {"line": 0, "text": "<generated>"}, "168": {"line": 0, "text": "<generated>"}, "172": {"line": 0, "text": "<generated>"}, "176": {"line": 8, "text": "    var index = 0;"}, "180": {"line": 8, "text": "    var index = 0;"}, "184": {"line": 9, "text": "    while (value[index] != 0) {"}, "188": {"line": 9, "text": "    while (value[index] != 0) {"}, "192": {"line": 9, "text": "    while (value[index] != 0) {"}, "196": {"line": 9, "text": "    while (value[index] != 0) {"}, "200": {"line": 9, "text": "    while (value[index] != 0) {"}, "204": {"line": 9, "text": "    while (value[index] != 0) {"}, "208": {"line": 9, "text": "    while (value[index] != 0) {"}, "212": {"line": 9, "text": "    while (value[index] != 0) {"}, "216": {"line": 9, "text": "    while (value[index] != 0) {"}, "220": {"line": 9, "text": "    while (value[index] != 0) {"}, "224": {"line": 9, "text": "    while (value[index] != 0) {"}, "228": {"line": 9, "text": "    while (value[index] != 0) {"}, "232": {"line": 9, "text": "    while (value[index] != 0) {"}, "236": {"line": 9, "text": "    while (value[index] != 0) {"}, "240": {"line": 9, "text": "    while (value[index] != 0) {"}, "244": {"line": 9, "text": "    while (value[index] != 0) {"}, "248": {"line": 9, "text": "    while (value[index] != 0) {"}, "252": {"line": 9, "text": "    while (value[index] != 0) {"}, "256": {"line": 9, "text": "    while (value[index] != 0) {"}, "260": {"line": 9, "text": "    while (value[index] != 0) {"}, "264": {"line": 10, "text": "        out(1, value[index]);"}, "268": {"line": 10, "text": "        out(1, value[index]);"}, "272": {"line": 10, "text": "        out(1, value[index]);"}, "276": {"line": 10, "text": "        out(1, value[index]);"}, "280": {"line": 10, "text": "        out(1, value[index]);"}, "284": {"line": 10, "text": "        out(1, value[index]);"}, "288": {"line": 10, "text": "        out(1, value[index]);"}, "292": {"line": 10, "text": "        out(1, value[index]);"}, "296": {"line": 10, "text": "        out(1, value[index]);"}, "300": {"line": 10, "text": "        out(1, value[index]);"}, "304": {"line": 10, "text": "        out(1, value[index]);"}, "308": {"line": 11, "text": "        index = index + 1;"}, "312": {"line": 11, "text": "        index = index + 1;"}, "316": {"line": 11, "text": "        index = index + 1;"}, "320": {"line": 11, "text": "        index = index + 1;"}, "324": {"line": 11, "text": "        index = index + 1;"}, "328": {"line": 11, "text": "        index = index + 1;"}, "332": {"line": 11, "text": "        index = index + 1;"}, "336": {"line": 11, "text": "        index = index + 1;"}, "340": {"line": 9, "text": "    while (value[index] != 0) {"}, "344": {"line": 0, "text": "<generated>"}, "348": {"line": 0, "text": "<generated>"}, "352": {"line": 0, "text": "<generated>"}, "356": {"line": 0, "text": "<generated>"}, "360": {"line": 0, "text": "<generated>"}, "364": {"line": 0, "text": "<generated>"}, "368": {"line": 0, "text": "<generated>"}, "372": {"line": 0, "text": "<generated>"}, "376": {"line": 0, "text": "<generated>"}, "380": {"line": 0, "text": "<generated>"}, "384": {"line": 0, "text": "<generated>"}, "388": {"line": 0, "text": "<generated>"}, "392": {"line": 0, "text": "<generated>"}, "396": {"line": 0, "text": "<generated>"}, "400": {"line": 0, "text": "<generated>"}, "404": {"line": 0, "text": "<generated>"}, "408": {"line": 0, "text": "<generated>"}, "412": {"line": 0, "text": "<generated>"}, "416": {"line": 0, "text": "<generated>"}, "420": {"line": 0, "text": "<generated>"}, "424": {"line": 0, "text": "<generated>"}, "428": {"line": 0, "text": "<generated>"}, "432": {"line": 0, "text": "<generated>"}, "436": {"line": 0, "text": "<generated>"}, "440": {"line": 0, "text": "<generated>"}, "444": {"line": 0, "text": "<generated>"}, "448": {"line": 0, "text": "<generated>"}, "452": {"line": 0, "text": "<generated>"}, "456": {"line": 0, "text": "<generated>"}, "460": {"line": 0, "text": "<generated>"}, "464": {"line": 0, "text": "<generated>"}, "468": {"line": 0, "text": "<generated>"}, "472": {"line": 0, "text": "<generated>"}, "476": {"line": 0, "text": "<generated>"}, "480": {"line": 0, "text": "<generated>"}, "484": {"line": 0, "text": "<generated>"}, "488": {"line": 0, "text": "<generated>"}, "492": {"line": 0, "text": "<generated>"}, "496": {"line": 0, "text": "<generated>"}, "500": {"line": 16, "text": "    var char = in(1);"}, "504": {"line": 16, "text": "    var char = in(1);"}, "508": {"line": 17, "text": "    if (char == '\\n') {"}, "512": {"line": 17, "text": "    if (char == '\\n') {"}, "516": {"line": 17, "text": "    if (char == '\\n') {"}, "520": {"line": 17, "text": "    if (char == '\\n') {"}, "524": {"line": 17, "text": "    if (char == '\\n') {"}, "528": {"line": 17, "text": "    if (char == '\\n') {"}, "532": {"line": 17, "text": "    if (char == '\\n') {"}, "536": {"line": 17, "text": "    if (char == '\\n') {"}, "540": {"line": 17, "text": "    if (char == '\\n') {"}, "544": {"line": 17, "text": "    if (char == '\\n') {"}, "548": {"line": 17, "text": "    if (char == '\\n') {"}, "552": {"line": 18, "text": "        name[length] = 0;"}, "556": {"line": 18, "text": "        name[length] = 0;"}, "560": {"line": 18, "text": "        name[length] = 0;"}, "564": {"line": 18, "text": "        name[length] = 0;"}, "568": {"line": 18, "text": "        name[length] = 0;"}, "572": {"line": 18, "text": "        name[length] = 0;"}, "576": {"line": 18, "text": "        name[length] = 0;"}, "580": {"line": 18, "text": "        name[length] = 0;"}, "584": {"line": 18, "text": "        name[length] = 0;"}, "588": {"line": 18, "text": "        name[length] = 0;"}, "592": {"line": 18, "text": "        name[length] = 0;"}, "596": {"line": 18, "text": "        name[length] = 0;"}, "600": {"line": 18, "text": "        name[length] = 0;"}, "604": {"line": 18, "text": "        name[length] = 0;"}, "608": {"line": 18, "text": "        name[length] = 0;"}, "612": {"line": 19, "text": "        done = 1;"}, "616": {"line": 19, "text": "        done = 1;"}, "620": {"line": 17, "text": "    if (char == '\\n') {"}, "624": {"line": 21, "text": "        if (length < 31) {"}, "628": {"line": 21, "text": "        if (length < 31) {"}, "632": {"line": 21, "text": "        if (length < 31) {"}, "636": {"line": 21, "text": "        if (length < 31) {"}, "640": {"line": 21, "text": "        if (length < 31) {"}, "644": {"line": 21, "text": "        if (length < 31) {"}, "648": {"line": 21, "text": "        if (length < 31) {"}, "652": {"line": 21, "text": "        if (length < 31) {"}, "656": {"line": 21, "text": "        if (length < 31) {"}, "660": {"line": 21, "text": "        if (length < 31) {"}, "664": {"line": 21, "text": "        if (length < 31) {"}, "668": {"line": 22, "text": "            name[length] = char;"}, "672": {"line": 22, "text": "            name[length] = char;"}, "676": {"line": 22, "text": "            name[length] = char;"}, "680": {"line": 22, "text": "            name[length] = char;"}, "684": {"line": 22, "text": "            name[length] = char;"}, "688": {"line": 22, "text": "            name[length] = char;"}, "692": {"line": 22, "text": "            name[length] = char;"}, "696": {"line": 22, "text": "            name[length] = char;"}, "700": {"line": 22, "text": "            name[length] = char;"}, "704": {"line": 22, "text": "            name[length] = char;"}, "708": {"line": 22, "text": "            name[length] = char;"}, "712": {"line": 22, "text": "            name[length] = char;"}, "716": {"line": 22, "text": "            name[length] = char;"}, "720": {"line": 22, "text": "            name[length] = char;"}, "724": {"line": 22, "text": "            name[length] = char;"}, "728": {"line": 23, "text": "            length = length + 1;"}, "732": {"line": 23, "text": "            length = length + 1;"}, "736": {"line": 23, "text": "            length = length + 1;"}, "740": {"line": 23, "text": "            length = length + 1;"}, "744": {"line": 23, "text": "            length = length + 1;"}, "748": {"line": 23, "text": "            length = length + 1;"}, "752": {"line": 23, "text": "            length = length + 1;"}, "756": {"line": 23, "text": "            length = length + 1;"}, "760": {"line": 0, "text": "<generated>"}, "764": {"line": 0, "text": "<generated>"}, "768": {"line": 0, "text": "<generated>"}, "772": {"line": 0, "text": "<generated>"}, "776": {"line": 0, "text": "<generated>"}, "780": {"line": 0, "text": "<generated>"}, "784": {"line": 0, "text": "<generated>"}, "788": {"line": 0, "text": "<generated>"}, "792": {"line": 0, "text": "<generated>"}, "796": {"line": 0, "text": "<generated>"}, "800": {"line": 0, "text": "<generated>"}, "804": {"line": 0, "text": "<generated>"}, "808": {"line": 0, "text": "<generated>"}, "812": {"line": 0, "text": "<generated>"}, "816": {"line": 0, "text": "<generated>"}, "820": {"line": 0, "text": "<generated>"}, "824": {"line": 0, "text": "<generated>"}, "828": {"line": 0, "text": "<generated>"}, "832": {"line": 0, "text": "<generated>"}, "836": {"line": 0, "text": "<generated>"}, "840": {"line": 0, "text": "<generated>"}, "844": {"line": 0, "text": "<generated>"}, "848": {"line": 0, "text": "<generated>"}, "852": {"line": 0, "text": "<generated>"}, "856": {"line": 0, "text": "<generated>"}, "860": {"line": 0, "text": "<generated>"}, "864": {"line": 0, "text": "<generated>"}, "868": {"line": 0, "text": "<generated>"}, "872": {"line": 0, "text": "<generated>"}, "876": {"line": 0, "text": "<generated>"}}
+listing: |-
+  vector_start:
+  0 - 80000008 - JMP start
+  vector_1:
+  4 - 8000017C - JMP handler_1
+  start:
+  8 - 43B40000 - ADDI r14, r13, 0
+  12 - 94000000 - EI
+  16 - 44400050 - LW r1, r0, 80
+  20 - 4377FFFC - ADDI r13, r13, -4
+  24 - 48740000 - SW r1, r13, 0
+  28 - 44740000 - LW r1, r13, 0
+  32 - 43740004 - ADDI r13, r13, 4
+  36 - 8400008C - CALL function_print_string
+  while_start_0:
+  40 - 44400100 - LW r1, r0, 256
+  44 - 25440000 - SLT r5, r1, r0
+  48 - 24404000 - SLT r1, r0, r1
+  52 - 1C454000 - OR r1, r1, r5
+  56 - 41400001 - ADDI r5, r0, 1
+  60 - 08544000 - SUB r1, r5, r1
+  64 - 54040008 - BEQ r1, r0, 8
+  68 - 80000028 - JMP while_start_0
+  while_end_1:
+  72 - 44400074 - LW r1, r0, 116
+  76 - 4377FFFC - ADDI r13, r13, -4
+  80 - 48740000 - SW r1, r13, 0
+  84 - 44740000 - LW r1, r13, 0
+  88 - 43740004 - ADDI r13, r13, 4
+  92 - 8400008C - CALL function_print_string
+  96 - 444000F8 - LW r1, r0, 248
+  100 - 4377FFFC - ADDI r13, r13, -4
+  104 - 48740000 - SW r1, r13, 0
+  108 - 44740000 - LW r1, r13, 0
+  112 - 43740004 - ADDI r13, r13, 4
+  116 - 8400008C - CALL function_print_string
+  120 - 40400021 - ADDI r1, r0, 33
+  124 - 68400001 - OUT r1, 1
+  128 - 4040000A - ADDI r1, r0, 10
+  132 - 68400001 - OUT r1, 1
+  136 - 90000000 - HALT
+  function_print_string:
+  140 - 4377FFFC - ADDI r13, r13, -4
+  144 - 4BF40000 - SW r15, r13, 0
+  148 - 4377FFFC - ADDI r13, r13, -4
+  152 - 4BB40000 - SW r14, r13, 0
+  156 - 43B40000 - ADDI r14, r13, 0
+  160 - 4377FFFC - ADDI r13, r13, -4
+  164 - 4377FFFC - ADDI r13, r13, -4
+  168 - 4A740000 - SW r9, r13, 0
+  172 - 42440000 - ADDI r9, r1, 0
+  176 - 40400000 - ADDI r1, r0, 0
+  180 - 487BFFFC - SW r1, r14, -4
+  while_start_2:
+  184 - 40640000 - ADDI r1, r9, 0
+  188 - 4377FFFC - ADDI r13, r13, -4
+  192 - 48740000 - SW r1, r13, 0
+  196 - 447BFFFC - LW r1, r14, -4
+  200 - 41400004 - ADDI r5, r0, 4
+  204 - 0C454000 - MUL r1, r1, r5
+  208 - 45740000 - LW r5, r13, 0
+  212 - 43740004 - ADDI r13, r13, 4
+  216 - 04544000 - ADD r1, r5, r1
+  220 - 44440000 - LW r1, r1, 0
+  224 - 4377FFFC - ADDI r13, r13, -4
+  228 - 48740000 - SW r1, r13, 0
+  232 - 40400000 - ADDI r1, r0, 0
+  236 - 45740000 - LW r5, r13, 0
+  240 - 43740004 - ADDI r13, r13, 4
+  244 - 5854000C - BNE r5, r1, 12
+  248 - 40400000 - ADDI r1, r0, 0
+  252 - 80000104 - JMP compare_end_5
+  compare_true_4:
+  256 - 40400001 - ADDI r1, r0, 1
+  compare_end_5:
+  260 - 54040054 - BEQ r1, r0, 84
+  264 - 40640000 - ADDI r1, r9, 0
+  268 - 4377FFFC - ADDI r13, r13, -4
+  272 - 48740000 - SW r1, r13, 0
+  276 - 447BFFFC - LW r1, r14, -4
+  280 - 41400004 - ADDI r5, r0, 4
+  284 - 0C454000 - MUL r1, r1, r5
+  288 - 45740000 - LW r5, r13, 0
+  292 - 43740004 - ADDI r13, r13, 4
+  296 - 04544000 - ADD r1, r5, r1
+  300 - 44440000 - LW r1, r1, 0
+  304 - 68400001 - OUT r1, 1
+  308 - 447BFFFC - LW r1, r14, -4
+  312 - 4377FFFC - ADDI r13, r13, -4
+  316 - 48740000 - SW r1, r13, 0
+  320 - 40400001 - ADDI r1, r0, 1
+  324 - 45740000 - LW r5, r13, 0
+  328 - 43740004 - ADDI r13, r13, 4
+  332 - 04544000 - ADD r1, r5, r1
+  336 - 487BFFFC - SW r1, r14, -4
+  340 - 800000B8 - JMP while_start_2
+  while_end_3:
+  344 - 40400000 - ADDI r1, r0, 0
+  function_print_string_epilogue:
+  348 - 46740000 - LW r9, r13, 0
+  352 - 43740004 - ADDI r13, r13, 4
+  356 - 43780000 - ADDI r13, r14, 0
+  360 - 47B40000 - LW r14, r13, 0
+  364 - 43740004 - ADDI r13, r13, 4
+  368 - 47F40000 - LW r15, r13, 0
+  372 - 43740004 - ADDI r13, r13, 4
+  376 - 88000000 - RET
+  handler_1:
+  380 - 4377FFFC - ADDI r13, r13, -4
+  384 - 48740000 - SW r1, r13, 0
+  388 - 4377FFFC - ADDI r13, r13, -4
+  392 - 48B40000 - SW r2, r13, 0
+  396 - 4377FFFC - ADDI r13, r13, -4
+  400 - 48F40000 - SW r3, r13, 0
+  404 - 4377FFFC - ADDI r13, r13, -4
+  408 - 49340000 - SW r4, r13, 0
+  412 - 4377FFFC - ADDI r13, r13, -4
+  416 - 49740000 - SW r5, r13, 0
+  420 - 4377FFFC - ADDI r13, r13, -4
+  424 - 49B40000 - SW r6, r13, 0
+  428 - 4377FFFC - ADDI r13, r13, -4
+  432 - 49F40000 - SW r7, r13, 0
+  436 - 4377FFFC - ADDI r13, r13, -4
+  440 - 4A340000 - SW r8, r13, 0
+  444 - 4377FFFC - ADDI r13, r13, -4
+  448 - 4A740000 - SW r9, r13, 0
+  452 - 4377FFFC - ADDI r13, r13, -4
+  456 - 4AB40000 - SW r10, r13, 0
+  460 - 4377FFFC - ADDI r13, r13, -4
+  464 - 4AF40000 - SW r11, r13, 0
+  468 - 4377FFFC - ADDI r13, r13, -4
+  472 - 4B340000 - SW r12, r13, 0
+  476 - 4377FFFC - ADDI r13, r13, -4
+  480 - 4BB40000 - SW r14, r13, 0
+  484 - 4377FFFC - ADDI r13, r13, -4
+  488 - 4BF40000 - SW r15, r13, 0
+  492 - 43B40000 - ADDI r14, r13, 0
+  496 - 4377FFFC - ADDI r13, r13, -4
+  500 - 64400001 - IN r1, 1
+  504 - 487BFFFC - SW r1, r14, -4
+  508 - 447BFFFC - LW r1, r14, -4
+  512 - 4377FFFC - ADDI r13, r13, -4
+  516 - 48740000 - SW r1, r13, 0
+  520 - 4040000A - ADDI r1, r0, 10
+  524 - 45740000 - LW r5, r13, 0
+  528 - 43740004 - ADDI r13, r13, 4
+  532 - 5454000C - BEQ r5, r1, 12
+  536 - 40400000 - ADDI r1, r0, 0
+  540 - 80000224 - JMP compare_end_9
+  compare_true_8:
+  544 - 40400001 - ADDI r1, r0, 1
+  compare_end_9:
+  548 - 5404004C - BEQ r1, r0, 76
+  552 - 444000F8 - LW r1, r0, 248
+  556 - 4377FFFC - ADDI r13, r13, -4
+  560 - 48740000 - SW r1, r13, 0
+  564 - 444000FC - LW r1, r0, 252
+  568 - 41400004 - ADDI r5, r0, 4
+  572 - 0C454000 - MUL r1, r1, r5
+  576 - 45740000 - LW r5, r13, 0
+  580 - 43740004 - ADDI r13, r13, 4
+  584 - 04544000 - ADD r1, r5, r1
+  588 - 4377FFFC - ADDI r13, r13, -4
+  592 - 48740000 - SW r1, r13, 0
+  596 - 40400000 - ADDI r1, r0, 0
+  600 - 45740000 - LW r5, r13, 0
+  604 - 43740004 - ADDI r13, r13, 4
+  608 - 48540000 - SW r1, r5, 0
+  612 - 40400001 - ADDI r1, r0, 1
+  616 - 48400100 - SW r1, r0, 256
+  620 - 800002F8 - JMP if_end_11|if_end_7
+  if_else_6:
+  624 - 444000FC - LW r1, r0, 252
+  628 - 4377FFFC - ADDI r13, r13, -4
+  632 - 48740000 - SW r1, r13, 0
+  636 - 4040001F - ADDI r1, r0, 31
+  640 - 45740000 - LW r5, r13, 0
+  644 - 43740004 - ADDI r13, r13, 4
+  648 - 5C54000C - BLT r5, r1, 12
+  652 - 40400000 - ADDI r1, r0, 0
+  656 - 80000298 - JMP compare_end_13
+  compare_true_12:
+  660 - 40400001 - ADDI r1, r0, 1
+  compare_end_13:
+  664 - 54040060 - BEQ r1, r0, 96
+  668 - 444000F8 - LW r1, r0, 248
+  672 - 4377FFFC - ADDI r13, r13, -4
+  676 - 48740000 - SW r1, r13, 0
+  680 - 444000FC - LW r1, r0, 252
+  684 - 41400004 - ADDI r5, r0, 4
+  688 - 0C454000 - MUL r1, r1, r5
+  692 - 45740000 - LW r5, r13, 0
+  696 - 43740004 - ADDI r13, r13, 4
+  700 - 04544000 - ADD r1, r5, r1
+  704 - 4377FFFC - ADDI r13, r13, -4
+  708 - 48740000 - SW r1, r13, 0
+  712 - 447BFFFC - LW r1, r14, -4
+  716 - 45740000 - LW r5, r13, 0
+  720 - 43740004 - ADDI r13, r13, 4
+  724 - 48540000 - SW r1, r5, 0
+  728 - 444000FC - LW r1, r0, 252
+  732 - 4377FFFC - ADDI r13, r13, -4
+  736 - 48740000 - SW r1, r13, 0
+  740 - 40400001 - ADDI r1, r0, 1
+  744 - 45740000 - LW r5, r13, 0
+  748 - 43740004 - ADDI r13, r13, 4
+  752 - 04544000 - ADD r1, r5, r1
+  756 - 484000FC - SW r1, r0, 252
+  if_end_11|if_end_7:
+  760 - 43780000 - ADDI r13, r14, 0
+  764 - 47F40000 - LW r15, r13, 0
+  768 - 43740004 - ADDI r13, r13, 4
+  772 - 47B40000 - LW r14, r13, 0
+  776 - 43740004 - ADDI r13, r13, 4
+  780 - 47340000 - LW r12, r13, 0
+  784 - 43740004 - ADDI r13, r13, 4
+  788 - 46F40000 - LW r11, r13, 0
+  792 - 43740004 - ADDI r13, r13, 4
+  796 - 46B40000 - LW r10, r13, 0
+  800 - 43740004 - ADDI r13, r13, 4
+  804 - 46740000 - LW r9, r13, 0
+  808 - 43740004 - ADDI r13, r13, 4
+  812 - 46340000 - LW r8, r13, 0
+  816 - 43740004 - ADDI r13, r13, 4
+  820 - 45F40000 - LW r7, r13, 0
+  824 - 43740004 - ADDI r13, r13, 4
+  828 - 45B40000 - LW r6, r13, 0
+  832 - 43740004 - ADDI r13, r13, 4
+  836 - 45740000 - LW r5, r13, 0
+  840 - 43740004 - ADDI r13, r13, 4
+  844 - 45340000 - LW r4, r13, 0
+  848 - 43740004 - ADDI r13, r13, 4
+  852 - 44F40000 - LW r3, r13, 0
+  856 - 43740004 - ADDI r13, r13, 4
+  860 - 44B40000 - LW r2, r13, 0
+  864 - 43740004 - ADDI r13, r13, 4
+  868 - 44740000 - LW r1, r13, 0
+  872 - 43740004 - ADDI r13, r13, 4
+  876 - 8C000000 - IRET
+output: "What is your name?\nHello, Alice!\n"
+ticks: 8085
+log: |-
+  TICK: 1 STAGE: FETCH PC: 0 INSTR_PC: 0 IR: 80000008 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00000000 BRANCH: 0 INSTR: JMP 8 SOURCE: 0 '<generated>'
+  TICK: 2 STAGE: DECODE PC: 0 INSTR_PC: 0 IR: 80000008 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00000000 BRANCH: 0 INSTR: JMP 8 SOURCE: 0 '<generated>'
+  TICK: 3 STAGE: EXECUTE PC: 8 INSTR_PC: 0 IR: 80000008 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00000000 BRANCH: 0 INSTR: JMP 8 SOURCE: 0 '<generated>'
+  TICK: 4 STAGE: FETCH PC: 8 INSTR_PC: 8 IR: 43B40000 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00000000 BRANCH: 0 INSTR: ADDI r14, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 5 STAGE: DECODE PC: 8 INSTR_PC: 8 IR: 43B40000 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00000000 BRANCH: 0 INSTR: ADDI r14, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 6 STAGE: EXECUTE PC: 8 INSTR_PC: 8 IR: 43B40000 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00001000 BRANCH: 0 INSTR: ADDI r14, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 7 STAGE: WRITEBACK PC: 12 INSTR_PC: 8 IR: 43B40000 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00001000 BRANCH: 0 INSTR: ADDI r14, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 8 STAGE: FETCH PC: 12 INSTR_PC: 12 IR: 94000000 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00001000 BRANCH: 0 INSTR: EI SOURCE: 0 '<generated>'
+  TICK: 9 STAGE: DECODE PC: 16 INSTR_PC: 12 IR: 94000000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00001000 BRANCH: 0 INSTR: EI SOURCE: 0 '<generated>'
+  TICK: 10 STAGE: FETCH PC: 16 INSTR_PC: 16 IR: 44400050 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00001000 BRANCH: 0 INSTR: LW r1, r0, 80 SOURCE: 28 'print_string(prompt);'
+  TICK: 11 STAGE: DECODE PC: 16 INSTR_PC: 16 IR: 44400050 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00001000 BRANCH: 0 INSTR: LW r1, r0, 80 SOURCE: 28 'print_string(prompt);'
+  TICK: 12 STAGE: EXECUTE PC: 16 INSTR_PC: 16 IR: 44400050 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00000050 BRANCH: 0 INSTR: LW r1, r0, 80 SOURCE: 28 'print_string(prompt);'
+  TICK: 13 STAGE: MEMORY PC: 16 INSTR_PC: 16 IR: 44400050 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00000050 BRANCH: 0 INSTR: LW r1, r0, 80 SOURCE: 28 'print_string(prompt);'
+  TICK: 14 STAGE: WRITEBACK PC: 20 INSTR_PC: 16 IR: 44400050 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00000050 BRANCH: 0 INSTR: LW r1, r0, 80 SOURCE: 28 'print_string(prompt);'
+  TICK: 15 STAGE: FETCH PC: 20 INSTR_PC: 20 IR: 4377FFFC EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00000050 BRANCH: 0 INSTR: ADDI r13, r13, -4 SOURCE: 28 'print_string(prompt);'
+  TICK: 16 STAGE: DECODE PC: 20 INSTR_PC: 20 IR: 4377FFFC EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00000050 BRANCH: 0 INSTR: ADDI r13, r13, -4 SOURCE: 28 'print_string(prompt);'
+  TICK: 17 STAGE: EXECUTE PC: 20 INSTR_PC: 20 IR: 4377FFFC EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: ADDI r13, r13, -4 SOURCE: 28 'print_string(prompt);'
+  TICK: 18 STAGE: WRITEBACK PC: 24 INSTR_PC: 20 IR: 4377FFFC EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: ADDI r13, r13, -4 SOURCE: 28 'print_string(prompt);'
+  TICK: 19 STAGE: FETCH PC: 24 INSTR_PC: 24 IR: 48740000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: SW r1, r13, 0 SOURCE: 28 'print_string(prompt);'
+  TICK: 20 STAGE: DECODE PC: 24 INSTR_PC: 24 IR: 48740000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: SW r1, r13, 0 SOURCE: 28 'print_string(prompt);'
+  TICK: 21 STAGE: EXECUTE PC: 24 INSTR_PC: 24 IR: 48740000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: SW r1, r13, 0 SOURCE: 28 'print_string(prompt);'
+  TICK: 22 STAGE: MEMORY PC: 28 INSTR_PC: 24 IR: 48740000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: SW r1, r13, 0 SOURCE: 28 'print_string(prompt);'
+  TICK: 23 STAGE: FETCH PC: 28 INSTR_PC: 28 IR: 44740000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: LW r1, r13, 0 SOURCE: 28 'print_string(prompt);'
+  TICK: 24 STAGE: DECODE PC: 28 INSTR_PC: 28 IR: 44740000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: LW r1, r13, 0 SOURCE: 28 'print_string(prompt);'
+  TICK: 25 STAGE: EXECUTE PC: 28 INSTR_PC: 28 IR: 44740000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: LW r1, r13, 0 SOURCE: 28 'print_string(prompt);'
+  TICK: 26 STAGE: MEMORY PC: 28 INSTR_PC: 28 IR: 44740000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: LW r1, r13, 0 SOURCE: 28 'print_string(prompt);'
+  TICK: 27 STAGE: WRITEBACK PC: 32 INSTR_PC: 28 IR: 44740000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: LW r1, r13, 0 SOURCE: 28 'print_string(prompt);'
+  TICK: 28 STAGE: FETCH PC: 32 INSTR_PC: 32 IR: 43740004 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: ADDI r13, r13, 4 SOURCE: 28 'print_string(prompt);'
+  TICK: 29 STAGE: DECODE PC: 32 INSTR_PC: 32 IR: 43740004 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: ADDI r13, r13, 4 SOURCE: 28 'print_string(prompt);'
+  TICK: 30 STAGE: EXECUTE PC: 32 INSTR_PC: 32 IR: 43740004 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00001000 BRANCH: 0 INSTR: ADDI r13, r13, 4 SOURCE: 28 'print_string(prompt);'
+  ... [LOG TRUNCATED] ...
+  TICK: 200 INPUT PORT: 1 VALUE: 65
+  OUT PORT: 1 VALUE: 87
+  IRQ ENTER: 1 EPC: 308
+  IN PORT: 1 VALUE: 65
+  TICK: 600 INPUT PORT: 1 VALUE: 108
+  IRQ EXIT: 1 EPC: 308
+  IRQ ENTER: 1 EPC: 308
+  IN PORT: 1 VALUE: 108
+  TICK: 1000 INPUT PORT: 1 VALUE: 105
+  IRQ EXIT: 1 EPC: 308
+  IRQ ENTER: 1 EPC: 308
+  IN PORT: 1 VALUE: 105
+  TICK: 1400 INPUT PORT: 1 VALUE: 99
+  IRQ EXIT: 1 EPC: 308
+  IRQ ENTER: 1 EPC: 308
+  IN PORT: 1 VALUE: 99
+  TICK: 1800 INPUT PORT: 1 VALUE: 101
+  IRQ EXIT: 1 EPC: 308
+  IRQ ENTER: 1 EPC: 308
+  IN PORT: 1 VALUE: 101
+  TICK: 2200 INPUT PORT: 1 VALUE: 10
+  IRQ EXIT: 1 EPC: 308
+  IRQ ENTER: 1 EPC: 308
+  IN PORT: 1 VALUE: 10
+  IRQ EXIT: 1 EPC: 308
+  OUT PORT: 1 VALUE: 104
+  OUT PORT: 1 VALUE: 97
+  OUT PORT: 1 VALUE: 116
+  OUT PORT: 1 VALUE: 32
+  OUT PORT: 1 VALUE: 105
+  OUT PORT: 1 VALUE: 115
+  OUT PORT: 1 VALUE: 32
+  OUT PORT: 1 VALUE: 121
+  OUT PORT: 1 VALUE: 111
+  OUT PORT: 1 VALUE: 117
+  OUT PORT: 1 VALUE: 114
+  OUT PORT: 1 VALUE: 32
+  OUT PORT: 1 VALUE: 110
+  OUT PORT: 1 VALUE: 97
+  OUT PORT: 1 VALUE: 109
+  OUT PORT: 1 VALUE: 101
+  OUT PORT: 1 VALUE: 63
+  OUT PORT: 1 VALUE: 10
+  OUT PORT: 1 VALUE: 72
+  OUT PORT: 1 VALUE: 101
+  OUT PORT: 1 VALUE: 108
+  OUT PORT: 1 VALUE: 108
+  OUT PORT: 1 VALUE: 111
+  OUT PORT: 1 VALUE: 44
+  OUT PORT: 1 VALUE: 32
+  OUT PORT: 1 VALUE: 65
+  OUT PORT: 1 VALUE: 108
+  OUT PORT: 1 VALUE: 105
+  OUT PORT: 1 VALUE: 99
+  OUT PORT: 1 VALUE: 101
+  TICK: 8058 STAGE: EXECUTE PC: 368 INSTR_PC: 368 IR: 47F40000 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=120 ALU: 00000FFC BRANCH: 1 INSTR: LW r15, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 8059 STAGE: MEMORY PC: 368 INSTR_PC: 368 IR: 47F40000 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=120 ALU: 00000FFC BRANCH: 1 INSTR: LW r15, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 8060 STAGE: WRITEBACK PC: 372 INSTR_PC: 368 IR: 47F40000 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=120 ALU: 00000FFC BRANCH: 1 INSTR: LW r15, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 8061 STAGE: FETCH PC: 372 INSTR_PC: 372 IR: 43740004 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=120 ALU: 00000FFC BRANCH: 1 INSTR: ADDI r13, r13, 4 SOURCE: 0 '<generated>'
+  TICK: 8062 STAGE: DECODE PC: 372 INSTR_PC: 372 IR: 43740004 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=120 ALU: 00000FFC BRANCH: 1 INSTR: ADDI r13, r13, 4 SOURCE: 0 '<generated>'
+  TICK: 8063 STAGE: EXECUTE PC: 372 INSTR_PC: 372 IR: 43740004 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=120 ALU: 00001000 BRANCH: 1 INSTR: ADDI r13, r13, 4 SOURCE: 0 '<generated>'
+  TICK: 8064 STAGE: WRITEBACK PC: 376 INSTR_PC: 372 IR: 43740004 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00001000 BRANCH: 1 INSTR: ADDI r13, r13, 4 SOURCE: 0 '<generated>'
+  TICK: 8065 STAGE: FETCH PC: 376 INSTR_PC: 376 IR: 88000000 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00001000 BRANCH: 1 INSTR: RET SOURCE: 0 '<generated>'
+  TICK: 8066 STAGE: DECODE PC: 376 INSTR_PC: 376 IR: 88000000 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00001000 BRANCH: 1 INSTR: RET SOURCE: 0 '<generated>'
+  TICK: 8067 STAGE: EXECUTE PC: 120 INSTR_PC: 376 IR: 88000000 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00001000 BRANCH: 1 INSTR: RET SOURCE: 0 '<generated>'
+  TICK: 8068 STAGE: FETCH PC: 120 INSTR_PC: 120 IR: 40400021 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00001000 BRANCH: 1 INSTR: ADDI r1, r0, 33 SOURCE: 33 "out(1, '!');"
+  TICK: 8069 STAGE: DECODE PC: 120 INSTR_PC: 120 IR: 40400021 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00001000 BRANCH: 1 INSTR: ADDI r1, r0, 33 SOURCE: 33 "out(1, '!');"
+  TICK: 8070 STAGE: EXECUTE PC: 120 INSTR_PC: 120 IR: 40400021 EPC: 308 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00000021 BRANCH: 1 INSTR: ADDI r1, r0, 33 SOURCE: 33 "out(1, '!');"
+  TICK: 8071 STAGE: WRITEBACK PC: 124 INSTR_PC: 120 IR: 40400021 EPC: 308 IE: 1 IRQ: - r1=33 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00000021 BRANCH: 1 INSTR: ADDI r1, r0, 33 SOURCE: 33 "out(1, '!');"
+  TICK: 8072 STAGE: FETCH PC: 124 INSTR_PC: 124 IR: 68400001 EPC: 308 IE: 1 IRQ: - r1=33 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00000021 BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 33 "out(1, '!');"
+  TICK: 8073 STAGE: DECODE PC: 124 INSTR_PC: 124 IR: 68400001 EPC: 308 IE: 1 IRQ: - r1=33 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00000021 BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 33 "out(1, '!');"
+  TICK: 8074 STAGE: EXECUTE PC: 124 INSTR_PC: 124 IR: 68400001 EPC: 308 IE: 1 IRQ: - r1=33 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00000021 BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 33 "out(1, '!');"
+  TICK: 8075 STAGE: MEMORY PC: 128 INSTR_PC: 124 IR: 68400001 EPC: 308 IE: 1 IRQ: - r1=33 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00000021 BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 33 "out(1, '!');"
+  OUT PORT: 1 VALUE: 33
+  TICK: 8076 STAGE: FETCH PC: 128 INSTR_PC: 128 IR: 4040000A EPC: 308 IE: 1 IRQ: - r1=33 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00000021 BRANCH: 1 INSTR: ADDI r1, r0, 10 SOURCE: 34 "out(1, '\\n');"
+  TICK: 8077 STAGE: DECODE PC: 128 INSTR_PC: 128 IR: 4040000A EPC: 308 IE: 1 IRQ: - r1=33 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 00000021 BRANCH: 1 INSTR: ADDI r1, r0, 10 SOURCE: 34 "out(1, '\\n');"
+  TICK: 8078 STAGE: EXECUTE PC: 128 INSTR_PC: 128 IR: 4040000A EPC: 308 IE: 1 IRQ: - r1=33 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 0000000A BRANCH: 1 INSTR: ADDI r1, r0, 10 SOURCE: 34 "out(1, '\\n');"
+  TICK: 8079 STAGE: WRITEBACK PC: 132 INSTR_PC: 128 IR: 4040000A EPC: 308 IE: 1 IRQ: - r1=10 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 0000000A BRANCH: 1 INSTR: ADDI r1, r0, 10 SOURCE: 34 "out(1, '\\n');"
+  TICK: 8080 STAGE: FETCH PC: 132 INSTR_PC: 132 IR: 68400001 EPC: 308 IE: 1 IRQ: - r1=10 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 0000000A BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 34 "out(1, '\\n');"
+  TICK: 8081 STAGE: DECODE PC: 132 INSTR_PC: 132 IR: 68400001 EPC: 308 IE: 1 IRQ: - r1=10 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 0000000A BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 34 "out(1, '\\n');"
+  TICK: 8082 STAGE: EXECUTE PC: 132 INSTR_PC: 132 IR: 68400001 EPC: 308 IE: 1 IRQ: - r1=10 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 0000000A BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 34 "out(1, '\\n');"
+  TICK: 8083 STAGE: MEMORY PC: 136 INSTR_PC: 132 IR: 68400001 EPC: 308 IE: 1 IRQ: - r1=10 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 0000000A BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 34 "out(1, '\\n');"
+  OUT PORT: 1 VALUE: 10
+  TICK: 8084 STAGE: FETCH PC: 136 INSTR_PC: 136 IR: 90000000 EPC: 308 IE: 1 IRQ: - r1=10 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 0000000A BRANCH: 1 INSTR: HALT SOURCE: 0 '<generated>'
+  TICK: 8085 STAGE: DECODE PC: 136 INSTR_PC: 136 IR: 90000000 EPC: 308 IE: 1 IRQ: - r1=10 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=120 ALU: 0000000A BRANCH: 1 INSTR: HALT SOURCE: 0 '<generated>'

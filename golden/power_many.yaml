@@ -1,0 +1,1692 @@
+name: power_many
+source: |-
+  var input = arr(16);
+  var input_count = 0;
+  var current = 0;
+  var sign = 1;
+  var has_digit = 0;
+  var invalid = 0;
+  var done = 0;
+  var power_error = 0;
+
+  handler 1 {
+      var char = in(1);
+      if (char == '-' && !has_digit) {
+          sign = -1;
+      } else {
+          if (char >= '0' && char <= '9') {
+              current = current * 10 + char - '0';
+              has_digit = 1;
+          } else {
+              if (has_digit) {
+                  if (input_count < 16) {
+                      input[input_count] = current * sign;
+                      input_count = input_count + 1;
+                  } else {
+                      invalid = 1;
+                  }
+                  current = 0;
+                  sign = 1;
+                  has_digit = 0;
+              } else {
+                  if (sign == -1) {
+                      invalid = 1;
+                      sign = 1;
+                  }
+                  if (char != ' ' && char != '\n') {
+                      invalid = 1;
+                  }
+              }
+              if (char == '\n') {
+                  done = 1;
+              }
+          }
+      }
+  }
+
+  fun power(base, exponent) {
+      var value = 1;
+      power_error = 0;
+      if (exponent < 0) {
+          power_error = 1;
+          return 0;
+      }
+      while (exponent > 0) {
+          if (base > 0) {
+              if (value > 2147483647 / base || value < -2147483648 / base) {
+                  power_error = 2;
+                  return 0;
+              }
+          } else {
+              if (base < -1) {
+                  if (value > -2147483648 / base || value < 2147483647 / base) {
+                      power_error = 2;
+                      return 0;
+                  }
+              } else {
+                  if (base == -1 && value == -2147483648) {
+                      power_error = 2;
+                      return 0;
+                  }
+              }
+          }
+          value = value * base;
+          exponent = exponent - 1;
+      }
+      return value;
+  }
+
+  fun print_positive(value) {
+      if (value >= 10) {
+          print_positive(value / 10);
+      }
+      out(1, value % 10 + '0');
+  }
+
+  fun print_number(value) {
+      if (value < 0) {
+          out(1, '-');
+          if (value == -2147483648) {
+              out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');
+              out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');
+              return;
+          }
+          value = -value;
+      }
+      print_positive(value);
+  }
+
+  fun print_invalid() {
+      out(1, '-');
+      out(1, '1');
+      out(1, '\n');
+  }
+
+  fun print_overflow() {
+      var index = 0;
+      while (index < 8) {
+          out(1, 'C');
+          index = index + 1;
+      }
+      out(1, '\n');
+  }
+
+  while (!done) {
+  }
+
+  var pairs = 0;
+  var index = 0;
+  if (input_count > 0) {
+      pairs = input[0];
+  } else {
+      invalid = 1;
+  }
+  if (pairs <= 0 || input_count != pairs * 2 + 1) {
+      invalid = 1;
+  }
+
+  if (invalid) {
+      print_invalid();
+  } else {
+      while (index < pairs && !power_error) {
+          var value = power(input[index * 2 + 1], input[index * 2 + 2]);
+          if (!power_error) {
+              print_number(value);
+              if (index + 1 < pairs) {
+                  out(1, ' ');
+              }
+          }
+          index = index + 1;
+      }
+      if (power_error == 1) {
+          print_invalid();
+      } else {
+          if (power_error == 2) {
+              print_overflow();
+          } else {
+              out(1, '\n');
+          }
+      }
+  }
+ast: |-
+  program
+   global_variable 'input'
+    array '16'
+   global_variable 'input_count'
+    integer '0'
+   global_variable 'current'
+    integer '0'
+   global_variable 'sign'
+    integer '1'
+   global_variable 'has_digit'
+    integer '0'
+   global_variable 'invalid'
+    integer '0'
+   global_variable 'done'
+    integer '0'
+   global_variable 'power_error'
+    integer '0'
+   handler '1'
+    block
+     variable 'char'
+      in '1'
+     if
+      binary '&&'
+       binary '=='
+        name 'char'
+        char '-'
+       unary '!'
+        name 'has_digit'
+      block
+       assignment
+        name 'sign'
+        unary '-'
+         integer '1'
+      block
+       if
+        binary '&&'
+         binary '>='
+          name 'char'
+          char '0'
+         binary '<='
+          name 'char'
+          char '9'
+        block
+         assignment
+          name 'current'
+          binary '-'
+           binary '+'
+            binary '*'
+             name 'current'
+             integer '10'
+            name 'char'
+           char '0'
+         assignment
+          name 'has_digit'
+          integer '1'
+        block
+         if
+          name 'has_digit'
+          block
+           if
+            binary '<'
+             name 'input_count'
+             integer '16'
+            block
+             assignment
+              index
+               name 'input'
+               name 'input_count'
+              binary '*'
+               name 'current'
+               name 'sign'
+             assignment
+              name 'input_count'
+              binary '+'
+               name 'input_count'
+               integer '1'
+            block
+             assignment
+              name 'invalid'
+              integer '1'
+           assignment
+            name 'current'
+            integer '0'
+           assignment
+            name 'sign'
+            integer '1'
+           assignment
+            name 'has_digit'
+            integer '0'
+          block
+           if
+            binary '=='
+             name 'sign'
+             unary '-'
+              integer '1'
+            block
+             assignment
+              name 'invalid'
+              integer '1'
+             assignment
+              name 'sign'
+              integer '1'
+           if
+            binary '&&'
+             binary '!='
+              name 'char'
+              char ' '
+             binary '!='
+              name 'char'
+              char '\n'
+            block
+             assignment
+              name 'invalid'
+              integer '1'
+         if
+          binary '=='
+           name 'char'
+           char '\n'
+          block
+           assignment
+            name 'done'
+            integer '1'
+   function 'power'
+    parameters
+     parameter 'base'
+     parameter 'exponent'
+    block
+     variable 'value'
+      integer '1'
+     assignment
+      name 'power_error'
+      integer '0'
+     if
+      binary '<'
+       name 'exponent'
+       integer '0'
+      block
+       assignment
+        name 'power_error'
+        integer '1'
+       return
+        integer '0'
+     while
+      binary '>'
+       name 'exponent'
+       integer '0'
+      block
+       if
+        binary '>'
+         name 'base'
+         integer '0'
+        block
+         if
+          binary '||'
+           binary '>'
+            name 'value'
+            binary '/'
+             integer '2147483647'
+             name 'base'
+           binary '<'
+            name 'value'
+            binary '/'
+             unary '-'
+              integer '2147483648'
+             name 'base'
+          block
+           assignment
+            name 'power_error'
+            integer '2'
+           return
+            integer '0'
+        block
+         if
+          binary '<'
+           name 'base'
+           unary '-'
+            integer '1'
+          block
+           if
+            binary '||'
+             binary '>'
+              name 'value'
+              binary '/'
+               unary '-'
+                integer '2147483648'
+               name 'base'
+             binary '<'
+              name 'value'
+              binary '/'
+               integer '2147483647'
+               name 'base'
+            block
+             assignment
+              name 'power_error'
+              integer '2'
+             return
+              integer '0'
+          block
+           if
+            binary '&&'
+             binary '=='
+              name 'base'
+              unary '-'
+               integer '1'
+             binary '=='
+              name 'value'
+              unary '-'
+               integer '2147483648'
+            block
+             assignment
+              name 'power_error'
+              integer '2'
+             return
+              integer '0'
+       assignment
+        name 'value'
+        binary '*'
+         name 'value'
+         name 'base'
+       assignment
+        name 'exponent'
+        binary '-'
+         name 'exponent'
+         integer '1'
+     return
+      name 'value'
+   function 'print_positive'
+    parameters
+     parameter 'value'
+    block
+     if
+      binary '>='
+       name 'value'
+       integer '10'
+      block
+       expression_statement
+        call 'print_positive'
+         binary '/'
+          name 'value'
+          integer '10'
+     out '1'
+      binary '+'
+       binary '%'
+        name 'value'
+        integer '10'
+       char '0'
+   function 'print_number'
+    parameters
+     parameter 'value'
+    block
+     if
+      binary '<'
+       name 'value'
+       integer '0'
+      block
+       out '1'
+        char '-'
+       if
+        binary '=='
+         name 'value'
+         unary '-'
+          integer '2147483648'
+        block
+         out '1'
+          char '2'
+         out '1'
+          char '1'
+         out '1'
+          char '4'
+         out '1'
+          char '7'
+         out '1'
+          char '4'
+         out '1'
+          char '8'
+         out '1'
+          char '3'
+         out '1'
+          char '6'
+         out '1'
+          char '4'
+         out '1'
+          char '8'
+         return
+       assignment
+        name 'value'
+        unary '-'
+         name 'value'
+     expression_statement
+      call 'print_positive'
+       name 'value'
+   function 'print_invalid'
+    parameters
+    block
+     out '1'
+      char '-'
+     out '1'
+      char '1'
+     out '1'
+      char '\n'
+   function 'print_overflow'
+    parameters
+    block
+     variable 'index'
+      integer '0'
+     while
+      binary '<'
+       name 'index'
+       integer '8'
+      block
+       out '1'
+        char 'C'
+       assignment
+        name 'index'
+        binary '+'
+         name 'index'
+         integer '1'
+     out '1'
+      char '\n'
+   while
+    unary '!'
+     name 'done'
+    block
+   global_variable 'pairs'
+    integer '0'
+   global_variable 'index'
+    integer '0'
+   if
+    binary '>'
+     name 'input_count'
+     integer '0'
+    block
+     assignment
+      name 'pairs'
+      index
+       name 'input'
+       integer '0'
+    block
+     assignment
+      name 'invalid'
+      integer '1'
+   if
+    binary '||'
+     binary '<='
+      name 'pairs'
+      integer '0'
+     binary '!='
+      name 'input_count'
+      binary '+'
+       binary '*'
+        name 'pairs'
+        integer '2'
+       integer '1'
+    block
+     assignment
+      name 'invalid'
+      integer '1'
+   if
+    name 'invalid'
+    block
+     expression_statement
+      call 'print_invalid'
+    block
+     while
+      binary '&&'
+       binary '<'
+        name 'index'
+        name 'pairs'
+       unary '!'
+        name 'power_error'
+      block
+       variable 'value'
+        call 'power'
+         index
+          name 'input'
+          binary '+'
+           binary '*'
+            name 'index'
+            integer '2'
+           integer '1'
+         index
+          name 'input'
+          binary '+'
+           binary '*'
+            name 'index'
+            integer '2'
+           integer '2'
+       if
+        unary '!'
+         name 'power_error'
+        block
+         expression_statement
+          call 'print_number'
+           name 'value'
+         if
+          binary '<'
+           binary '+'
+            name 'index'
+            integer '1'
+           name 'pairs'
+          block
+           out '1'
+            char ' '
+       assignment
+        name 'index'
+        binary '+'
+         name 'index'
+         integer '1'
+     if
+      binary '=='
+       name 'power_error'
+       integer '1'
+      block
+       expression_statement
+        call 'print_invalid'
+      block
+       if
+        binary '=='
+         name 'power_error'
+         integer '2'
+        block
+         expression_statement
+          call 'print_overflow'
+        block
+         out '1'
+          char '\n'
+input: [[200, 1, "2"], [1200, 1, " "], [2200, 1, "2"], [3200, 1, " "], [4200, 1, "1"], [5200, 1, "0"], [6200, 1, " "], [7200, 1, "3"], [8200, 1, " "], [9200, 1, "5"], [10200, 1, "\n"]]
+vector_count: 2
+data_words: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2147483647, -2147483648, -2147483648, 2147483647, -2147483648, -2147483648]
+instruction_memory_base64: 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
+program_file_base64: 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
+data_file_base64: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///9/AAAAgAAAAID///9/AAAAgAAAAIA=
+debug_map: {"0": {"line": 0, "text": "<generated>"}, "4": {"line": 0, "text": "<generated>"}, "8": {"line": 0, "text": "<generated>"}, "12": {"line": 0, "text": "<generated>"}, "16": {"line": 0, "text": "<generated>"}, "20": {"line": 113, "text": "while (!done) {"}, "24": {"line": 113, "text": "while (!done) {"}, "28": {"line": 113, "text": "while (!done) {"}, "32": {"line": 113, "text": "while (!done) {"}, "36": {"line": 113, "text": "while (!done) {"}, "40": {"line": 113, "text": "while (!done) {"}, "44": {"line": 113, "text": "while (!done) {"}, "48": {"line": 113, "text": "while (!done) {"}, "52": {"line": 118, "text": "if (input_count > 0) {"}, "56": {"line": 118, "text": "if (input_count > 0) {"}, "60": {"line": 118, "text": "if (input_count > 0) {"}, "64": {"line": 118, "text": "if (input_count > 0) {"}, "68": {"line": 118, "text": "if (input_count > 0) {"}, "72": {"line": 118, "text": "if (input_count > 0) {"}, "76": {"line": 118, "text": "if (input_count > 0) {"}, "80": {"line": 118, "text": "if (input_count > 0) {"}, "84": {"line": 118, "text": "if (input_count > 0) {"}, "88": {"line": 118, "text": "if (input_count > 0) {"}, "92": {"line": 118, "text": "if (input_count > 0) {"}, "96": {"line": 119, "text": "    pairs = input[0];"}, "100": {"line": 119, "text": "    pairs = input[0];"}, "104": {"line": 119, "text": "    pairs = input[0];"}, "108": {"line": 119, "text": "    pairs = input[0];"}, "112": {"line": 119, "text": "    pairs = input[0];"}, "116": {"line": 119, "text": "    pairs = input[0];"}, "120": {"line": 119, "text": "    pairs = input[0];"}, "124": {"line": 119, "text": "    pairs = input[0];"}, "128": {"line": 119, "text": "    pairs = input[0];"}, "132": {"line": 119, "text": "    pairs = input[0];"}, "136": {"line": 119, "text": "    pairs = input[0];"}, "140": {"line": 118, "text": "if (input_count > 0) {"}, "144": {"line": 121, "text": "    invalid = 1;"}, "148": {"line": 121, "text": "    invalid = 1;"}, "152": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "156": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "160": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "164": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "168": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "172": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "176": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "180": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "184": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "188": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "192": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "196": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "200": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "204": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "208": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "212": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "216": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "220": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "224": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "228": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "232": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "236": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "240": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "244": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "248": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "252": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "256": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "260": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "264": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "268": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "272": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "276": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "280": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "284": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "288": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "292": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "296": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "300": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "304": {"line": 123, "text": "if (pairs <= 0 || input_count != pairs * 2 + 1) {"}, "308": {"line": 124, "text": "    invalid = 1;"}, "312": {"line": 124, "text": "    invalid = 1;"}, "316": {"line": 127, "text": "if (invalid) {"}, "320": {"line": 127, "text": "if (invalid) {"}, "324": {"line": 128, "text": "    print_invalid();"}, "328": {"line": 127, "text": "if (invalid) {"}, "332": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "336": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "340": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "344": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "348": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "352": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "356": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "360": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "364": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "368": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "372": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "376": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "380": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "384": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "388": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "392": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "396": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "400": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "404": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "408": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "412": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "416": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "420": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "424": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "428": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "432": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "436": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "440": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "444": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "448": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "452": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "456": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "460": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "464": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "468": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "472": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "476": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "480": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "484": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "488": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "492": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "496": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "500": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "504": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "508": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "512": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "516": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "520": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "524": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "528": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "532": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "536": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "540": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "544": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "548": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "552": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "556": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "560": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "564": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "568": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "572": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "576": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "580": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "584": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "588": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "592": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "596": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "600": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "604": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "608": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "612": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "616": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "620": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "624": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "628": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "632": {"line": 131, "text": "        var value = power(input[index * 2 + 1], input[index * 2 + 2]);"}, "636": {"line": 132, "text": "        if (!power_error) {"}, "640": {"line": 132, "text": "        if (!power_error) {"}, "644": {"line": 132, "text": "        if (!power_error) {"}, "648": {"line": 132, "text": "        if (!power_error) {"}, "652": {"line": 132, "text": "        if (!power_error) {"}, "656": {"line": 132, "text": "        if (!power_error) {"}, "660": {"line": 132, "text": "        if (!power_error) {"}, "664": {"line": 133, "text": "            print_number(value);"}, "668": {"line": 133, "text": "            print_number(value);"}, "672": {"line": 133, "text": "            print_number(value);"}, "676": {"line": 133, "text": "            print_number(value);"}, "680": {"line": 133, "text": "            print_number(value);"}, "684": {"line": 133, "text": "            print_number(value);"}, "688": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "692": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "696": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "700": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "704": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "708": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "712": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "716": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "720": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "724": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "728": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "732": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "736": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "740": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "744": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "748": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "752": {"line": 134, "text": "            if (index + 1 < pairs) {"}, "756": {"line": 135, "text": "                out(1, ' ');"}, "760": {"line": 135, "text": "                out(1, ' ');"}, "764": {"line": 138, "text": "        index = index + 1;"}, "768": {"line": 138, "text": "        index = index + 1;"}, "772": {"line": 138, "text": "        index = index + 1;"}, "776": {"line": 138, "text": "        index = index + 1;"}, "780": {"line": 138, "text": "        index = index + 1;"}, "784": {"line": 138, "text": "        index = index + 1;"}, "788": {"line": 138, "text": "        index = index + 1;"}, "792": {"line": 138, "text": "        index = index + 1;"}, "796": {"line": 130, "text": "    while (index < pairs && !power_error) {"}, "800": {"line": 140, "text": "    if (power_error == 1) {"}, "804": {"line": 140, "text": "    if (power_error == 1) {"}, "808": {"line": 140, "text": "    if (power_error == 1) {"}, "812": {"line": 140, "text": "    if (power_error == 1) {"}, "816": {"line": 140, "text": "    if (power_error == 1) {"}, "820": {"line": 140, "text": "    if (power_error == 1) {"}, "824": {"line": 140, "text": "    if (power_error == 1) {"}, "828": {"line": 140, "text": "    if (power_error == 1) {"}, "832": {"line": 140, "text": "    if (power_error == 1) {"}, "836": {"line": 140, "text": "    if (power_error == 1) {"}, "840": {"line": 140, "text": "    if (power_error == 1) {"}, "844": {"line": 141, "text": "        print_invalid();"}, "848": {"line": 140, "text": "    if (power_error == 1) {"}, "852": {"line": 143, "text": "        if (power_error == 2) {"}, "856": {"line": 143, "text": "        if (power_error == 2) {"}, "860": {"line": 143, "text": "        if (power_error == 2) {"}, "864": {"line": 143, "text": "        if (power_error == 2) {"}, "868": {"line": 143, "text": "        if (power_error == 2) {"}, "872": {"line": 143, "text": "        if (power_error == 2) {"}, "876": {"line": 143, "text": "        if (power_error == 2) {"}, "880": {"line": 143, "text": "        if (power_error == 2) {"}, "884": {"line": 143, "text": "        if (power_error == 2) {"}, "888": {"line": 143, "text": "        if (power_error == 2) {"}, "892": {"line": 143, "text": "        if (power_error == 2) {"}, "896": {"line": 144, "text": "            print_overflow();"}, "900": {"line": 143, "text": "        if (power_error == 2) {"}, "904": {"line": 146, "text": "            out(1, '\\n');"}, "908": {"line": 146, "text": "            out(1, '\\n');"}, "912": {"line": 0, "text": "<generated>"}, "916": {"line": 0, "text": "<generated>"}, "920": {"line": 0, "text": "<generated>"}, "924": {"line": 0, "text": "<generated>"}, "928": {"line": 0, "text": "<generated>"}, "932": {"line": 0, "text": "<generated>"}, "936": {"line": 0, "text": "<generated>"}, "940": {"line": 0, "text": "<generated>"}, "944": {"line": 0, "text": "<generated>"}, "948": {"line": 0, "text": "<generated>"}, "952": {"line": 0, "text": "<generated>"}, "956": {"line": 0, "text": "<generated>"}, "960": {"line": 0, "text": "<generated>"}, "964": {"line": 47, "text": "    var value = 1;"}, "968": {"line": 47, "text": "    var value = 1;"}, "972": {"line": 48, "text": "    power_error = 0;"}, "976": {"line": 48, "text": "    power_error = 0;"}, "980": {"line": 49, "text": "    if (exponent < 0) {"}, "984": {"line": 49, "text": "    if (exponent < 0) {"}, "988": {"line": 49, "text": "    if (exponent < 0) {"}, "992": {"line": 49, "text": "    if (exponent < 0) {"}, "996": {"line": 49, "text": "    if (exponent < 0) {"}, "1000": {"line": 49, "text": "    if (exponent < 0) {"}, "1004": {"line": 49, "text": "    if (exponent < 0) {"}, "1008": {"line": 49, "text": "    if (exponent < 0) {"}, "1012": {"line": 49, "text": "    if (exponent < 0) {"}, "1016": {"line": 49, "text": "    if (exponent < 0) {"}, "1020": {"line": 49, "text": "    if (exponent < 0) {"}, "1024": {"line": 50, "text": "        power_error = 1;"}, "1028": {"line": 50, "text": "        power_error = 1;"}, "1032": {"line": 51, "text": "        return 0;"}, "1036": {"line": 51, "text": "        return 0;"}, "1040": {"line": 53, "text": "    while (exponent > 0) {"}, "1044": {"line": 53, "text": "    while (exponent > 0) {"}, "1048": {"line": 53, "text": "    while (exponent > 0) {"}, "1052": {"line": 53, "text": "    while (exponent > 0) {"}, "1056": {"line": 53, "text": "    while (exponent > 0) {"}, "1060": {"line": 53, "text": "    while (exponent > 0) {"}, "1064": {"line": 53, "text": "    while (exponent > 0) {"}, "1068": {"line": 53, "text": "    while (exponent > 0) {"}, "1072": {"line": 53, "text": "    while (exponent > 0) {"}, "1076": {"line": 53, "text": "    while (exponent > 0) {"}, "1080": {"line": 53, "text": "    while (exponent > 0) {"}, "1084": {"line": 54, "text": "        if (base > 0) {"}, "1088": {"line": 54, "text": "        if (base > 0) {"}, "1092": {"line": 54, "text": "        if (base > 0) {"}, "1096": {"line": 54, "text": "        if (base > 0) {"}, "1100": {"line": 54, "text": "        if (base > 0) {"}, "1104": {"line": 54, "text": "        if (base > 0) {"}, "1108": {"line": 54, "text": "        if (base > 0) {"}, "1112": {"line": 54, "text": "        if (base > 0) {"}, "1116": {"line": 54, "text": "        if (base > 0) {"}, "1120": {"line": 54, "text": "        if (base > 0) {"}, "1124": {"line": 54, "text": "        if (base > 0) {"}, "1128": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1132": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1136": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1140": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1144": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1148": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1152": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1156": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1160": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1164": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1168": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1172": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1176": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1180": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1184": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1188": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1192": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1196": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1200": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1204": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1208": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1212": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1216": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1220": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1224": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1228": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1232": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1236": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1240": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1244": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1248": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1252": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1256": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1260": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1264": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1268": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1272": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1276": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1280": {"line": 55, "text": "            if (value > 2147483647 / base || value < -2147483648 / base) {"}, "1284": {"line": 56, "text": "                power_error = 2;"}, "1288": {"line": 56, "text": "                power_error = 2;"}, "1292": {"line": 57, "text": "                return 0;"}, "1296": {"line": 57, "text": "                return 0;"}, "1300": {"line": 54, "text": "        if (base > 0) {"}, "1304": {"line": 60, "text": "            if (base < -1) {"}, "1308": {"line": 60, "text": "            if (base < -1) {"}, "1312": {"line": 60, "text": "            if (base < -1) {"}, "1316": {"line": 60, "text": "            if (base < -1) {"}, "1320": {"line": 60, "text": "            if (base < -1) {"}, "1324": {"line": 60, "text": "            if (base < -1) {"}, "1328": {"line": 60, "text": "            if (base < -1) {"}, "1332": {"line": 60, "text": "            if (base < -1) {"}, "1336": {"line": 60, "text": "            if (base < -1) {"}, "1340": {"line": 60, "text": "            if (base < -1) {"}, "1344": {"line": 60, "text": "            if (base < -1) {"}, "1348": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1352": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1356": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1360": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1364": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1368": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1372": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1376": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1380": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1384": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1388": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1392": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1396": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1400": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1404": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1408": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1412": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1416": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1420": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1424": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1428": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1432": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1436": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1440": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1444": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1448": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1452": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1456": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1460": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1464": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1468": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1472": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1476": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1480": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1484": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1488": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1492": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1496": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1500": {"line": 61, "text": "                if (value > -2147483648 / base || value < 2147483647 / base) {"}, "1504": {"line": 62, "text": "                    power_error = 2;"}, "1508": {"line": 62, "text": "                    power_error = 2;"}, "1512": {"line": 63, "text": "                    return 0;"}, "1516": {"line": 63, "text": "                    return 0;"}, "1520": {"line": 60, "text": "            if (base < -1) {"}, "1524": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1528": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1532": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1536": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1540": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1544": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1548": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1552": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1556": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1560": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1564": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1568": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1572": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1576": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1580": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1584": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1588": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1592": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1596": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1600": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1604": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1608": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1612": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1616": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1620": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1624": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1628": {"line": 66, "text": "                if (base == -1 && value == -2147483648) {"}, "1632": {"line": 67, "text": "                    power_error = 2;"}, "1636": {"line": 67, "text": "                    power_error = 2;"}, "1640": {"line": 68, "text": "                    return 0;"}, "1644": {"line": 68, "text": "                    return 0;"}, "1648": {"line": 72, "text": "        value = value * base;"}, "1652": {"line": 72, "text": "        value = value * base;"}, "1656": {"line": 72, "text": "        value = value * base;"}, "1660": {"line": 72, "text": "        value = value * base;"}, "1664": {"line": 72, "text": "        value = value * base;"}, "1668": {"line": 72, "text": "        value = value * base;"}, "1672": {"line": 72, "text": "        value = value * base;"}, "1676": {"line": 72, "text": "        value = value * base;"}, "1680": {"line": 73, "text": "        exponent = exponent - 1;"}, "1684": {"line": 73, "text": "        exponent = exponent - 1;"}, "1688": {"line": 73, "text": "        exponent = exponent - 1;"}, "1692": {"line": 73, "text": "        exponent = exponent - 1;"}, "1696": {"line": 73, "text": "        exponent = exponent - 1;"}, "1700": {"line": 73, "text": "        exponent = exponent - 1;"}, "1704": {"line": 73, "text": "        exponent = exponent - 1;"}, "1708": {"line": 73, "text": "        exponent = exponent - 1;"}, "1712": {"line": 53, "text": "    while (exponent > 0) {"}, "1716": {"line": 75, "text": "    return value;"}, "1720": {"line": 75, "text": "    return value;"}, "1724": {"line": 0, "text": "<generated>"}, "1728": {"line": 0, "text": "<generated>"}, "1732": {"line": 0, "text": "<generated>"}, "1736": {"line": 0, "text": "<generated>"}, "1740": {"line": 0, "text": "<generated>"}, "1744": {"line": 0, "text": "<generated>"}, "1748": {"line": 0, "text": "<generated>"}, "1752": {"line": 0, "text": "<generated>"}, "1756": {"line": 0, "text": "<generated>"}, "1760": {"line": 0, "text": "<generated>"}, "1764": {"line": 0, "text": "<generated>"}, "1768": {"line": 0, "text": "<generated>"}, "1772": {"line": 0, "text": "<generated>"}, "1776": {"line": 0, "text": "<generated>"}, "1780": {"line": 0, "text": "<generated>"}, "1784": {"line": 0, "text": "<generated>"}, "1788": {"line": 0, "text": "<generated>"}, "1792": {"line": 0, "text": "<generated>"}, "1796": {"line": 0, "text": "<generated>"}, "1800": {"line": 79, "text": "    if (value >= 10) {"}, "1804": {"line": 79, "text": "    if (value >= 10) {"}, "1808": {"line": 79, "text": "    if (value >= 10) {"}, "1812": {"line": 79, "text": "    if (value >= 10) {"}, "1816": {"line": 79, "text": "    if (value >= 10) {"}, "1820": {"line": 79, "text": "    if (value >= 10) {"}, "1824": {"line": 79, "text": "    if (value >= 10) {"}, "1828": {"line": 79, "text": "    if (value >= 10) {"}, "1832": {"line": 79, "text": "    if (value >= 10) {"}, "1836": {"line": 79, "text": "    if (value >= 10) {"}, "1840": {"line": 79, "text": "    if (value >= 10) {"}, "1844": {"line": 80, "text": "        print_positive(value / 10);"}, "1848": {"line": 80, "text": "        print_positive(value / 10);"}, "1852": {"line": 80, "text": "        print_positive(value / 10);"}, "1856": {"line": 80, "text": "        print_positive(value / 10);"}, "1860": {"line": 80, "text": "        print_positive(value / 10);"}, "1864": {"line": 80, "text": "        print_positive(value / 10);"}, "1868": {"line": 80, "text": "        print_positive(value / 10);"}, "1872": {"line": 80, "text": "        print_positive(value / 10);"}, "1876": {"line": 80, "text": "        print_positive(value / 10);"}, "1880": {"line": 80, "text": "        print_positive(value / 10);"}, "1884": {"line": 80, "text": "        print_positive(value / 10);"}, "1888": {"line": 80, "text": "        print_positive(value / 10);"}, "1892": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1896": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1900": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1904": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1908": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1912": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1916": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1920": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1924": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1928": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1932": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1936": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1940": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1944": {"line": 82, "text": "    out(1, value % 10 + '0');"}, "1948": {"line": 0, "text": "<generated>"}, "1952": {"line": 0, "text": "<generated>"}, "1956": {"line": 0, "text": "<generated>"}, "1960": {"line": 0, "text": "<generated>"}, "1964": {"line": 0, "text": "<generated>"}, "1968": {"line": 0, "text": "<generated>"}, "1972": {"line": 0, "text": "<generated>"}, "1976": {"line": 0, "text": "<generated>"}, "1980": {"line": 0, "text": "<generated>"}, "1984": {"line": 0, "text": "<generated>"}, "1988": {"line": 0, "text": "<generated>"}, "1992": {"line": 0, "text": "<generated>"}, "1996": {"line": 0, "text": "<generated>"}, "2000": {"line": 0, "text": "<generated>"}, "2004": {"line": 0, "text": "<generated>"}, "2008": {"line": 0, "text": "<generated>"}, "2012": {"line": 0, "text": "<generated>"}, "2016": {"line": 86, "text": "    if (value < 0) {"}, "2020": {"line": 86, "text": "    if (value < 0) {"}, "2024": {"line": 86, "text": "    if (value < 0) {"}, "2028": {"line": 86, "text": "    if (value < 0) {"}, "2032": {"line": 86, "text": "    if (value < 0) {"}, "2036": {"line": 86, "text": "    if (value < 0) {"}, "2040": {"line": 86, "text": "    if (value < 0) {"}, "2044": {"line": 86, "text": "    if (value < 0) {"}, "2048": {"line": 86, "text": "    if (value < 0) {"}, "2052": {"line": 86, "text": "    if (value < 0) {"}, "2056": {"line": 86, "text": "    if (value < 0) {"}, "2060": {"line": 87, "text": "        out(1, '-');"}, "2064": {"line": 87, "text": "        out(1, '-');"}, "2068": {"line": 88, "text": "        if (value == -2147483648) {"}, "2072": {"line": 88, "text": "        if (value == -2147483648) {"}, "2076": {"line": 88, "text": "        if (value == -2147483648) {"}, "2080": {"line": 88, "text": "        if (value == -2147483648) {"}, "2084": {"line": 88, "text": "        if (value == -2147483648) {"}, "2088": {"line": 88, "text": "        if (value == -2147483648) {"}, "2092": {"line": 88, "text": "        if (value == -2147483648) {"}, "2096": {"line": 88, "text": "        if (value == -2147483648) {"}, "2100": {"line": 88, "text": "        if (value == -2147483648) {"}, "2104": {"line": 88, "text": "        if (value == -2147483648) {"}, "2108": {"line": 88, "text": "        if (value == -2147483648) {"}, "2112": {"line": 89, "text": "            out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');"}, "2116": {"line": 89, "text": "            out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');"}, "2120": {"line": 89, "text": "            out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');"}, "2124": {"line": 89, "text": "            out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');"}, "2128": {"line": 89, "text": "            out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');"}, "2132": {"line": 89, "text": "            out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');"}, "2136": {"line": 89, "text": "            out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');"}, "2140": {"line": 89, "text": "            out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');"}, "2144": {"line": 89, "text": "            out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');"}, "2148": {"line": 89, "text": "            out(1, '2'); out(1, '1'); out(1, '4'); out(1, '7'); out(1, '4');"}, "2152": {"line": 90, "text": "            out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');"}, "2156": {"line": 90, "text": "            out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');"}, "2160": {"line": 90, "text": "            out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');"}, "2164": {"line": 90, "text": "            out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');"}, "2168": {"line": 90, "text": "            out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');"}, "2172": {"line": 90, "text": "            out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');"}, "2176": {"line": 90, "text": "            out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');"}, "2180": {"line": 90, "text": "            out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');"}, "2184": {"line": 90, "text": "            out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');"}, "2188": {"line": 90, "text": "            out(1, '8'); out(1, '3'); out(1, '6'); out(1, '4'); out(1, '8');"}, "2192": {"line": 91, "text": "            return;"}, "2196": {"line": 91, "text": "            return;"}, "2200": {"line": 93, "text": "        value = -value;"}, "2204": {"line": 93, "text": "        value = -value;"}, "2208": {"line": 93, "text": "        value = -value;"}, "2212": {"line": 95, "text": "    print_positive(value);"}, "2216": {"line": 95, "text": "    print_positive(value);"}, "2220": {"line": 95, "text": "    print_positive(value);"}, "2224": {"line": 95, "text": "    print_positive(value);"}, "2228": {"line": 95, "text": "    print_positive(value);"}, "2232": {"line": 95, "text": "    print_positive(value);"}, "2236": {"line": 0, "text": "<generated>"}, "2240": {"line": 0, "text": "<generated>"}, "2244": {"line": 0, "text": "<generated>"}, "2248": {"line": 0, "text": "<generated>"}, "2252": {"line": 0, "text": "<generated>"}, "2256": {"line": 0, "text": "<generated>"}, "2260": {"line": 0, "text": "<generated>"}, "2264": {"line": 0, "text": "<generated>"}, "2268": {"line": 0, "text": "<generated>"}, "2272": {"line": 0, "text": "<generated>"}, "2276": {"line": 0, "text": "<generated>"}, "2280": {"line": 0, "text": "<generated>"}, "2284": {"line": 0, "text": "<generated>"}, "2288": {"line": 0, "text": "<generated>"}, "2292": {"line": 99, "text": "    out(1, '-');"}, "2296": {"line": 99, "text": "    out(1, '-');"}, "2300": {"line": 100, "text": "    out(1, '1');"}, "2304": {"line": 100, "text": "    out(1, '1');"}, "2308": {"line": 101, "text": "    out(1, '\\n');"}, "2312": {"line": 101, "text": "    out(1, '\\n');"}, "2316": {"line": 0, "text": "<generated>"}, "2320": {"line": 0, "text": "<generated>"}, "2324": {"line": 0, "text": "<generated>"}, "2328": {"line": 0, "text": "<generated>"}, "2332": {"line": 0, "text": "<generated>"}, "2336": {"line": 0, "text": "<generated>"}, "2340": {"line": 0, "text": "<generated>"}, "2344": {"line": 0, "text": "<generated>"}, "2348": {"line": 0, "text": "<generated>"}, "2352": {"line": 0, "text": "<generated>"}, "2356": {"line": 0, "text": "<generated>"}, "2360": {"line": 0, "text": "<generated>"}, "2364": {"line": 0, "text": "<generated>"}, "2368": {"line": 105, "text": "    var index = 0;"}, "2372": {"line": 105, "text": "    var index = 0;"}, "2376": {"line": 106, "text": "    while (index < 8) {"}, "2380": {"line": 106, "text": "    while (index < 8) {"}, "2384": {"line": 106, "text": "    while (index < 8) {"}, "2388": {"line": 106, "text": "    while (index < 8) {"}, "2392": {"line": 106, "text": "    while (index < 8) {"}, "2396": {"line": 106, "text": "    while (index < 8) {"}, "2400": {"line": 106, "text": "    while (index < 8) {"}, "2404": {"line": 106, "text": "    while (index < 8) {"}, "2408": {"line": 106, "text": "    while (index < 8) {"}, "2412": {"line": 106, "text": "    while (index < 8) {"}, "2416": {"line": 106, "text": "    while (index < 8) {"}, "2420": {"line": 107, "text": "        out(1, 'C');"}, "2424": {"line": 107, "text": "        out(1, 'C');"}, "2428": {"line": 108, "text": "        index = index + 1;"}, "2432": {"line": 108, "text": "        index = index + 1;"}, "2436": {"line": 108, "text": "        index = index + 1;"}, "2440": {"line": 108, "text": "        index = index + 1;"}, "2444": {"line": 108, "text": "        index = index + 1;"}, "2448": {"line": 108, "text": "        index = index + 1;"}, "2452": {"line": 108, "text": "        index = index + 1;"}, "2456": {"line": 108, "text": "        index = index + 1;"}, "2460": {"line": 106, "text": "    while (index < 8) {"}, "2464": {"line": 110, "text": "    out(1, '\\n');"}, "2468": {"line": 110, "text": "    out(1, '\\n');"}, "2472": {"line": 0, "text": "<generated>"}, "2476": {"line": 0, "text": "<generated>"}, "2480": {"line": 0, "text": "<generated>"}, "2484": {"line": 0, "text": "<generated>"}, "2488": {"line": 0, "text": "<generated>"}, "2492": {"line": 0, "text": "<generated>"}, "2496": {"line": 0, "text": "<generated>"}, "2500": {"line": 0, "text": "<generated>"}, "2504": {"line": 0, "text": "<generated>"}, "2508": {"line": 0, "text": "<generated>"}, "2512": {"line": 0, "text": "<generated>"}, "2516": {"line": 0, "text": "<generated>"}, "2520": {"line": 0, "text": "<generated>"}, "2524": {"line": 0, "text": "<generated>"}, "2528": {"line": 0, "text": "<generated>"}, "2532": {"line": 0, "text": "<generated>"}, "2536": {"line": 0, "text": "<generated>"}, "2540": {"line": 0, "text": "<generated>"}, "2544": {"line": 0, "text": "<generated>"}, "2548": {"line": 0, "text": "<generated>"}, "2552": {"line": 0, "text": "<generated>"}, "2556": {"line": 0, "text": "<generated>"}, "2560": {"line": 0, "text": "<generated>"}, "2564": {"line": 0, "text": "<generated>"}, "2568": {"line": 0, "text": "<generated>"}, "2572": {"line": 0, "text": "<generated>"}, "2576": {"line": 0, "text": "<generated>"}, "2580": {"line": 0, "text": "<generated>"}, "2584": {"line": 0, "text": "<generated>"}, "2588": {"line": 0, "text": "<generated>"}, "2592": {"line": 0, "text": "<generated>"}, "2596": {"line": 0, "text": "<generated>"}, "2600": {"line": 0, "text": "<generated>"}, "2604": {"line": 0, "text": "<generated>"}, "2608": {"line": 0, "text": "<generated>"}, "2612": {"line": 0, "text": "<generated>"}, "2616": {"line": 0, "text": "<generated>"}, "2620": {"line": 12, "text": "    var char = in(1);"}, "2624": {"line": 12, "text": "    var char = in(1);"}, "2628": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2632": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2636": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2640": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2644": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2648": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2652": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2656": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2660": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2664": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2668": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2672": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2676": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2680": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2684": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2688": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2692": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2696": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2700": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2704": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2708": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2712": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2716": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2720": {"line": 14, "text": "        sign = -1;"}, "2724": {"line": 14, "text": "        sign = -1;"}, "2728": {"line": 13, "text": "    if (char == '-' && !has_digit) {"}, "2732": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2736": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2740": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2744": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2748": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2752": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2756": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2760": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2764": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2768": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2772": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2776": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2780": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2784": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2788": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2792": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2796": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2800": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2804": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2808": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2812": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2816": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2820": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2824": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2828": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2832": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2836": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2840": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2844": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2848": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2852": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2856": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2860": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2864": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2868": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2872": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2876": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2880": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2884": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2888": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2892": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2896": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2900": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2904": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2908": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2912": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2916": {"line": 17, "text": "            current = current * 10 + char - '0';"}, "2920": {"line": 18, "text": "            has_digit = 1;"}, "2924": {"line": 18, "text": "            has_digit = 1;"}, "2928": {"line": 16, "text": "        if (char >= '0' && char <= '9') {"}, "2932": {"line": 20, "text": "            if (has_digit) {"}, "2936": {"line": 20, "text": "            if (has_digit) {"}, "2940": {"line": 21, "text": "                if (input_count < 16) {"}, "2944": {"line": 21, "text": "                if (input_count < 16) {"}, "2948": {"line": 21, "text": "                if (input_count < 16) {"}, "2952": {"line": 21, "text": "                if (input_count < 16) {"}, "2956": {"line": 21, "text": "                if (input_count < 16) {"}, "2960": {"line": 21, "text": "                if (input_count < 16) {"}, "2964": {"line": 21, "text": "                if (input_count < 16) {"}, "2968": {"line": 21, "text": "                if (input_count < 16) {"}, "2972": {"line": 21, "text": "                if (input_count < 16) {"}, "2976": {"line": 21, "text": "                if (input_count < 16) {"}, "2980": {"line": 21, "text": "                if (input_count < 16) {"}, "2984": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "2988": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "2992": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "2996": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3000": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3004": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3008": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3012": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3016": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3020": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3024": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3028": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3032": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3036": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3040": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3044": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3048": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3052": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3056": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3060": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3064": {"line": 22, "text": "                    input[input_count] = current * sign;"}, "3068": {"line": 23, "text": "                    input_count = input_count + 1;"}, "3072": {"line": 23, "text": "                    input_count = input_count + 1;"}, "3076": {"line": 23, "text": "                    input_count = input_count + 1;"}, "3080": {"line": 23, "text": "                    input_count = input_count + 1;"}, "3084": {"line": 23, "text": "                    input_count = input_count + 1;"}, "3088": {"line": 23, "text": "                    input_count = input_count + 1;"}, "3092": {"line": 23, "text": "                    input_count = input_count + 1;"}, "3096": {"line": 23, "text": "                    input_count = input_count + 1;"}, "3100": {"line": 21, "text": "                if (input_count < 16) {"}, "3104": {"line": 25, "text": "                    invalid = 1;"}, "3108": {"line": 25, "text": "                    invalid = 1;"}, "3112": {"line": 27, "text": "                current = 0;"}, "3116": {"line": 27, "text": "                current = 0;"}, "3120": {"line": 28, "text": "                sign = 1;"}, "3124": {"line": 28, "text": "                sign = 1;"}, "3128": {"line": 29, "text": "                has_digit = 0;"}, "3132": {"line": 29, "text": "                has_digit = 0;"}, "3136": {"line": 20, "text": "            if (has_digit) {"}, "3140": {"line": 31, "text": "                if (sign == -1) {"}, "3144": {"line": 31, "text": "                if (sign == -1) {"}, "3148": {"line": 31, "text": "                if (sign == -1) {"}, "3152": {"line": 31, "text": "                if (sign == -1) {"}, "3156": {"line": 31, "text": "                if (sign == -1) {"}, "3160": {"line": 31, "text": "                if (sign == -1) {"}, "3164": {"line": 31, "text": "                if (sign == -1) {"}, "3168": {"line": 31, "text": "                if (sign == -1) {"}, "3172": {"line": 31, "text": "                if (sign == -1) {"}, "3176": {"line": 31, "text": "                if (sign == -1) {"}, "3180": {"line": 31, "text": "                if (sign == -1) {"}, "3184": {"line": 32, "text": "                    invalid = 1;"}, "3188": {"line": 32, "text": "                    invalid = 1;"}, "3192": {"line": 33, "text": "                    sign = 1;"}, "3196": {"line": 33, "text": "                    sign = 1;"}, "3200": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3204": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3208": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3212": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3216": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3220": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3224": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3228": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3232": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3236": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3240": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3244": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3248": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3252": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3256": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3260": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3264": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3268": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3272": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3276": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3280": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3284": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3288": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3292": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3296": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3300": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3304": {"line": 35, "text": "                if (char != ' ' && char != '\\n') {"}, "3308": {"line": 36, "text": "                    invalid = 1;"}, "3312": {"line": 36, "text": "                    invalid = 1;"}, "3316": {"line": 39, "text": "            if (char == '\\n') {"}, "3320": {"line": 39, "text": "            if (char == '\\n') {"}, "3324": {"line": 39, "text": "            if (char == '\\n') {"}, "3328": {"line": 39, "text": "            if (char == '\\n') {"}, "3332": {"line": 39, "text": "            if (char == '\\n') {"}, "3336": {"line": 39, "text": "            if (char == '\\n') {"}, "3340": {"line": 39, "text": "            if (char == '\\n') {"}, "3344": {"line": 39, "text": "            if (char == '\\n') {"}, "3348": {"line": 39, "text": "            if (char == '\\n') {"}, "3352": {"line": 39, "text": "            if (char == '\\n') {"}, "3356": {"line": 39, "text": "            if (char == '\\n') {"}, "3360": {"line": 40, "text": "                done = 1;"}, "3364": {"line": 40, "text": "                done = 1;"}, "3368": {"line": 0, "text": "<generated>"}, "3372": {"line": 0, "text": "<generated>"}, "3376": {"line": 0, "text": "<generated>"}, "3380": {"line": 0, "text": "<generated>"}, "3384": {"line": 0, "text": "<generated>"}, "3388": {"line": 0, "text": "<generated>"}, "3392": {"line": 0, "text": "<generated>"}, "3396": {"line": 0, "text": "<generated>"}, "3400": {"line": 0, "text": "<generated>"}, "3404": {"line": 0, "text": "<generated>"}, "3408": {"line": 0, "text": "<generated>"}, "3412": {"line": 0, "text": "<generated>"}, "3416": {"line": 0, "text": "<generated>"}, "3420": {"line": 0, "text": "<generated>"}, "3424": {"line": 0, "text": "<generated>"}, "3428": {"line": 0, "text": "<generated>"}, "3432": {"line": 0, "text": "<generated>"}, "3436": {"line": 0, "text": "<generated>"}, "3440": {"line": 0, "text": "<generated>"}, "3444": {"line": 0, "text": "<generated>"}, "3448": {"line": 0, "text": "<generated>"}, "3452": {"line": 0, "text": "<generated>"}, "3456": {"line": 0, "text": "<generated>"}, "3460": {"line": 0, "text": "<generated>"}, "3464": {"line": 0, "text": "<generated>"}, "3468": {"line": 0, "text": "<generated>"}, "3472": {"line": 0, "text": "<generated>"}, "3476": {"line": 0, "text": "<generated>"}, "3480": {"line": 0, "text": "<generated>"}, "3484": {"line": 0, "text": "<generated>"}}
+listing: |-
+  vector_start:
+  0 - 80000008 - JMP start
+  vector_1:
+  4 - 800009C4 - JMP handler_1
+  start:
+  8 - 43B40000 - ADDI r14, r13, 0
+  12 - 4377FFFC - ADDI r13, r13, -4
+  16 - 94000000 - EI
+  while_start_0:
+  20 - 44400058 - LW r1, r0, 88
+  24 - 25440000 - SLT r5, r1, r0
+  28 - 24404000 - SLT r1, r0, r1
+  32 - 1C454000 - OR r1, r1, r5
+  36 - 41400001 - ADDI r5, r0, 1
+  40 - 08544000 - SUB r1, r5, r1
+  44 - 54040008 - BEQ r1, r0, 8
+  48 - 80000014 - JMP while_start_0
+  while_end_1:
+  52 - 44400044 - LW r1, r0, 68
+  56 - 4377FFFC - ADDI r13, r13, -4
+  60 - 48740000 - SW r1, r13, 0
+  64 - 40400000 - ADDI r1, r0, 0
+  68 - 45740000 - LW r5, r13, 0
+  72 - 43740004 - ADDI r13, r13, 4
+  76 - 5D44000C - BLT r1, r5, 12
+  80 - 40400000 - ADDI r1, r0, 0
+  84 - 8000005C - JMP compare_end_5
+  compare_true_4:
+  88 - 40400001 - ADDI r1, r0, 1
+  compare_end_5:
+  92 - 54040034 - BEQ r1, r0, 52
+  96 - 44400040 - LW r1, r0, 64
+  100 - 4377FFFC - ADDI r13, r13, -4
+  104 - 48740000 - SW r1, r13, 0
+  108 - 40400000 - ADDI r1, r0, 0
+  112 - 41400004 - ADDI r5, r0, 4
+  116 - 0C454000 - MUL r1, r1, r5
+  120 - 45740000 - LW r5, r13, 0
+  124 - 43740004 - ADDI r13, r13, 4
+  128 - 04544000 - ADD r1, r5, r1
+  132 - 44440000 - LW r1, r1, 0
+  136 - 48400060 - SW r1, r0, 96
+  140 - 80000098 - JMP if_end_3
+  if_else_2:
+  144 - 40400001 - ADDI r1, r0, 1
+  148 - 48400054 - SW r1, r0, 84
+  if_end_3:
+  152 - 44400060 - LW r1, r0, 96
+  156 - 4377FFFC - ADDI r13, r13, -4
+  160 - 48740000 - SW r1, r13, 0
+  164 - 40400000 - ADDI r1, r0, 0
+  168 - 45740000 - LW r5, r13, 0
+  172 - 43740004 - ADDI r13, r13, 4
+  176 - 6144000C - BGE r1, r5, 12
+  180 - 40400000 - ADDI r1, r0, 0
+  184 - 800000C0 - JMP compare_end_9
+  compare_true_8:
+  188 - 40400001 - ADDI r1, r0, 1
+  compare_end_9:
+  192 - 5804006C - BNE r1, r0, 108
+  196 - 44400044 - LW r1, r0, 68
+  200 - 4377FFFC - ADDI r13, r13, -4
+  204 - 48740000 - SW r1, r13, 0
+  208 - 44400060 - LW r1, r0, 96
+  212 - 4377FFFC - ADDI r13, r13, -4
+  216 - 48740000 - SW r1, r13, 0
+  220 - 40400002 - ADDI r1, r0, 2
+  224 - 45740000 - LW r5, r13, 0
+  228 - 43740004 - ADDI r13, r13, 4
+  232 - 0C544000 - MUL r1, r5, r1
+  236 - 4377FFFC - ADDI r13, r13, -4
+  240 - 48740000 - SW r1, r13, 0
+  244 - 40400001 - ADDI r1, r0, 1
+  248 - 45740000 - LW r5, r13, 0
+  252 - 43740004 - ADDI r13, r13, 4
+  256 - 04544000 - ADD r1, r5, r1
+  260 - 45740000 - LW r5, r13, 0
+  264 - 43740004 - ADDI r13, r13, 4
+  268 - 5854000C - BNE r5, r1, 12
+  272 - 40400000 - ADDI r1, r0, 0
+  276 - 8000011C - JMP compare_end_13
+  compare_true_12:
+  280 - 40400001 - ADDI r1, r0, 1
+  compare_end_13:
+  284 - 25440000 - SLT r5, r1, r0
+  288 - 24404000 - SLT r1, r0, r1
+  292 - 1C454000 - OR r1, r1, r5
+  296 - 80000130 - JMP logic_end_11
+  logic_short_10:
+  300 - 40400001 - ADDI r1, r0, 1
+  logic_end_11:
+  304 - 5404000C - BEQ r1, r0, 12
+  308 - 40400001 - ADDI r1, r0, 1
+  312 - 48400054 - SW r1, r0, 84
+  if_end_7:
+  316 - 44400054 - LW r1, r0, 84
+  320 - 5404000C - BEQ r1, r0, 12
+  324 - 840008E0 - CALL function_print_invalid
+  328 - 80000390 - JMP if_end_33|if_end_29|if_end_15
+  if_else_14|while_start_16:
+  332 - 44400064 - LW r1, r0, 100
+  336 - 4377FFFC - ADDI r13, r13, -4
+  340 - 48740000 - SW r1, r13, 0
+  344 - 44400060 - LW r1, r0, 96
+  348 - 45740000 - LW r5, r13, 0
+  352 - 43740004 - ADDI r13, r13, 4
+  356 - 5C54000C - BLT r5, r1, 12
+  360 - 40400000 - ADDI r1, r0, 0
+  364 - 80000174 - JMP compare_end_19
+  compare_true_18:
+  368 - 40400001 - ADDI r1, r0, 1
+  compare_end_19:
+  372 - 5404002C - BEQ r1, r0, 44
+  376 - 4440005C - LW r1, r0, 92
+  380 - 25440000 - SLT r5, r1, r0
+  384 - 24404000 - SLT r1, r0, r1
+  388 - 1C454000 - OR r1, r1, r5
+  392 - 41400001 - ADDI r5, r0, 1
+  396 - 08544000 - SUB r1, r5, r1
+  400 - 25440000 - SLT r5, r1, r0
+  404 - 24404000 - SLT r1, r0, r1
+  408 - 1C454000 - OR r1, r1, r5
+  412 - 800001A4 - JMP logic_end_21
+  logic_short_20:
+  416 - 40400000 - ADDI r1, r0, 0
+  logic_end_21:
+  420 - 5404017C - BEQ r1, r0, 380
+  424 - 44400040 - LW r1, r0, 64
+  428 - 4377FFFC - ADDI r13, r13, -4
+  432 - 48740000 - SW r1, r13, 0
+  436 - 44400064 - LW r1, r0, 100
+  440 - 4377FFFC - ADDI r13, r13, -4
+  444 - 48740000 - SW r1, r13, 0
+  448 - 40400002 - ADDI r1, r0, 2
+  452 - 45740000 - LW r5, r13, 0
+  456 - 43740004 - ADDI r13, r13, 4
+  460 - 0C544000 - MUL r1, r5, r1
+  464 - 4377FFFC - ADDI r13, r13, -4
+  468 - 48740000 - SW r1, r13, 0
+  472 - 40400001 - ADDI r1, r0, 1
+  476 - 45740000 - LW r5, r13, 0
+  480 - 43740004 - ADDI r13, r13, 4
+  484 - 04544000 - ADD r1, r5, r1
+  488 - 41400004 - ADDI r5, r0, 4
+  492 - 0C454000 - MUL r1, r1, r5
+  496 - 45740000 - LW r5, r13, 0
+  500 - 43740004 - ADDI r13, r13, 4
+  504 - 04544000 - ADD r1, r5, r1
+  508 - 44440000 - LW r1, r1, 0
+  512 - 4377FFFC - ADDI r13, r13, -4
+  516 - 48740000 - SW r1, r13, 0
+  520 - 44400040 - LW r1, r0, 64
+  524 - 4377FFFC - ADDI r13, r13, -4
+  528 - 48740000 - SW r1, r13, 0
+  532 - 44400064 - LW r1, r0, 100
+  536 - 4377FFFC - ADDI r13, r13, -4
+  540 - 48740000 - SW r1, r13, 0
+  544 - 40400002 - ADDI r1, r0, 2
+  548 - 45740000 - LW r5, r13, 0
+  552 - 43740004 - ADDI r13, r13, 4
+  556 - 0C544000 - MUL r1, r5, r1
+  560 - 4377FFFC - ADDI r13, r13, -4
+  564 - 48740000 - SW r1, r13, 0
+  568 - 40400002 - ADDI r1, r0, 2
+  572 - 45740000 - LW r5, r13, 0
+  576 - 43740004 - ADDI r13, r13, 4
+  580 - 04544000 - ADD r1, r5, r1
+  584 - 41400004 - ADDI r5, r0, 4
+  588 - 0C454000 - MUL r1, r1, r5
+  592 - 45740000 - LW r5, r13, 0
+  596 - 43740004 - ADDI r13, r13, 4
+  600 - 04544000 - ADD r1, r5, r1
+  604 - 44440000 - LW r1, r1, 0
+  608 - 4377FFFC - ADDI r13, r13, -4
+  612 - 48740000 - SW r1, r13, 0
+  616 - 44740004 - LW r1, r13, 4
+  620 - 44B40000 - LW r2, r13, 0
+  624 - 43740008 - ADDI r13, r13, 8
+  628 - 84000394 - CALL function_power
+  632 - 487BFFFC - SW r1, r14, -4
+  636 - 4440005C - LW r1, r0, 92
+  640 - 25440000 - SLT r5, r1, r0
+  644 - 24404000 - SLT r1, r0, r1
+  648 - 1C454000 - OR r1, r1, r5
+  652 - 41400001 - ADDI r5, r0, 1
+  656 - 08544000 - SUB r1, r5, r1
+  660 - 54040068 - BEQ r1, r0, 104
+  664 - 447BFFFC - LW r1, r14, -4
+  668 - 4377FFFC - ADDI r13, r13, -4
+  672 - 48740000 - SW r1, r13, 0
+  676 - 44740000 - LW r1, r13, 0
+  680 - 43740004 - ADDI r13, r13, 4
+  684 - 840007C0 - CALL function_print_number
+  688 - 44400064 - LW r1, r0, 100
+  692 - 4377FFFC - ADDI r13, r13, -4
+  696 - 48740000 - SW r1, r13, 0
+  700 - 40400001 - ADDI r1, r0, 1
+  704 - 45740000 - LW r5, r13, 0
+  708 - 43740004 - ADDI r13, r13, 4
+  712 - 04544000 - ADD r1, r5, r1
+  716 - 4377FFFC - ADDI r13, r13, -4
+  720 - 48740000 - SW r1, r13, 0
+  724 - 44400060 - LW r1, r0, 96
+  728 - 45740000 - LW r5, r13, 0
+  732 - 43740004 - ADDI r13, r13, 4
+  736 - 5C54000C - BLT r5, r1, 12
+  740 - 40400000 - ADDI r1, r0, 0
+  744 - 800002F0 - JMP compare_end_27
+  compare_true_26:
+  748 - 40400001 - ADDI r1, r0, 1
+  compare_end_27:
+  752 - 5404000C - BEQ r1, r0, 12
+  756 - 40400020 - ADDI r1, r0, 32
+  760 - 68400001 - OUT r1, 1
+  if_end_25|if_end_23:
+  764 - 44400064 - LW r1, r0, 100
+  768 - 4377FFFC - ADDI r13, r13, -4
+  772 - 48740000 - SW r1, r13, 0
+  776 - 40400001 - ADDI r1, r0, 1
+  780 - 45740000 - LW r5, r13, 0
+  784 - 43740004 - ADDI r13, r13, 4
+  788 - 04544000 - ADD r1, r5, r1
+  792 - 48400064 - SW r1, r0, 100
+  796 - 8000014C - JMP if_else_14|while_start_16
+  while_end_17:
+  800 - 4440005C - LW r1, r0, 92
+  804 - 4377FFFC - ADDI r13, r13, -4
+  808 - 48740000 - SW r1, r13, 0
+  812 - 40400001 - ADDI r1, r0, 1
+  816 - 45740000 - LW r5, r13, 0
+  820 - 43740004 - ADDI r13, r13, 4
+  824 - 5454000C - BEQ r5, r1, 12
+  828 - 40400000 - ADDI r1, r0, 0
+  832 - 80000348 - JMP compare_end_31
+  compare_true_30:
+  836 - 40400001 - ADDI r1, r0, 1
+  compare_end_31:
+  840 - 5404000C - BEQ r1, r0, 12
+  844 - 840008E0 - CALL function_print_invalid
+  848 - 80000390 - JMP if_end_33|if_end_29|if_end_15
+  if_else_28:
+  852 - 4440005C - LW r1, r0, 92
+  856 - 4377FFFC - ADDI r13, r13, -4
+  860 - 48740000 - SW r1, r13, 0
+  864 - 40400002 - ADDI r1, r0, 2
+  868 - 45740000 - LW r5, r13, 0
+  872 - 43740004 - ADDI r13, r13, 4
+  876 - 5454000C - BEQ r5, r1, 12
+  880 - 40400000 - ADDI r1, r0, 0
+  884 - 8000037C - JMP compare_end_35
+  compare_true_34:
+  888 - 40400001 - ADDI r1, r0, 1
+  compare_end_35:
+  892 - 5404000C - BEQ r1, r0, 12
+  896 - 84000928 - CALL function_print_overflow
+  900 - 80000390 - JMP if_end_33|if_end_29|if_end_15
+  if_else_32:
+  904 - 4040000A - ADDI r1, r0, 10
+  908 - 68400001 - OUT r1, 1
+  if_end_33|if_end_29|if_end_15:
+  912 - 90000000 - HALT
+  function_power:
+  916 - 4377FFFC - ADDI r13, r13, -4
+  920 - 4BF40000 - SW r15, r13, 0
+  924 - 4377FFFC - ADDI r13, r13, -4
+  928 - 4BB40000 - SW r14, r13, 0
+  932 - 43B40000 - ADDI r14, r13, 0
+  936 - 4377FFFC - ADDI r13, r13, -4
+  940 - 4377FFFC - ADDI r13, r13, -4
+  944 - 4A740000 - SW r9, r13, 0
+  948 - 4377FFFC - ADDI r13, r13, -4
+  952 - 4AB40000 - SW r10, r13, 0
+  956 - 42440000 - ADDI r9, r1, 0
+  960 - 42880000 - ADDI r10, r2, 0
+  964 - 40400001 - ADDI r1, r0, 1
+  968 - 487BFFFC - SW r1, r14, -4
+  972 - 40400000 - ADDI r1, r0, 0
+  976 - 4840005C - SW r1, r0, 92
+  980 - 40680000 - ADDI r1, r10, 0
+  984 - 4377FFFC - ADDI r13, r13, -4
+  988 - 48740000 - SW r1, r13, 0
+  992 - 40400000 - ADDI r1, r0, 0
+  996 - 45740000 - LW r5, r13, 0
+  1000 - 43740004 - ADDI r13, r13, 4
+  1004 - 5C54000C - BLT r5, r1, 12
+  1008 - 40400000 - ADDI r1, r0, 0
+  1012 - 800003FC - JMP compare_end_39
+  compare_true_38:
+  1016 - 40400001 - ADDI r1, r0, 1
+  compare_end_39:
+  1020 - 54040014 - BEQ r1, r0, 20
+  1024 - 40400001 - ADDI r1, r0, 1
+  1028 - 4840005C - SW r1, r0, 92
+  1032 - 40400000 - ADDI r1, r0, 0
+  1036 - 800006C0 - JMP function_power_epilogue
+  if_end_37|while_start_40:
+  1040 - 40680000 - ADDI r1, r10, 0
+  1044 - 4377FFFC - ADDI r13, r13, -4
+  1048 - 48740000 - SW r1, r13, 0
+  1052 - 40400000 - ADDI r1, r0, 0
+  1056 - 45740000 - LW r5, r13, 0
+  1060 - 43740004 - ADDI r13, r13, 4
+  1064 - 5D44000C - BLT r1, r5, 12
+  1068 - 40400000 - ADDI r1, r0, 0
+  1072 - 80000438 - JMP compare_end_43
+  compare_true_42:
+  1076 - 40400001 - ADDI r1, r0, 1
+  compare_end_43:
+  1080 - 5404027C - BEQ r1, r0, 636
+  1084 - 40640000 - ADDI r1, r9, 0
+  1088 - 4377FFFC - ADDI r13, r13, -4
+  1092 - 48740000 - SW r1, r13, 0
+  1096 - 40400000 - ADDI r1, r0, 0
+  1100 - 45740000 - LW r5, r13, 0
+  1104 - 43740004 - ADDI r13, r13, 4
+  1108 - 5D44000C - BLT r1, r5, 12
+  1112 - 40400000 - ADDI r1, r0, 0
+  1116 - 80000464 - JMP compare_end_47
+  compare_true_46:
+  1120 - 40400001 - ADDI r1, r0, 1
+  compare_end_47:
+  1124 - 540400B4 - BEQ r1, r0, 180
+  1128 - 447BFFFC - LW r1, r14, -4
+  1132 - 4377FFFC - ADDI r13, r13, -4
+  1136 - 48740000 - SW r1, r13, 0
+  1140 - 44400068 - LW r1, r0, 104
+  1144 - 4377FFFC - ADDI r13, r13, -4
+  1148 - 48740000 - SW r1, r13, 0
+  1152 - 40640000 - ADDI r1, r9, 0
+  1156 - 45740000 - LW r5, r13, 0
+  1160 - 43740004 - ADDI r13, r13, 4
+  1164 - 10544000 - DIV r1, r5, r1
+  1168 - 45740000 - LW r5, r13, 0
+  1172 - 43740004 - ADDI r13, r13, 4
+  1176 - 5D44000C - BLT r1, r5, 12
+  1180 - 40400000 - ADDI r1, r0, 0
+  1184 - 800004A8 - JMP compare_end_51
+  compare_true_50:
+  1188 - 40400001 - ADDI r1, r0, 1
+  compare_end_51:
+  1192 - 58040054 - BNE r1, r0, 84
+  1196 - 447BFFFC - LW r1, r14, -4
+  1200 - 4377FFFC - ADDI r13, r13, -4
+  1204 - 48740000 - SW r1, r13, 0
+  1208 - 4440006C - LW r1, r0, 108
+  1212 - 4377FFFC - ADDI r13, r13, -4
+  1216 - 48740000 - SW r1, r13, 0
+  1220 - 40640000 - ADDI r1, r9, 0
+  1224 - 45740000 - LW r5, r13, 0
+  1228 - 43740004 - ADDI r13, r13, 4
+  1232 - 10544000 - DIV r1, r5, r1
+  1236 - 45740000 - LW r5, r13, 0
+  1240 - 43740004 - ADDI r13, r13, 4
+  1244 - 5C54000C - BLT r5, r1, 12
+  1248 - 40400000 - ADDI r1, r0, 0
+  1252 - 800004EC - JMP compare_end_55
+  compare_true_54:
+  1256 - 40400001 - ADDI r1, r0, 1
+  compare_end_55:
+  1260 - 25440000 - SLT r5, r1, r0
+  1264 - 24404000 - SLT r1, r0, r1
+  1268 - 1C454000 - OR r1, r1, r5
+  1272 - 80000500 - JMP logic_end_53
+  logic_short_52:
+  1276 - 40400001 - ADDI r1, r0, 1
+  logic_end_53:
+  1280 - 54040014 - BEQ r1, r0, 20
+  1284 - 40400002 - ADDI r1, r0, 2
+  1288 - 4840005C - SW r1, r0, 92
+  1292 - 40400000 - ADDI r1, r0, 0
+  1296 - 800006C0 - JMP function_power_epilogue
+  if_end_49:
+  1300 - 80000670 - JMP if_end_69|if_end_57|if_end_45
+  if_else_44:
+  1304 - 40640000 - ADDI r1, r9, 0
+  1308 - 4377FFFC - ADDI r13, r13, -4
+  1312 - 48740000 - SW r1, r13, 0
+  1316 - 4043FFFF - ADDI r1, r0, -1
+  1320 - 45740000 - LW r5, r13, 0
+  1324 - 43740004 - ADDI r13, r13, 4
+  1328 - 5C54000C - BLT r5, r1, 12
+  1332 - 40400000 - ADDI r1, r0, 0
+  1336 - 80000540 - JMP compare_end_59
+  compare_true_58:
+  1340 - 40400001 - ADDI r1, r0, 1
+  compare_end_59:
+  1344 - 540400B4 - BEQ r1, r0, 180
+  1348 - 447BFFFC - LW r1, r14, -4
+  1352 - 4377FFFC - ADDI r13, r13, -4
+  1356 - 48740000 - SW r1, r13, 0
+  1360 - 44400070 - LW r1, r0, 112
+  1364 - 4377FFFC - ADDI r13, r13, -4
+  1368 - 48740000 - SW r1, r13, 0
+  1372 - 40640000 - ADDI r1, r9, 0
+  1376 - 45740000 - LW r5, r13, 0
+  1380 - 43740004 - ADDI r13, r13, 4
+  1384 - 10544000 - DIV r1, r5, r1
+  1388 - 45740000 - LW r5, r13, 0
+  1392 - 43740004 - ADDI r13, r13, 4
+  1396 - 5D44000C - BLT r1, r5, 12
+  1400 - 40400000 - ADDI r1, r0, 0
+  1404 - 80000584 - JMP compare_end_63
+  compare_true_62:
+  1408 - 40400001 - ADDI r1, r0, 1
+  compare_end_63:
+  1412 - 58040054 - BNE r1, r0, 84
+  1416 - 447BFFFC - LW r1, r14, -4
+  1420 - 4377FFFC - ADDI r13, r13, -4
+  1424 - 48740000 - SW r1, r13, 0
+  1428 - 44400074 - LW r1, r0, 116
+  1432 - 4377FFFC - ADDI r13, r13, -4
+  1436 - 48740000 - SW r1, r13, 0
+  1440 - 40640000 - ADDI r1, r9, 0
+  1444 - 45740000 - LW r5, r13, 0
+  1448 - 43740004 - ADDI r13, r13, 4
+  1452 - 10544000 - DIV r1, r5, r1
+  1456 - 45740000 - LW r5, r13, 0
+  1460 - 43740004 - ADDI r13, r13, 4
+  1464 - 5C54000C - BLT r5, r1, 12
+  1468 - 40400000 - ADDI r1, r0, 0
+  1472 - 800005C8 - JMP compare_end_67
+  compare_true_66:
+  1476 - 40400001 - ADDI r1, r0, 1
+  compare_end_67:
+  1480 - 25440000 - SLT r5, r1, r0
+  1484 - 24404000 - SLT r1, r0, r1
+  1488 - 1C454000 - OR r1, r1, r5
+  1492 - 800005DC - JMP logic_end_65
+  logic_short_64:
+  1496 - 40400001 - ADDI r1, r0, 1
+  logic_end_65:
+  1500 - 54040014 - BEQ r1, r0, 20
+  1504 - 40400002 - ADDI r1, r0, 2
+  1508 - 4840005C - SW r1, r0, 92
+  1512 - 40400000 - ADDI r1, r0, 0
+  1516 - 800006C0 - JMP function_power_epilogue
+  if_end_61:
+  1520 - 80000670 - JMP if_end_69|if_end_57|if_end_45
+  if_else_56:
+  1524 - 40640000 - ADDI r1, r9, 0
+  1528 - 4377FFFC - ADDI r13, r13, -4
+  1532 - 48740000 - SW r1, r13, 0
+  1536 - 4043FFFF - ADDI r1, r0, -1
+  1540 - 45740000 - LW r5, r13, 0
+  1544 - 43740004 - ADDI r13, r13, 4
+  1548 - 5454000C - BEQ r5, r1, 12
+  1552 - 40400000 - ADDI r1, r0, 0
+  1556 - 8000061C - JMP compare_end_71
+  compare_true_70:
+  1560 - 40400001 - ADDI r1, r0, 1
+  compare_end_71:
+  1564 - 5404003C - BEQ r1, r0, 60
+  1568 - 447BFFFC - LW r1, r14, -4
+  1572 - 4377FFFC - ADDI r13, r13, -4
+  1576 - 48740000 - SW r1, r13, 0
+  1580 - 44400078 - LW r1, r0, 120
+  1584 - 45740000 - LW r5, r13, 0
+  1588 - 43740004 - ADDI r13, r13, 4
+  1592 - 5454000C - BEQ r5, r1, 12
+  1596 - 40400000 - ADDI r1, r0, 0
+  1600 - 80000648 - JMP compare_end_75
+  compare_true_74:
+  1604 - 40400001 - ADDI r1, r0, 1
+  compare_end_75:
+  1608 - 25440000 - SLT r5, r1, r0
+  1612 - 24404000 - SLT r1, r0, r1
+  1616 - 1C454000 - OR r1, r1, r5
+  1620 - 8000065C - JMP logic_end_73
+  logic_short_72:
+  1624 - 40400000 - ADDI r1, r0, 0
+  logic_end_73:
+  1628 - 54040014 - BEQ r1, r0, 20
+  1632 - 40400002 - ADDI r1, r0, 2
+  1636 - 4840005C - SW r1, r0, 92
+  1640 - 40400000 - ADDI r1, r0, 0
+  1644 - 800006C0 - JMP function_power_epilogue
+  if_end_69|if_end_57|if_end_45:
+  1648 - 447BFFFC - LW r1, r14, -4
+  1652 - 4377FFFC - ADDI r13, r13, -4
+  1656 - 48740000 - SW r1, r13, 0
+  1660 - 40640000 - ADDI r1, r9, 0
+  1664 - 45740000 - LW r5, r13, 0
+  1668 - 43740004 - ADDI r13, r13, 4
+  1672 - 0C544000 - MUL r1, r5, r1
+  1676 - 487BFFFC - SW r1, r14, -4
+  1680 - 40680000 - ADDI r1, r10, 0
+  1684 - 4377FFFC - ADDI r13, r13, -4
+  1688 - 48740000 - SW r1, r13, 0
+  1692 - 40400001 - ADDI r1, r0, 1
+  1696 - 45740000 - LW r5, r13, 0
+  1700 - 43740004 - ADDI r13, r13, 4
+  1704 - 08544000 - SUB r1, r5, r1
+  1708 - 42840000 - ADDI r10, r1, 0
+  1712 - 80000410 - JMP if_end_37|while_start_40
+  while_end_41:
+  1716 - 447BFFFC - LW r1, r14, -4
+  1720 - 800006C0 - JMP function_power_epilogue
+  1724 - 40400000 - ADDI r1, r0, 0
+  function_power_epilogue:
+  1728 - 46B40000 - LW r10, r13, 0
+  1732 - 43740004 - ADDI r13, r13, 4
+  1736 - 46740000 - LW r9, r13, 0
+  1740 - 43740004 - ADDI r13, r13, 4
+  1744 - 43780000 - ADDI r13, r14, 0
+  1748 - 47B40000 - LW r14, r13, 0
+  1752 - 43740004 - ADDI r13, r13, 4
+  1756 - 47F40000 - LW r15, r13, 0
+  1760 - 43740004 - ADDI r13, r13, 4
+  1764 - 88000000 - RET
+  function_print_positive:
+  1768 - 4377FFFC - ADDI r13, r13, -4
+  1772 - 4BF40000 - SW r15, r13, 0
+  1776 - 4377FFFC - ADDI r13, r13, -4
+  1780 - 4BB40000 - SW r14, r13, 0
+  1784 - 43B40000 - ADDI r14, r13, 0
+  1788 - 4377FFFC - ADDI r13, r13, -4
+  1792 - 4A740000 - SW r9, r13, 0
+  1796 - 42440000 - ADDI r9, r1, 0
+  1800 - 40640000 - ADDI r1, r9, 0
+  1804 - 4377FFFC - ADDI r13, r13, -4
+  1808 - 48740000 - SW r1, r13, 0
+  1812 - 4040000A - ADDI r1, r0, 10
+  1816 - 45740000 - LW r5, r13, 0
+  1820 - 43740004 - ADDI r13, r13, 4
+  1824 - 6054000C - BGE r5, r1, 12
+  1828 - 40400000 - ADDI r1, r0, 0
+  1832 - 80000730 - JMP compare_end_79
+  compare_true_78:
+  1836 - 40400001 - ADDI r1, r0, 1
+  compare_end_79:
+  1840 - 54040034 - BEQ r1, r0, 52
+  1844 - 40640000 - ADDI r1, r9, 0
+  1848 - 4377FFFC - ADDI r13, r13, -4
+  1852 - 48740000 - SW r1, r13, 0
+  1856 - 4040000A - ADDI r1, r0, 10
+  1860 - 45740000 - LW r5, r13, 0
+  1864 - 43740004 - ADDI r13, r13, 4
+  1868 - 10544000 - DIV r1, r5, r1
+  1872 - 4377FFFC - ADDI r13, r13, -4
+  1876 - 48740000 - SW r1, r13, 0
+  1880 - 44740000 - LW r1, r13, 0
+  1884 - 43740004 - ADDI r13, r13, 4
+  1888 - 840006E8 - CALL function_print_positive
+  if_end_77:
+  1892 - 40640000 - ADDI r1, r9, 0
+  1896 - 4377FFFC - ADDI r13, r13, -4
+  1900 - 48740000 - SW r1, r13, 0
+  1904 - 4040000A - ADDI r1, r0, 10
+  1908 - 45740000 - LW r5, r13, 0
+  1912 - 43740004 - ADDI r13, r13, 4
+  1916 - 14544000 - MOD r1, r5, r1
+  1920 - 4377FFFC - ADDI r13, r13, -4
+  1924 - 48740000 - SW r1, r13, 0
+  1928 - 40400030 - ADDI r1, r0, 48
+  1932 - 45740000 - LW r5, r13, 0
+  1936 - 43740004 - ADDI r13, r13, 4
+  1940 - 04544000 - ADD r1, r5, r1
+  1944 - 68400001 - OUT r1, 1
+  1948 - 40400000 - ADDI r1, r0, 0
+  function_print_positive_epilogue:
+  1952 - 46740000 - LW r9, r13, 0
+  1956 - 43740004 - ADDI r13, r13, 4
+  1960 - 43780000 - ADDI r13, r14, 0
+  1964 - 47B40000 - LW r14, r13, 0
+  1968 - 43740004 - ADDI r13, r13, 4
+  1972 - 47F40000 - LW r15, r13, 0
+  1976 - 43740004 - ADDI r13, r13, 4
+  1980 - 88000000 - RET
+  function_print_number:
+  1984 - 4377FFFC - ADDI r13, r13, -4
+  1988 - 4BF40000 - SW r15, r13, 0
+  1992 - 4377FFFC - ADDI r13, r13, -4
+  1996 - 4BB40000 - SW r14, r13, 0
+  2000 - 43B40000 - ADDI r14, r13, 0
+  2004 - 4377FFFC - ADDI r13, r13, -4
+  2008 - 4A740000 - SW r9, r13, 0
+  2012 - 42440000 - ADDI r9, r1, 0
+  2016 - 40640000 - ADDI r1, r9, 0
+  2020 - 4377FFFC - ADDI r13, r13, -4
+  2024 - 48740000 - SW r1, r13, 0
+  2028 - 40400000 - ADDI r1, r0, 0
+  2032 - 45740000 - LW r5, r13, 0
+  2036 - 43740004 - ADDI r13, r13, 4
+  2040 - 5C54000C - BLT r5, r1, 12
+  2044 - 40400000 - ADDI r1, r0, 0
+  2048 - 80000808 - JMP compare_end_83
+  compare_true_82:
+  2052 - 40400001 - ADDI r1, r0, 1
+  compare_end_83:
+  2056 - 5404009C - BEQ r1, r0, 156
+  2060 - 4040002D - ADDI r1, r0, 45
+  2064 - 68400001 - OUT r1, 1
+  2068 - 40640000 - ADDI r1, r9, 0
+  2072 - 4377FFFC - ADDI r13, r13, -4
+  2076 - 48740000 - SW r1, r13, 0
+  2080 - 4440007C - LW r1, r0, 124
+  2084 - 45740000 - LW r5, r13, 0
+  2088 - 43740004 - ADDI r13, r13, 4
+  2092 - 5454000C - BEQ r5, r1, 12
+  2096 - 40400000 - ADDI r1, r0, 0
+  2100 - 8000083C - JMP compare_end_87
+  compare_true_86:
+  2104 - 40400001 - ADDI r1, r0, 1
+  compare_end_87:
+  2108 - 5404005C - BEQ r1, r0, 92
+  2112 - 40400032 - ADDI r1, r0, 50
+  2116 - 68400001 - OUT r1, 1
+  2120 - 40400031 - ADDI r1, r0, 49
+  2124 - 68400001 - OUT r1, 1
+  2128 - 40400034 - ADDI r1, r0, 52
+  2132 - 68400001 - OUT r1, 1
+  2136 - 40400037 - ADDI r1, r0, 55
+  2140 - 68400001 - OUT r1, 1
+  2144 - 40400034 - ADDI r1, r0, 52
+  2148 - 68400001 - OUT r1, 1
+  2152 - 40400038 - ADDI r1, r0, 56
+  2156 - 68400001 - OUT r1, 1
+  2160 - 40400033 - ADDI r1, r0, 51
+  2164 - 68400001 - OUT r1, 1
+  2168 - 40400036 - ADDI r1, r0, 54
+  2172 - 68400001 - OUT r1, 1
+  2176 - 40400034 - ADDI r1, r0, 52
+  2180 - 68400001 - OUT r1, 1
+  2184 - 40400038 - ADDI r1, r0, 56
+  2188 - 68400001 - OUT r1, 1
+  2192 - 40400000 - ADDI r1, r0, 0
+  2196 - 800008C0 - JMP function_print_number_epilogue
+  if_end_85:
+  2200 - 40640000 - ADDI r1, r9, 0
+  2204 - 08404000 - SUB r1, r0, r1
+  2208 - 42440000 - ADDI r9, r1, 0
+  if_end_81:
+  2212 - 40640000 - ADDI r1, r9, 0
+  2216 - 4377FFFC - ADDI r13, r13, -4
+  2220 - 48740000 - SW r1, r13, 0
+  2224 - 44740000 - LW r1, r13, 0
+  2228 - 43740004 - ADDI r13, r13, 4
+  2232 - 840006E8 - CALL function_print_positive
+  2236 - 40400000 - ADDI r1, r0, 0
+  function_print_number_epilogue:
+  2240 - 46740000 - LW r9, r13, 0
+  2244 - 43740004 - ADDI r13, r13, 4
+  2248 - 43780000 - ADDI r13, r14, 0
+  2252 - 47B40000 - LW r14, r13, 0
+  2256 - 43740004 - ADDI r13, r13, 4
+  2260 - 47F40000 - LW r15, r13, 0
+  2264 - 43740004 - ADDI r13, r13, 4
+  2268 - 88000000 - RET
+  function_print_invalid:
+  2272 - 4377FFFC - ADDI r13, r13, -4
+  2276 - 4BF40000 - SW r15, r13, 0
+  2280 - 4377FFFC - ADDI r13, r13, -4
+  2284 - 4BB40000 - SW r14, r13, 0
+  2288 - 43B40000 - ADDI r14, r13, 0
+  2292 - 4040002D - ADDI r1, r0, 45
+  2296 - 68400001 - OUT r1, 1
+  2300 - 40400031 - ADDI r1, r0, 49
+  2304 - 68400001 - OUT r1, 1
+  2308 - 4040000A - ADDI r1, r0, 10
+  2312 - 68400001 - OUT r1, 1
+  2316 - 40400000 - ADDI r1, r0, 0
+  function_print_invalid_epilogue:
+  2320 - 43780000 - ADDI r13, r14, 0
+  2324 - 47B40000 - LW r14, r13, 0
+  2328 - 43740004 - ADDI r13, r13, 4
+  2332 - 47F40000 - LW r15, r13, 0
+  2336 - 43740004 - ADDI r13, r13, 4
+  2340 - 88000000 - RET
+  function_print_overflow:
+  2344 - 4377FFFC - ADDI r13, r13, -4
+  2348 - 4BF40000 - SW r15, r13, 0
+  2352 - 4377FFFC - ADDI r13, r13, -4
+  2356 - 4BB40000 - SW r14, r13, 0
+  2360 - 43B40000 - ADDI r14, r13, 0
+  2364 - 4377FFFC - ADDI r13, r13, -4
+  2368 - 40400000 - ADDI r1, r0, 0
+  2372 - 487BFFFC - SW r1, r14, -4
+  while_start_88:
+  2376 - 447BFFFC - LW r1, r14, -4
+  2380 - 4377FFFC - ADDI r13, r13, -4
+  2384 - 48740000 - SW r1, r13, 0
+  2388 - 40400008 - ADDI r1, r0, 8
+  2392 - 45740000 - LW r5, r13, 0
+  2396 - 43740004 - ADDI r13, r13, 4
+  2400 - 5C54000C - BLT r5, r1, 12
+  2404 - 40400000 - ADDI r1, r0, 0
+  2408 - 80000970 - JMP compare_end_91
+  compare_true_90:
+  2412 - 40400001 - ADDI r1, r0, 1
+  compare_end_91:
+  2416 - 54040030 - BEQ r1, r0, 48
+  2420 - 40400043 - ADDI r1, r0, 67
+  2424 - 68400001 - OUT r1, 1
+  2428 - 447BFFFC - LW r1, r14, -4
+  2432 - 4377FFFC - ADDI r13, r13, -4
+  2436 - 48740000 - SW r1, r13, 0
+  2440 - 40400001 - ADDI r1, r0, 1
+  2444 - 45740000 - LW r5, r13, 0
+  2448 - 43740004 - ADDI r13, r13, 4
+  2452 - 04544000 - ADD r1, r5, r1
+  2456 - 487BFFFC - SW r1, r14, -4
+  2460 - 80000948 - JMP while_start_88
+  while_end_89:
+  2464 - 4040000A - ADDI r1, r0, 10
+  2468 - 68400001 - OUT r1, 1
+  2472 - 40400000 - ADDI r1, r0, 0
+  function_print_overflow_epilogue:
+  2476 - 43780000 - ADDI r13, r14, 0
+  2480 - 47B40000 - LW r14, r13, 0
+  2484 - 43740004 - ADDI r13, r13, 4
+  2488 - 47F40000 - LW r15, r13, 0
+  2492 - 43740004 - ADDI r13, r13, 4
+  2496 - 88000000 - RET
+  handler_1:
+  2500 - 4377FFFC - ADDI r13, r13, -4
+  2504 - 48740000 - SW r1, r13, 0
+  2508 - 4377FFFC - ADDI r13, r13, -4
+  2512 - 48B40000 - SW r2, r13, 0
+  2516 - 4377FFFC - ADDI r13, r13, -4
+  2520 - 48F40000 - SW r3, r13, 0
+  2524 - 4377FFFC - ADDI r13, r13, -4
+  2528 - 49340000 - SW r4, r13, 0
+  2532 - 4377FFFC - ADDI r13, r13, -4
+  2536 - 49740000 - SW r5, r13, 0
+  2540 - 4377FFFC - ADDI r13, r13, -4
+  2544 - 49B40000 - SW r6, r13, 0
+  2548 - 4377FFFC - ADDI r13, r13, -4
+  2552 - 49F40000 - SW r7, r13, 0
+  2556 - 4377FFFC - ADDI r13, r13, -4
+  2560 - 4A340000 - SW r8, r13, 0
+  2564 - 4377FFFC - ADDI r13, r13, -4
+  2568 - 4A740000 - SW r9, r13, 0
+  2572 - 4377FFFC - ADDI r13, r13, -4
+  2576 - 4AB40000 - SW r10, r13, 0
+  2580 - 4377FFFC - ADDI r13, r13, -4
+  2584 - 4AF40000 - SW r11, r13, 0
+  2588 - 4377FFFC - ADDI r13, r13, -4
+  2592 - 4B340000 - SW r12, r13, 0
+  2596 - 4377FFFC - ADDI r13, r13, -4
+  2600 - 4BB40000 - SW r14, r13, 0
+  2604 - 4377FFFC - ADDI r13, r13, -4
+  2608 - 4BF40000 - SW r15, r13, 0
+  2612 - 43B40000 - ADDI r14, r13, 0
+  2616 - 4377FFFC - ADDI r13, r13, -4
+  2620 - 64400001 - IN r1, 1
+  2624 - 487BFFFC - SW r1, r14, -4
+  2628 - 447BFFFC - LW r1, r14, -4
+  2632 - 4377FFFC - ADDI r13, r13, -4
+  2636 - 48740000 - SW r1, r13, 0
+  2640 - 4040002D - ADDI r1, r0, 45
+  2644 - 45740000 - LW r5, r13, 0
+  2648 - 43740004 - ADDI r13, r13, 4
+  2652 - 5454000C - BEQ r5, r1, 12
+  2656 - 40400000 - ADDI r1, r0, 0
+  2660 - 80000A6C - JMP compare_end_95
+  compare_true_94:
+  2664 - 40400001 - ADDI r1, r0, 1
+  compare_end_95:
+  2668 - 5404002C - BEQ r1, r0, 44
+  2672 - 44400050 - LW r1, r0, 80
+  2676 - 25440000 - SLT r5, r1, r0
+  2680 - 24404000 - SLT r1, r0, r1
+  2684 - 1C454000 - OR r1, r1, r5
+  2688 - 41400001 - ADDI r5, r0, 1
+  2692 - 08544000 - SUB r1, r5, r1
+  2696 - 25440000 - SLT r5, r1, r0
+  2700 - 24404000 - SLT r1, r0, r1
+  2704 - 1C454000 - OR r1, r1, r5
+  2708 - 80000A9C - JMP logic_end_97
+  logic_short_96:
+  2712 - 40400000 - ADDI r1, r0, 0
+  logic_end_97:
+  2716 - 54040010 - BEQ r1, r0, 16
+  2720 - 4043FFFF - ADDI r1, r0, -1
+  2724 - 4840004C - SW r1, r0, 76
+  2728 - 80000D28 - JMP if_end_125|if_end_99|if_end_93
+  if_else_92:
+  2732 - 447BFFFC - LW r1, r14, -4
+  2736 - 4377FFFC - ADDI r13, r13, -4
+  2740 - 48740000 - SW r1, r13, 0
+  2744 - 40400030 - ADDI r1, r0, 48
+  2748 - 45740000 - LW r5, r13, 0
+  2752 - 43740004 - ADDI r13, r13, 4
+  2756 - 6054000C - BGE r5, r1, 12
+  2760 - 40400000 - ADDI r1, r0, 0
+  2764 - 80000AD4 - JMP compare_end_101
+  compare_true_100:
+  2768 - 40400001 - ADDI r1, r0, 1
+  compare_end_101:
+  2772 - 5404003C - BEQ r1, r0, 60
+  2776 - 447BFFFC - LW r1, r14, -4
+  2780 - 4377FFFC - ADDI r13, r13, -4
+  2784 - 48740000 - SW r1, r13, 0
+  2788 - 40400039 - ADDI r1, r0, 57
+  2792 - 45740000 - LW r5, r13, 0
+  2796 - 43740004 - ADDI r13, r13, 4
+  2800 - 6144000C - BGE r1, r5, 12
+  2804 - 40400000 - ADDI r1, r0, 0
+  2808 - 80000B00 - JMP compare_end_105
+  compare_true_104:
+  2812 - 40400001 - ADDI r1, r0, 1
+  compare_end_105:
+  2816 - 25440000 - SLT r5, r1, r0
+  2820 - 24404000 - SLT r1, r0, r1
+  2824 - 1C454000 - OR r1, r1, r5
+  2828 - 80000B14 - JMP logic_end_103
+  logic_short_102:
+  2832 - 40400000 - ADDI r1, r0, 0
+  logic_end_103:
+  2836 - 54040060 - BEQ r1, r0, 96
+  2840 - 44400048 - LW r1, r0, 72
+  2844 - 4377FFFC - ADDI r13, r13, -4
+  2848 - 48740000 - SW r1, r13, 0
+  2852 - 4040000A - ADDI r1, r0, 10
+  2856 - 45740000 - LW r5, r13, 0
+  2860 - 43740004 - ADDI r13, r13, 4
+  2864 - 0C544000 - MUL r1, r5, r1
+  2868 - 4377FFFC - ADDI r13, r13, -4
+  2872 - 48740000 - SW r1, r13, 0
+  2876 - 447BFFFC - LW r1, r14, -4
+  2880 - 45740000 - LW r5, r13, 0
+  2884 - 43740004 - ADDI r13, r13, 4
+  2888 - 04544000 - ADD r1, r5, r1
+  2892 - 4377FFFC - ADDI r13, r13, -4
+  2896 - 48740000 - SW r1, r13, 0
+  2900 - 40400030 - ADDI r1, r0, 48
+  2904 - 45740000 - LW r5, r13, 0
+  2908 - 43740004 - ADDI r13, r13, 4
+  2912 - 08544000 - SUB r1, r5, r1
+  2916 - 48400048 - SW r1, r0, 72
+  2920 - 40400001 - ADDI r1, r0, 1
+  2924 - 48400050 - SW r1, r0, 80
+  2928 - 80000D28 - JMP if_end_125|if_end_99|if_end_93
+  if_else_98:
+  2932 - 44400050 - LW r1, r0, 80
+  2936 - 540400CC - BEQ r1, r0, 204
+  2940 - 44400044 - LW r1, r0, 68
+  2944 - 4377FFFC - ADDI r13, r13, -4
+  2948 - 48740000 - SW r1, r13, 0
+  2952 - 40400010 - ADDI r1, r0, 16
+  2956 - 45740000 - LW r5, r13, 0
+  2960 - 43740004 - ADDI r13, r13, 4
+  2964 - 5C54000C - BLT r5, r1, 12
+  2968 - 40400000 - ADDI r1, r0, 0
+  2972 - 80000BA4 - JMP compare_end_111
+  compare_true_110:
+  2976 - 40400001 - ADDI r1, r0, 1
+  compare_end_111:
+  2980 - 5404007C - BEQ r1, r0, 124
+  2984 - 44400040 - LW r1, r0, 64
+  2988 - 4377FFFC - ADDI r13, r13, -4
+  2992 - 48740000 - SW r1, r13, 0
+  2996 - 44400044 - LW r1, r0, 68
+  3000 - 41400004 - ADDI r5, r0, 4
+  3004 - 0C454000 - MUL r1, r1, r5
+  3008 - 45740000 - LW r5, r13, 0
+  3012 - 43740004 - ADDI r13, r13, 4
+  3016 - 04544000 - ADD r1, r5, r1
+  3020 - 4377FFFC - ADDI r13, r13, -4
+  3024 - 48740000 - SW r1, r13, 0
+  3028 - 44400048 - LW r1, r0, 72
+  3032 - 4377FFFC - ADDI r13, r13, -4
+  3036 - 48740000 - SW r1, r13, 0
+  3040 - 4440004C - LW r1, r0, 76
+  3044 - 45740000 - LW r5, r13, 0
+  3048 - 43740004 - ADDI r13, r13, 4
+  3052 - 0C544000 - MUL r1, r5, r1
+  3056 - 45740000 - LW r5, r13, 0
+  3060 - 43740004 - ADDI r13, r13, 4
+  3064 - 48540000 - SW r1, r5, 0
+  3068 - 44400044 - LW r1, r0, 68
+  3072 - 4377FFFC - ADDI r13, r13, -4
+  3076 - 48740000 - SW r1, r13, 0
+  3080 - 40400001 - ADDI r1, r0, 1
+  3084 - 45740000 - LW r5, r13, 0
+  3088 - 43740004 - ADDI r13, r13, 4
+  3092 - 04544000 - ADD r1, r5, r1
+  3096 - 48400044 - SW r1, r0, 68
+  3100 - 80000C28 - JMP if_end_109
+  if_else_108:
+  3104 - 40400001 - ADDI r1, r0, 1
+  3108 - 48400054 - SW r1, r0, 84
+  if_end_109:
+  3112 - 40400000 - ADDI r1, r0, 0
+  3116 - 48400048 - SW r1, r0, 72
+  3120 - 40400001 - ADDI r1, r0, 1
+  3124 - 4840004C - SW r1, r0, 76
+  3128 - 40400000 - ADDI r1, r0, 0
+  3132 - 48400050 - SW r1, r0, 80
+  3136 - 80000CF4 - JMP if_end_117|if_end_107
+  if_else_106:
+  3140 - 4440004C - LW r1, r0, 76
+  3144 - 4377FFFC - ADDI r13, r13, -4
+  3148 - 48740000 - SW r1, r13, 0
+  3152 - 4043FFFF - ADDI r1, r0, -1
+  3156 - 45740000 - LW r5, r13, 0
+  3160 - 43740004 - ADDI r13, r13, 4
+  3164 - 5454000C - BEQ r5, r1, 12
+  3168 - 40400000 - ADDI r1, r0, 0
+  3172 - 80000C6C - JMP compare_end_115
+  compare_true_114:
+  3176 - 40400001 - ADDI r1, r0, 1
+  compare_end_115:
+  3180 - 54040014 - BEQ r1, r0, 20
+  3184 - 40400001 - ADDI r1, r0, 1
+  3188 - 48400054 - SW r1, r0, 84
+  3192 - 40400001 - ADDI r1, r0, 1
+  3196 - 4840004C - SW r1, r0, 76
+  if_end_113:
+  3200 - 447BFFFC - LW r1, r14, -4
+  3204 - 4377FFFC - ADDI r13, r13, -4
+  3208 - 48740000 - SW r1, r13, 0
+  3212 - 40400020 - ADDI r1, r0, 32
+  3216 - 45740000 - LW r5, r13, 0
+  3220 - 43740004 - ADDI r13, r13, 4
+  3224 - 5854000C - BNE r5, r1, 12
+  3228 - 40400000 - ADDI r1, r0, 0
+  3232 - 80000CA8 - JMP compare_end_119
+  compare_true_118:
+  3236 - 40400001 - ADDI r1, r0, 1
+  compare_end_119:
+  3240 - 5404003C - BEQ r1, r0, 60
+  3244 - 447BFFFC - LW r1, r14, -4
+  3248 - 4377FFFC - ADDI r13, r13, -4
+  3252 - 48740000 - SW r1, r13, 0
+  3256 - 4040000A - ADDI r1, r0, 10
+  3260 - 45740000 - LW r5, r13, 0
+  3264 - 43740004 - ADDI r13, r13, 4
+  3268 - 5854000C - BNE r5, r1, 12
+  3272 - 40400000 - ADDI r1, r0, 0
+  3276 - 80000CD4 - JMP compare_end_123
+  compare_true_122:
+  3280 - 40400001 - ADDI r1, r0, 1
+  compare_end_123:
+  3284 - 25440000 - SLT r5, r1, r0
+  3288 - 24404000 - SLT r1, r0, r1
+  3292 - 1C454000 - OR r1, r1, r5
+  3296 - 80000CE8 - JMP logic_end_121
+  logic_short_120:
+  3300 - 40400000 - ADDI r1, r0, 0
+  logic_end_121:
+  3304 - 5404000C - BEQ r1, r0, 12
+  3308 - 40400001 - ADDI r1, r0, 1
+  3312 - 48400054 - SW r1, r0, 84
+  if_end_117|if_end_107:
+  3316 - 447BFFFC - LW r1, r14, -4
+  3320 - 4377FFFC - ADDI r13, r13, -4
+  3324 - 48740000 - SW r1, r13, 0
+  3328 - 4040000A - ADDI r1, r0, 10
+  3332 - 45740000 - LW r5, r13, 0
+  3336 - 43740004 - ADDI r13, r13, 4
+  3340 - 5454000C - BEQ r5, r1, 12
+  3344 - 40400000 - ADDI r1, r0, 0
+  3348 - 80000D1C - JMP compare_end_127
+  compare_true_126:
+  3352 - 40400001 - ADDI r1, r0, 1
+  compare_end_127:
+  3356 - 5404000C - BEQ r1, r0, 12
+  3360 - 40400001 - ADDI r1, r0, 1
+  3364 - 48400058 - SW r1, r0, 88
+  if_end_125|if_end_99|if_end_93:
+  3368 - 43780000 - ADDI r13, r14, 0
+  3372 - 47F40000 - LW r15, r13, 0
+  3376 - 43740004 - ADDI r13, r13, 4
+  3380 - 47B40000 - LW r14, r13, 0
+  3384 - 43740004 - ADDI r13, r13, 4
+  3388 - 47340000 - LW r12, r13, 0
+  3392 - 43740004 - ADDI r13, r13, 4
+  3396 - 46F40000 - LW r11, r13, 0
+  3400 - 43740004 - ADDI r13, r13, 4
+  3404 - 46B40000 - LW r10, r13, 0
+  3408 - 43740004 - ADDI r13, r13, 4
+  3412 - 46740000 - LW r9, r13, 0
+  3416 - 43740004 - ADDI r13, r13, 4
+  3420 - 46340000 - LW r8, r13, 0
+  3424 - 43740004 - ADDI r13, r13, 4
+  3428 - 45F40000 - LW r7, r13, 0
+  3432 - 43740004 - ADDI r13, r13, 4
+  3436 - 45B40000 - LW r6, r13, 0
+  3440 - 43740004 - ADDI r13, r13, 4
+  3444 - 45740000 - LW r5, r13, 0
+  3448 - 43740004 - ADDI r13, r13, 4
+  3452 - 45340000 - LW r4, r13, 0
+  3456 - 43740004 - ADDI r13, r13, 4
+  3460 - 44F40000 - LW r3, r13, 0
+  3464 - 43740004 - ADDI r13, r13, 4
+  3468 - 44B40000 - LW r2, r13, 0
+  3472 - 43740004 - ADDI r13, r13, 4
+  3476 - 44740000 - LW r1, r13, 0
+  3480 - 43740004 - ADDI r13, r13, 4
+  3484 - 8C000000 - IRET
+output: "1024 243\n"
+ticks: 18499
+log: |-
+  TICK: 1 STAGE: FETCH PC: 0 INSTR_PC: 0 IR: 80000008 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00000000 BRANCH: 0 INSTR: JMP 8 SOURCE: 0 '<generated>'
+  TICK: 2 STAGE: DECODE PC: 0 INSTR_PC: 0 IR: 80000008 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00000000 BRANCH: 0 INSTR: JMP 8 SOURCE: 0 '<generated>'
+  TICK: 3 STAGE: EXECUTE PC: 8 INSTR_PC: 0 IR: 80000008 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00000000 BRANCH: 0 INSTR: JMP 8 SOURCE: 0 '<generated>'
+  TICK: 4 STAGE: FETCH PC: 8 INSTR_PC: 8 IR: 43B40000 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00000000 BRANCH: 0 INSTR: ADDI r14, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 5 STAGE: DECODE PC: 8 INSTR_PC: 8 IR: 43B40000 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00000000 BRANCH: 0 INSTR: ADDI r14, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 6 STAGE: EXECUTE PC: 8 INSTR_PC: 8 IR: 43B40000 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=0 r15=0 ALU: 00001000 BRANCH: 0 INSTR: ADDI r14, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 7 STAGE: WRITEBACK PC: 12 INSTR_PC: 8 IR: 43B40000 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00001000 BRANCH: 0 INSTR: ADDI r14, r13, 0 SOURCE: 0 '<generated>'
+  TICK: 8 STAGE: FETCH PC: 12 INSTR_PC: 12 IR: 4377FFFC EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00001000 BRANCH: 0 INSTR: ADDI r13, r13, -4 SOURCE: 0 '<generated>'
+  TICK: 9 STAGE: DECODE PC: 12 INSTR_PC: 12 IR: 4377FFFC EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00001000 BRANCH: 0 INSTR: ADDI r13, r13, -4 SOURCE: 0 '<generated>'
+  TICK: 10 STAGE: EXECUTE PC: 12 INSTR_PC: 12 IR: 4377FFFC EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4096 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: ADDI r13, r13, -4 SOURCE: 0 '<generated>'
+  TICK: 11 STAGE: WRITEBACK PC: 16 INSTR_PC: 12 IR: 4377FFFC EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: ADDI r13, r13, -4 SOURCE: 0 '<generated>'
+  TICK: 12 STAGE: FETCH PC: 16 INSTR_PC: 16 IR: 94000000 EPC: 0 IE: 0 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: EI SOURCE: 0 '<generated>'
+  TICK: 13 STAGE: DECODE PC: 20 INSTR_PC: 16 IR: 94000000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: EI SOURCE: 0 '<generated>'
+  TICK: 14 STAGE: FETCH PC: 20 INSTR_PC: 20 IR: 44400058 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: LW r1, r0, 88 SOURCE: 113 'while (!done) {'
+  TICK: 15 STAGE: DECODE PC: 20 INSTR_PC: 20 IR: 44400058 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000FFC BRANCH: 0 INSTR: LW r1, r0, 88 SOURCE: 113 'while (!done) {'
+  TICK: 16 STAGE: EXECUTE PC: 20 INSTR_PC: 20 IR: 44400058 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000058 BRANCH: 0 INSTR: LW r1, r0, 88 SOURCE: 113 'while (!done) {'
+  TICK: 17 STAGE: MEMORY PC: 20 INSTR_PC: 20 IR: 44400058 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000058 BRANCH: 0 INSTR: LW r1, r0, 88 SOURCE: 113 'while (!done) {'
+  TICK: 18 STAGE: WRITEBACK PC: 24 INSTR_PC: 20 IR: 44400058 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000058 BRANCH: 0 INSTR: LW r1, r0, 88 SOURCE: 113 'while (!done) {'
+  TICK: 19 STAGE: FETCH PC: 24 INSTR_PC: 24 IR: 25440000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000058 BRANCH: 0 INSTR: SLT r5, r1, r0 SOURCE: 113 'while (!done) {'
+  TICK: 20 STAGE: DECODE PC: 24 INSTR_PC: 24 IR: 25440000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000058 BRANCH: 0 INSTR: SLT r5, r1, r0 SOURCE: 113 'while (!done) {'
+  TICK: 21 STAGE: EXECUTE PC: 24 INSTR_PC: 24 IR: 25440000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000000 BRANCH: 0 INSTR: SLT r5, r1, r0 SOURCE: 113 'while (!done) {'
+  TICK: 22 STAGE: WRITEBACK PC: 28 INSTR_PC: 24 IR: 25440000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000000 BRANCH: 0 INSTR: SLT r5, r1, r0 SOURCE: 113 'while (!done) {'
+  TICK: 23 STAGE: FETCH PC: 28 INSTR_PC: 28 IR: 24404000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000000 BRANCH: 0 INSTR: SLT r1, r0, r1 SOURCE: 113 'while (!done) {'
+  TICK: 24 STAGE: DECODE PC: 28 INSTR_PC: 28 IR: 24404000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000000 BRANCH: 0 INSTR: SLT r1, r0, r1 SOURCE: 113 'while (!done) {'
+  TICK: 25 STAGE: EXECUTE PC: 28 INSTR_PC: 28 IR: 24404000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000000 BRANCH: 0 INSTR: SLT r1, r0, r1 SOURCE: 113 'while (!done) {'
+  TICK: 26 STAGE: WRITEBACK PC: 32 INSTR_PC: 28 IR: 24404000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000000 BRANCH: 0 INSTR: SLT r1, r0, r1 SOURCE: 113 'while (!done) {'
+  TICK: 27 STAGE: FETCH PC: 32 INSTR_PC: 32 IR: 1C454000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000000 BRANCH: 0 INSTR: OR r1, r1, r5 SOURCE: 113 'while (!done) {'
+  TICK: 28 STAGE: DECODE PC: 32 INSTR_PC: 32 IR: 1C454000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000000 BRANCH: 0 INSTR: OR r1, r1, r5 SOURCE: 113 'while (!done) {'
+  TICK: 29 STAGE: EXECUTE PC: 32 INSTR_PC: 32 IR: 1C454000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000000 BRANCH: 0 INSTR: OR r1, r1, r5 SOURCE: 113 'while (!done) {'
+  TICK: 30 STAGE: WRITEBACK PC: 36 INSTR_PC: 32 IR: 1C454000 EPC: 0 IE: 1 IRQ: - r1=0 r2=0 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=0 ALU: 00000000 BRANCH: 0 INSTR: OR r1, r1, r5 SOURCE: 113 'while (!done) {'
+  ... [LOG TRUNCATED] ...
+  TICK: 200 INPUT PORT: 1 VALUE: 50
+  IRQ ENTER: 1 EPC: 24
+  IN PORT: 1 VALUE: 50
+  IRQ EXIT: 1 EPC: 24
+  TICK: 1200 INPUT PORT: 1 VALUE: 32
+  IRQ ENTER: 1 EPC: 32
+  IN PORT: 1 VALUE: 32
+  IRQ EXIT: 1 EPC: 32
+  TICK: 2200 INPUT PORT: 1 VALUE: 50
+  IRQ ENTER: 1 EPC: 32
+  IN PORT: 1 VALUE: 50
+  IRQ EXIT: 1 EPC: 32
+  TICK: 3200 INPUT PORT: 1 VALUE: 32
+  IRQ ENTER: 1 EPC: 40
+  IN PORT: 1 VALUE: 32
+  IRQ EXIT: 1 EPC: 40
+  TICK: 4200 INPUT PORT: 1 VALUE: 49
+  IRQ ENTER: 1 EPC: 40
+  IN PORT: 1 VALUE: 49
+  IRQ EXIT: 1 EPC: 40
+  TICK: 5200 INPUT PORT: 1 VALUE: 48
+  IRQ ENTER: 1 EPC: 20
+  IN PORT: 1 VALUE: 48
+  IRQ EXIT: 1 EPC: 20
+  TICK: 6200 INPUT PORT: 1 VALUE: 32
+  IRQ ENTER: 1 EPC: 28
+  IN PORT: 1 VALUE: 32
+  IRQ EXIT: 1 EPC: 28
+  TICK: 7200 INPUT PORT: 1 VALUE: 51
+  IRQ ENTER: 1 EPC: 28
+  IN PORT: 1 VALUE: 51
+  IRQ EXIT: 1 EPC: 28
+  TICK: 8200 INPUT PORT: 1 VALUE: 32
+  IRQ ENTER: 1 EPC: 40
+  IN PORT: 1 VALUE: 32
+  IRQ EXIT: 1 EPC: 40
+  TICK: 9200 INPUT PORT: 1 VALUE: 53
+  IRQ ENTER: 1 EPC: 40
+  IN PORT: 1 VALUE: 53
+  IRQ EXIT: 1 EPC: 40
+  TICK: 10200 INPUT PORT: 1 VALUE: 10
+  IRQ ENTER: 1 EPC: 48
+  IN PORT: 1 VALUE: 10
+  IRQ EXIT: 1 EPC: 48
+  OUT PORT: 1 VALUE: 49
+  OUT PORT: 1 VALUE: 48
+  OUT PORT: 1 VALUE: 50
+  OUT PORT: 1 VALUE: 52
+  OUT PORT: 1 VALUE: 32
+  OUT PORT: 1 VALUE: 50
+  OUT PORT: 1 VALUE: 52
+  OUT PORT: 1 VALUE: 51
+  TICK: 18471 STAGE: MEMORY PC: 868 INSTR_PC: 868 IR: 45740000 EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4088 r14=4096 r15=688 ALU: 00000FF8 BRANCH: 1 INSTR: LW r5, r13, 0 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18472 STAGE: WRITEBACK PC: 872 INSTR_PC: 868 IR: 45740000 EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4088 r14=4096 r15=688 ALU: 00000FF8 BRANCH: 1 INSTR: LW r5, r13, 0 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18473 STAGE: FETCH PC: 872 INSTR_PC: 872 IR: 43740004 EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4088 r14=4096 r15=688 ALU: 00000FF8 BRANCH: 1 INSTR: ADDI r13, r13, 4 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18474 STAGE: DECODE PC: 872 INSTR_PC: 872 IR: 43740004 EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4088 r14=4096 r15=688 ALU: 00000FF8 BRANCH: 1 INSTR: ADDI r13, r13, 4 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18475 STAGE: EXECUTE PC: 872 INSTR_PC: 872 IR: 43740004 EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4088 r14=4096 r15=688 ALU: 00000FFC BRANCH: 1 INSTR: ADDI r13, r13, 4 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18476 STAGE: WRITEBACK PC: 876 INSTR_PC: 872 IR: 43740004 EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000FFC BRANCH: 1 INSTR: ADDI r13, r13, 4 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18477 STAGE: FETCH PC: 876 INSTR_PC: 876 IR: 5454000C EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000FFC BRANCH: 1 INSTR: BEQ r5, r1, 12 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18478 STAGE: DECODE PC: 876 INSTR_PC: 876 IR: 5454000C EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000FFC BRANCH: 1 INSTR: BEQ r5, r1, 12 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18479 STAGE: EXECUTE PC: 880 INSTR_PC: 876 IR: 5454000C EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000FFC BRANCH: 0 INSTR: BEQ r5, r1, 12 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18480 STAGE: FETCH PC: 880 INSTR_PC: 880 IR: 40400000 EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000FFC BRANCH: 0 INSTR: ADDI r1, r0, 0 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18481 STAGE: DECODE PC: 880 INSTR_PC: 880 IR: 40400000 EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000FFC BRANCH: 0 INSTR: ADDI r1, r0, 0 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18482 STAGE: EXECUTE PC: 880 INSTR_PC: 880 IR: 40400000 EPC: 48 IE: 1 IRQ: - r1=2 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000000 BRANCH: 0 INSTR: ADDI r1, r0, 0 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18483 STAGE: WRITEBACK PC: 884 INSTR_PC: 880 IR: 40400000 EPC: 48 IE: 1 IRQ: - r1=0 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000000 BRANCH: 0 INSTR: ADDI r1, r0, 0 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18484 STAGE: FETCH PC: 884 INSTR_PC: 884 IR: 8000037C EPC: 48 IE: 1 IRQ: - r1=0 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000000 BRANCH: 0 INSTR: JMP 892 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18485 STAGE: DECODE PC: 884 INSTR_PC: 884 IR: 8000037C EPC: 48 IE: 1 IRQ: - r1=0 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000000 BRANCH: 0 INSTR: JMP 892 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18486 STAGE: EXECUTE PC: 892 INSTR_PC: 884 IR: 8000037C EPC: 48 IE: 1 IRQ: - r1=0 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000000 BRANCH: 0 INSTR: JMP 892 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18487 STAGE: FETCH PC: 892 INSTR_PC: 892 IR: 5404000C EPC: 48 IE: 1 IRQ: - r1=0 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000000 BRANCH: 0 INSTR: BEQ r1, r0, 12 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18488 STAGE: DECODE PC: 892 INSTR_PC: 892 IR: 5404000C EPC: 48 IE: 1 IRQ: - r1=0 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000000 BRANCH: 0 INSTR: BEQ r1, r0, 12 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18489 STAGE: EXECUTE PC: 904 INSTR_PC: 892 IR: 5404000C EPC: 48 IE: 1 IRQ: - r1=0 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000000 BRANCH: 1 INSTR: BEQ r1, r0, 12 SOURCE: 143 '        if (power_error == 2) {'
+  TICK: 18490 STAGE: FETCH PC: 904 INSTR_PC: 904 IR: 4040000A EPC: 48 IE: 1 IRQ: - r1=0 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000000 BRANCH: 1 INSTR: ADDI r1, r0, 10 SOURCE: 146 "            out(1, '\\n');"
+  TICK: 18491 STAGE: DECODE PC: 904 INSTR_PC: 904 IR: 4040000A EPC: 48 IE: 1 IRQ: - r1=0 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 00000000 BRANCH: 1 INSTR: ADDI r1, r0, 10 SOURCE: 146 "            out(1, '\\n');"
+  TICK: 18492 STAGE: EXECUTE PC: 904 INSTR_PC: 904 IR: 4040000A EPC: 48 IE: 1 IRQ: - r1=0 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 0000000A BRANCH: 1 INSTR: ADDI r1, r0, 10 SOURCE: 146 "            out(1, '\\n');"
+  TICK: 18493 STAGE: WRITEBACK PC: 908 INSTR_PC: 904 IR: 4040000A EPC: 48 IE: 1 IRQ: - r1=10 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 0000000A BRANCH: 1 INSTR: ADDI r1, r0, 10 SOURCE: 146 "            out(1, '\\n');"
+  TICK: 18494 STAGE: FETCH PC: 908 INSTR_PC: 908 IR: 68400001 EPC: 48 IE: 1 IRQ: - r1=10 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 0000000A BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 146 "            out(1, '\\n');"
+  TICK: 18495 STAGE: DECODE PC: 908 INSTR_PC: 908 IR: 68400001 EPC: 48 IE: 1 IRQ: - r1=10 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 0000000A BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 146 "            out(1, '\\n');"
+  TICK: 18496 STAGE: EXECUTE PC: 908 INSTR_PC: 908 IR: 68400001 EPC: 48 IE: 1 IRQ: - r1=10 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 0000000A BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 146 "            out(1, '\\n');"
+  TICK: 18497 STAGE: MEMORY PC: 912 INSTR_PC: 908 IR: 68400001 EPC: 48 IE: 1 IRQ: - r1=10 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 0000000A BRANCH: 1 INSTR: OUT r1, 1 SOURCE: 146 "            out(1, '\\n');"
+  OUT PORT: 1 VALUE: 10
+  TICK: 18498 STAGE: FETCH PC: 912 INSTR_PC: 912 IR: 90000000 EPC: 48 IE: 1 IRQ: - r1=10 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 0000000A BRANCH: 1 INSTR: HALT SOURCE: 0 '<generated>'
+  TICK: 18499 STAGE: DECODE PC: 912 INSTR_PC: 912 IR: 90000000 EPC: 48 IE: 1 IRQ: - r1=10 r2=5 r3=0 r4=0 r5=0 r6=0 r7=0 r8=0 r9=0 r10=0 r11=0 r12=0 r13=4092 r14=4096 r15=688 ALU: 0000000A BRANCH: 1 INSTR: HALT SOURCE: 0 '<generated>'
