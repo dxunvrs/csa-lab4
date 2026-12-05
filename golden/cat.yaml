@@ -1,7 +1,7 @@
 name: cat
 source: |-
   var done = 0;
-  
+
   handler 1 {
       var char = in(1);
       if (char == 0) {
@@ -10,7 +10,7 @@ source: |-
           out(1, char);
       }
   }
-  
+
   while (!done) {
   }
 ast: |-

@@ -5,7 +5,7 @@ source: |-
   var name = arr(32);
   var length = 0;
   var done = 0;
-  
+
   fun print_string(value) {
       var index = 0;
       while (value[index] != 0) {
@@ -13,7 +13,7 @@ source: |-
           index = index + 1;
       }
   }
-  
+
   handler 1 {
       var char = in(1);
       if (char == '\n') {
@@ -26,7 +26,7 @@ source: |-
           }
       }
   }
-  
+
   print_string(prompt);
   while (!done) {
   }

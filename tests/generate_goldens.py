@@ -23,7 +23,7 @@ CASES = {
 
 def quote_block(value: str, indent: int = 2) -> str:
     prefix = " " * indent
-    return "|-\n" + "\n".join(prefix + line for line in value.splitlines())
+    return "|-\n" + "\n".join(prefix + line if line else "" for line in value.splitlines())
 
 
 def main() -> None:

@@ -1,7 +1,7 @@
 name: hello
 source: |-
   var text = "Hello, world!\n";
-  
+
   fun print_string(value) {
       var index = 0;
       while (value[index] != 0) {
@@ -9,7 +9,7 @@ source: |-
           index = index + 1;
       }
   }
-  
+
   print_string(text);
 ast: |-
   program
