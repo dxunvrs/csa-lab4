@@ -1,4 +1,3 @@
-// Input: non-negative decimal integers separated by spaces, terminated by newline.
 var values = arr(16);
 var count = 0;
 var current = 0;

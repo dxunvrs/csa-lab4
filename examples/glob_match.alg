@@ -1,4 +1,3 @@
-// Input: pattern, newline, text, newline. Each line fits a 0x20-word C-string buffer.
 var pattern = arr(32);
 var text = arr(32);
 var pattern_length = 0;

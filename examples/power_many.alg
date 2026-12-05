@@ -1,4 +1,3 @@
-// Input: count followed by signed base/exponent pairs, separated by spaces.
 var input = arr(16);
 var input_count = 0;
 var current = 0;

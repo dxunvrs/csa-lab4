@@ -1,6 +1,3 @@
-// Input: eight unsigned 16-bit limbs separated by spaces.
-// First four limbs form the first 64-bit number, next four form the second.
-// Limbs are ordered from least significant to most significant.
 var input = arr(8);
 var input_count = 0;
 var current = 0;
@@ -67,7 +64,6 @@ if (invalid) {
         index = index + 1;
     }
 
-    // Output uses the same four-limb representation, most significant first.
     index = 3;
     while (index >= 0) {
         print_positive(result[index]);
