@@ -1,2 +1,11 @@
 .venv
 __pycache__
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+program.bin
+program.bin.hex
+program.bin.debug.json
+data.bin
+input.json
