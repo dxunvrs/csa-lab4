@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+enable_assertion_pass_hook = true
 
 [tool.ruff]
 line-length = 120
@@ -28,6 +29,7 @@ files = ["src", "tests"]
 dev = [
     "mypy>=1.13",
     "pytest>=8.3",
+    "pytest-golden>=1.0",
     "pyyaml>=6.0",
     "ruff>=0.8",
     "types-pyyaml>=6.0",

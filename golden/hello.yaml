@@ -42,11 +42,74 @@ ast: |-
      name 'text'
 input: []
 vector_count: 1
-data_words: [72, 101, 108, 108, 111, 44, 32, 119, 111, 114, 108, 100, 33, 10, 0, 0]
-instruction_memory_base64: BAAAgAAAtEMAAACUPABARPz/d0MAAHRIAAB0RAQAdEMoAACEAAAAkPz/d0MAAPRL/P93QwAAtEsAALRD/P93Q/z/d0MAAHRKAABEQgAAQED8/3tIAABkQPz/d0MAAHRI/P97RAQAQEEAQEUMAAB0RQQAdEMAQFQEAABERPz/d0MAAHRIAABAQAAAdEUEAHRDDABUWAAAQECgAACAAQBAQFQABFQAAGRA/P93QwAAdEj8/3tEBABAQQBARQwAAHRFBAB0QwBAVAQAAEREAQBAaPz/e0T8/3dDAAB0SAEAQEAAAHRFBAB0QwBAVAT8/3tIVAAAgAAAQEAAAHRGBAB0QwAAeEMAALRHBAB0QwAA9EcEAHRDAAAAiA==
-program_file_base64: AQAAAAQAAIAAALRDAAAAlDwAQET8/3dDAAB0SAAAdEQEAHRDKAAAhAAAAJD8/3dDAAD0S/z/d0MAALRLAAC0Q/z/d0P8/3dDAAB0SgAAREIAAEBA/P97SAAAZED8/3dDAAB0SPz/e0QEAEBBAEBFDAAAdEUEAHRDAEBUBAAARET8/3dDAAB0SAAAQEAAAHRFBAB0QwwAVFgAAEBAoAAAgAEAQEBUAARUAABkQPz/d0MAAHRI/P97RAQAQEEAQEUMAAB0RQQAdEMAQFQEAABERAEAQGj8/3tE/P93QwAAdEgBAEBAAAB0RQQAdEMAQFQE/P97SFQAAIAAAEBAAAB0RgQAdEMAAHhDAAC0RwQAdEMAAPRHBAB0QwAAAIg=
-data_file_base64: SAAAAGUAAABsAAAAbAAAAG8AAAAsAAAAIAAAAHcAAABvAAAAcgAAAGwAAABkAAAAIQAAAAoAAAAAAAAAAAAAAA==
-debug_map: {"0": {"line": 0, "text": "<generated>"}, "4": {"line": 0, "text": "<generated>"}, "8": {"line": 0, "text": "<generated>"}, "12": {"line": 11, "text": "print_string(text);"}, "16": {"line": 11, "text": "print_string(text);"}, "20": {"line": 11, "text": "print_string(text);"}, "24": {"line": 11, "text": "print_string(text);"}, "28": {"line": 11, "text": "print_string(text);"}, "32": {"line": 11, "text": "print_string(text);"}, "36": {"line": 0, "text": "<generated>"}, "40": {"line": 0, "text": "<generated>"}, "44": {"line": 0, "text": "<generated>"}, "48": {"line": 0, "text": "<generated>"}, "52": {"line": 0, "text": "<generated>"}, "56": {"line": 0, "text": "<generated>"}, "60": {"line": 0, "text": "<generated>"}, "64": {"line": 0, "text": "<generated>"}, "68": {"line": 0, "text": "<generated>"}, "72": {"line": 0, "text": "<generated>"}, "76": {"line": 4, "text": "    var index = 0;"}, "80": {"line": 4, "text": "    var index = 0;"}, "84": {"line": 5, "text": "    while (value[index] != 0) {"}, "88": {"line": 5, "text": "    while (value[index] != 0) {"}, "92": {"line": 5, "text": "    while (value[index] != 0) {"}, "96": {"line": 5, "text": "    while (value[index] != 0) {"}, "100": {"line": 5, "text": "    while (value[index] != 0) {"}, "104": {"line": 5, "text": "    while (value[index] != 0) {"}, "108": {"line": 5, "text": "    while (value[index] != 0) {"}, "112": {"line": 5, "text": "    while (value[index] != 0) {"}, "116": {"line": 5, "text": "    while (value[index] != 0) {"}, "120": {"line": 5, "text": "    while (value[index] != 0) {"}, "124": {"line": 5, "text": "    while (value[index] != 0) {"}, "128": {"line": 5, "text": "    while (value[index] != 0) {"}, "132": {"line": 5, "text": "    while (value[index] != 0) {"}, "136": {"line": 5, "text": "    while (value[index] != 0) {"}, "140": {"line": 5, "text": "    while (value[index] != 0) {"}, "144": {"line": 5, "text": "    while (value[index] != 0) {"}, "148": {"line": 5, "text": "    while (value[index] != 0) {"}, "152": {"line": 5, "text": "    while (value[index] != 0) {"}, "156": {"line": 5, "text": "    while (value[index] != 0) {"}, "160": {"line": 5, "text": "    while (value[index] != 0) {"}, "164": {"line": 6, "text": "        out(1, value[index]);"}, "168": {"line": 6, "text": "        out(1, value[index]);"}, "172": {"line": 6, "text": "        out(1, value[index]);"}, "176": {"line": 6, "text": "        out(1, value[index]);"}, "180": {"line": 6, "text": "        out(1, value[index]);"}, "184": {"line": 6, "text": "        out(1, value[index]);"}, "188": {"line": 6, "text": "        out(1, value[index]);"}, "192": {"line": 6, "text": "        out(1, value[index]);"}, "196": {"line": 6, "text": "        out(1, value[index]);"}, "200": {"line": 6, "text": "        out(1, value[index]);"}, "204": {"line": 6, "text": "        out(1, value[index]);"}, "208": {"line": 7, "text": "        index = index + 1;"}, "212": {"line": 7, "text": "        index = index + 1;"}, "216": {"line": 7, "text": "        index = index + 1;"}, "220": {"line": 7, "text": "        index = index + 1;"}, "224": {"line": 7, "text": "        index = index + 1;"}, "228": {"line": 7, "text": "        index = index + 1;"}, "232": {"line": 7, "text": "        index = index + 1;"}, "236": {"line": 7, "text": "        index = index + 1;"}, "240": {"line": 5, "text": "    while (value[index] != 0) {"}, "244": {"line": 0, "text": "<generated>"}, "248": {"line": 0, "text": "<generated>"}, "252": {"line": 0, "text": "<generated>"}, "256": {"line": 0, "text": "<generated>"}, "260": {"line": 0, "text": "<generated>"}, "264": {"line": 0, "text": "<generated>"}, "268": {"line": 0, "text": "<generated>"}, "272": {"line": 0, "text": "<generated>"}, "276": {"line": 0, "text": "<generated>"}}
+data_words:
+- 72
+- 101
+- 108
+- 108
+- 111
+- 44
+- 32
+- 119
+- 111
+- 114
+- 108
+- 100
+- 33
+- 10
+- 0
+- 0
+instruction_memory_base64:
+  BAAAgAAAtEMAAACUPABARPz/d0MAAHRIAAB0RAQAdEMoAACEAAAAkPz/d0MAAPRL/P93QwAAtEsAALRD/P93Q/z/d0MAAHRKAABEQgAAQED8/3tIAABkQPz/d0MAAHRI/P97RAQAQEEAQEUMAAB0RQQAdEMAQFQEAABERPz/d0MAAHRIAABAQAAAdEUEAHRDDABUWAAAQECgAACAAQBAQFQABFQAAGRA/P93QwAAdEj8/3tEBABAQQBARQwAAHRFBAB0QwBAVAQAAEREAQBAaPz/e0T8/3dDAAB0SAEAQEAAAHRFBAB0QwBAVAT8/3tIVAAAgAAAQEAAAHRGBAB0QwAAeEMAALRHBAB0QwAA9EcEAHRDAAAAiA==
+program_file_base64:
+  AQAAAAQAAIAAALRDAAAAlDwAQET8/3dDAAB0SAAAdEQEAHRDKAAAhAAAAJD8/3dDAAD0S/z/d0MAALRLAAC0Q/z/d0P8/3dDAAB0SgAAREIAAEBA/P97SAAAZED8/3dDAAB0SPz/e0QEAEBBAEBFDAAAdEUEAHRDAEBUBAAARET8/3dDAAB0SAAAQEAAAHRFBAB0QwwAVFgAAEBAoAAAgAEAQEBUAARUAABkQPz/d0MAAHRI/P97RAQAQEEAQEUMAAB0RQQAdEMAQFQEAABERAEAQGj8/3tE/P93QwAAdEgBAEBAAAB0RQQAdEMAQFQE/P97SFQAAIAAAEBAAAB0RgQAdEMAAHhDAAC0RwQAdEMAAPRHBAB0QwAAAIg=
+data_file_base64:
+  SAAAAGUAAABsAAAAbAAAAG8AAAAsAAAAIAAAAHcAAABvAAAAcgAAAGwAAABkAAAAIQAAAAoAAAAAAAAAAAAAAA==
+debug_map: {'0': {line: 0, text: <generated>}, '4': {line: 0, text: <generated>},
+  '8': {line: 0, text: <generated>}, '12': {line: 11, text: print_string(text);},
+  '16': {line: 11, text: print_string(text);}, '20': {line: 11, text:
+      print_string(text);}, '24': {line: 11, text: print_string(text);}, '28': {
+      line: 11, text: print_string(text);}, '32': {line: 11, text:
+      print_string(text);}, '36': {line: 0, text: <generated>}, '40': {line: 0,
+      text: <generated>}, '44': {line: 0, text: <generated>}, '48': {line: 0,
+      text: <generated>}, '52': {line: 0, text: <generated>}, '56': {line: 0,
+      text: <generated>}, '60': {line: 0, text: <generated>}, '64': {line: 0,
+      text: <generated>}, '68': {line: 0, text: <generated>}, '72': {line: 0,
+      text: <generated>}, '76': {line: 4, text: '    var index = 0;'}, '80': {
+      line: 4, text: '    var index = 0;'}, '84': {line: 5, text: '    while (value[index]
+      != 0) {'}, '88': {line: 5, text: '    while (value[index] != 0) {'}, '92': {
+    line: 5, text: '    while (value[index] != 0) {'}, '96': {line: 5, text: '    while
+      (value[index] != 0) {'}, '100': {line: 5, text: '    while (value[index] !=
+      0) {'}, '104': {line: 5, text: '    while (value[index] != 0) {'}, '108': {
+    line: 5, text: '    while (value[index] != 0) {'}, '112': {line: 5, text: '    while
+      (value[index] != 0) {'}, '116': {line: 5, text: '    while (value[index] !=
+      0) {'}, '120': {line: 5, text: '    while (value[index] != 0) {'}, '124': {
+    line: 5, text: '    while (value[index] != 0) {'}, '128': {line: 5, text: '    while
+      (value[index] != 0) {'}, '132': {line: 5, text: '    while (value[index] !=
+      0) {'}, '136': {line: 5, text: '    while (value[index] != 0) {'}, '140': {
+    line: 5, text: '    while (value[index] != 0) {'}, '144': {line: 5, text: '    while
+      (value[index] != 0) {'}, '148': {line: 5, text: '    while (value[index] !=
+      0) {'}, '152': {line: 5, text: '    while (value[index] != 0) {'}, '156': {
+    line: 5, text: '    while (value[index] != 0) {'}, '160': {line: 5, text: '    while
+      (value[index] != 0) {'}, '164': {line: 6, text: '        out(1, value[index]);'},
+  '168': {line: 6, text: '        out(1, value[index]);'}, '172': {line: 6, text: '        out(1,
+      value[index]);'}, '176': {line: 6, text: '        out(1, value[index]);'}, '180': {
+    line: 6, text: '        out(1, value[index]);'}, '184': {line: 6, text: '        out(1,
+      value[index]);'}, '188': {line: 6, text: '        out(1, value[index]);'}, '192': {
+    line: 6, text: '        out(1, value[index]);'}, '196': {line: 6, text: '        out(1,
+      value[index]);'}, '200': {line: 6, text: '        out(1, value[index]);'}, '204': {
+    line: 6, text: '        out(1, value[index]);'}, '208': {line: 7, text: '        index
+      = index + 1;'}, '212': {line: 7, text: '        index = index + 1;'}, '216': {
+    line: 7, text: '        index = index + 1;'}, '220': {line: 7, text: '        index
+      = index + 1;'}, '224': {line: 7, text: '        index = index + 1;'}, '228': {
+    line: 7, text: '        index = index + 1;'}, '232': {line: 7, text: '        index
+      = index + 1;'}, '236': {line: 7, text: '        index = index + 1;'}, '240': {
+    line: 5, text: '    while (value[index] != 0) {'}, '244': {line: 0, text:
+      <generated>}, '248': {line: 0, text: <generated>}, '252': {line: 0, text:
+      <generated>}, '256': {line: 0, text: <generated>}, '260': {line: 0, text:
+      <generated>}, '264': {line: 0, text: <generated>}, '268': {line: 0, text:
+      <generated>}, '272': {line: 0, text: <generated>}, '276': {line: 0, text:
+      <generated>}}
 listing: |-
   vector_start:
   0 - 80000004 - JMP start

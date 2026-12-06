@@ -106,7 +106,7 @@ class DataPath:
         self.instruction_memory = code
 
     def read_register(self, number: int) -> int:
-        """"Читает регистр первого или второго порта RF."""
+        """Читает регистр первого или второго порта RF."""
         return 0 if number == Register.ZERO else self.registers[number]
 
     def _write_register(self, number: int, value: int) -> None:

@@ -118,13 +118,215 @@ ast: |-
     char '!'
    out '1'
     char '\n'
-input: [[200, 1, "A"], [600, 1, "l"], [1000, 1, "i"], [1400, 1, "c"], [1800, 1, "e"], [2200, 1, "\n"]]
+input: [[200, 1, A], [600, 1, l], [1000, 1, i], [1400, 1, c], [1800, 1, e], [
+      2200, 1, "\n"]]
 vector_count: 2
-data_words: [87, 104, 97, 116, 32, 105, 115, 32, 121, 111, 117, 114, 32, 110, 97, 109, 101, 63, 10, 0, 0, 72, 101, 108, 108, 111, 44, 32, 0, 84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 120, 0, 0]
-instruction_memory_base64: CAAAgHwBAIAAALRDAAAAlFAAQET8/3dDAAB0SAAAdEQEAHRDjAAAhAABQEQAAEQlAEBAJABARRwBAEBBAEBUCAgABFQoAACAdABARPz/d0MAAHRIAAB0RAQAdEOMAACE+ABARPz/d0MAAHRIAAB0RAQAdEOMAACEIQBAQAEAQGgKAEBAAQBAaAAAAJD8/3dDAAD0S/z/d0MAALRLAAC0Q/z/d0P8/3dDAAB0SgAAREIAAEBA/P97SAAAZED8/3dDAAB0SPz/e0QEAEBBAEBFDAAAdEUEAHRDAEBUBAAARET8/3dDAAB0SAAAQEAAAHRFBAB0QwwAVFgAAEBABAEAgAEAQEBUAARUAABkQPz/d0MAAHRI/P97RAQAQEEAQEUMAAB0RQQAdEMAQFQEAABERAEAQGj8/3tE/P93QwAAdEgBAEBAAAB0RQQAdEMAQFQE/P97SLgAAIAAAEBAAAB0RgQAdEMAAHhDAAC0RwQAdEMAAPRHBAB0QwAAAIj8/3dDAAB0SPz/d0MAALRI/P93QwAA9Ej8/3dDAAA0Sfz/d0MAAHRJ/P93QwAAtEn8/3dDAAD0Sfz/d0MAADRK/P93QwAAdEr8/3dDAAC0Svz/d0MAAPRK/P93QwAANEv8/3dDAAC0S/z/d0MAAPRLAAC0Q/z/d0MBAEBk/P97SPz/e0T8/3dDAAB0SAoAQEAAAHRFBAB0QwwAVFQAAEBAJAIAgAEAQEBMAARU+ABARPz/d0MAAHRI/ABARAQAQEEAQEUMAAB0RQQAdEMAQFQE/P93QwAAdEgAAEBAAAB0RQQAdEMAAFRIAQBAQAABQEj4AgCA/ABARPz/d0MAAHRIHwBAQAAAdEUEAHRDDABUXAAAQECYAgCAAQBAQGAABFT4AEBE/P93QwAAdEj8AEBEBABAQQBARQwAAHRFBAB0QwBAVAT8/3dDAAB0SPz/e0QAAHRFBAB0QwAAVEj8AEBE/P93QwAAdEgBAEBAAAB0RQQAdEMAQFQE/ABASAAAeEMAAPRHBAB0QwAAtEcEAHRDAAA0RwQAdEMAAPRGBAB0QwAAtEYEAHRDAAB0RgQAdEMAADRGBAB0QwAA9EUEAHRDAAC0RQQAdEMAAHRFBAB0QwAANEUEAHRDAAD0RAQAdEMAALREBAB0QwAAdEQEAHRDAAAAjA==
-program_file_base64: AgAAAAgAAIB8AQCAAAC0QwAAAJRQAEBE/P93QwAAdEgAAHREBAB0Q4wAAIQAAUBEAABEJQBAQCQAQEUcAQBAQQBAVAgIAARUKAAAgHQAQET8/3dDAAB0SAAAdEQEAHRDjAAAhPgAQET8/3dDAAB0SAAAdEQEAHRDjAAAhCEAQEABAEBoCgBAQAEAQGgAAACQ/P93QwAA9Ev8/3dDAAC0SwAAtEP8/3dD/P93QwAAdEoAAERCAABAQPz/e0gAAGRA/P93QwAAdEj8/3tEBABAQQBARQwAAHRFBAB0QwBAVAQAAERE/P93QwAAdEgAAEBAAAB0RQQAdEMMAFRYAABAQAQBAIABAEBAVAAEVAAAZED8/3dDAAB0SPz/e0QEAEBBAEBFDAAAdEUEAHRDAEBUBAAAREQBAEBo/P97RPz/d0MAAHRIAQBAQAAAdEUEAHRDAEBUBPz/e0i4AACAAABAQAAAdEYEAHRDAAB4QwAAtEcEAHRDAAD0RwQAdEMAAACI/P93QwAAdEj8/3dDAAC0SPz/d0MAAPRI/P93QwAANEn8/3dDAAB0Sfz/d0MAALRJ/P93QwAA9En8/3dDAAA0Svz/d0MAAHRK/P93QwAAtEr8/3dDAAD0Svz/d0MAADRL/P93QwAAtEv8/3dDAAD0SwAAtEP8/3dDAQBAZPz/e0j8/3tE/P93QwAAdEgKAEBAAAB0RQQAdEMMAFRUAABAQCQCAIABAEBATAAEVPgAQET8/3dDAAB0SPwAQEQEAEBBAEBFDAAAdEUEAHRDAEBUBPz/d0MAAHRIAABAQAAAdEUEAHRDAABUSAEAQEAAAUBI+AIAgPwAQET8/3dDAAB0SB8AQEAAAHRFBAB0QwwAVFwAAEBAmAIAgAEAQEBgAARU+ABARPz/d0MAAHRI/ABARAQAQEEAQEUMAAB0RQQAdEMAQFQE/P93QwAAdEj8/3tEAAB0RQQAdEMAAFRI/ABARPz/d0MAAHRIAQBAQAAAdEUEAHRDAEBUBPwAQEgAAHhDAAD0RwQAdEMAALRHBAB0QwAANEcEAHRDAAD0RgQAdEMAALRGBAB0QwAAdEYEAHRDAAA0RgQAdEMAAPRFBAB0QwAAtEUEAHRDAAB0RQQAdEMAADRFBAB0QwAA9EQEAHRDAAC0RAQAdEMAAHREBAB0QwAAAIw=
-data_file_base64: VwAAAGgAAABhAAAAdAAAACAAAABpAAAAcwAAACAAAAB5AAAAbwAAAHUAAAByAAAAIAAAAG4AAABhAAAAbQAAAGUAAAA/AAAACgAAAAAAAAAAAAAASAAAAGUAAABsAAAAbAAAAG8AAAAsAAAAIAAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA=
-debug_map: {"0": {"line": 0, "text": "<generated>"}, "4": {"line": 0, "text": "<generated>"}, "8": {"line": 0, "text": "<generated>"}, "12": {"line": 0, "text": "<generated>"}, "16": {"line": 28, "text": "print_string(prompt);"}, "20": {"line": 28, "text": "print_string(prompt);"}, "24": {"line": 28, "text": "print_string(prompt);"}, "28": {"line": 28, "text": "print_string(prompt);"}, "32": {"line": 28, "text": "print_string(prompt);"}, "36": {"line": 28, "text": "print_string(prompt);"}, "40": {"line": 29, "text": "while (!done) {"}, "44": {"line": 29, "text": "while (!done) {"}, "48": {"line": 29, "text": "while (!done) {"}, "52": {"line": 29, "text": "while (!done) {"}, "56": {"line": 29, "text": "while (!done) {"}, "60": {"line": 29, "text": "while (!done) {"}, "64": {"line": 29, "text": "while (!done) {"}, "68": {"line": 29, "text": "while (!done) {"}, "72": {"line": 31, "text": "print_string(greeting);"}, "76": {"line": 31, "text": "print_string(greeting);"}, "80": {"line": 31, "text": "print_string(greeting);"}, "84": {"line": 31, "text": "print_string(greeting);"}, "88": {"line": 31, "text": "print_string(greeting);"}, "92": {"line": 31, "text": "print_string(greeting);"}, "96": {"line": 32, "text": "print_string(name);"}, "100": {"line": 32, "text": "print_string(name);"}, "104": {"line": 32, "text": "print_string(name);"}, "108": {"line": 32, "text": "print_string(name);"}, "112": {"line": 32, "text": "print_string(name);"}, "116": {"line": 32, "text": "print_string(name);"}, "120": {"line": 33, "text": "out(1, '!');"}, "124": {"line": 33, "text": "out(1, '!');"}, "128": {"line": 34, "text": "out(1, '\\n');"}, "132": {"line": 34, "text": "out(1, '\\n');"}, "136": {"line": 0, "text": "<generated>"}, "140": {"line": 0, "text": "<generated>"}, "144": {"line": 0, "text": "<generated>"}, "148": {"line": 0, "text": "<generated>"}, "152": {"line": 0, "text": "<generated>"}, "156": {"line": 0, "text": "<generated>"}, "160": {"line": 0, "text": "<generated>"}, "164": {"line": 0, "text": "<generated>"}, "168": {"line": 0, "text": "<generated>"}, "172": {"line": 0, "text": "<generated>"}, "176": {"line": 8, "text": "    var index = 0;"}, "180": {"line": 8, "text": "    var index = 0;"}, "184": {"line": 9, "text": "    while (value[index] != 0) {"}, "188": {"line": 9, "text": "    while (value[index] != 0) {"}, "192": {"line": 9, "text": "    while (value[index] != 0) {"}, "196": {"line": 9, "text": "    while (value[index] != 0) {"}, "200": {"line": 9, "text": "    while (value[index] != 0) {"}, "204": {"line": 9, "text": "    while (value[index] != 0) {"}, "208": {"line": 9, "text": "    while (value[index] != 0) {"}, "212": {"line": 9, "text": "    while (value[index] != 0) {"}, "216": {"line": 9, "text": "    while (value[index] != 0) {"}, "220": {"line": 9, "text": "    while (value[index] != 0) {"}, "224": {"line": 9, "text": "    while (value[index] != 0) {"}, "228": {"line": 9, "text": "    while (value[index] != 0) {"}, "232": {"line": 9, "text": "    while (value[index] != 0) {"}, "236": {"line": 9, "text": "    while (value[index] != 0) {"}, "240": {"line": 9, "text": "    while (value[index] != 0) {"}, "244": {"line": 9, "text": "    while (value[index] != 0) {"}, "248": {"line": 9, "text": "    while (value[index] != 0) {"}, "252": {"line": 9, "text": "    while (value[index] != 0) {"}, "256": {"line": 9, "text": "    while (value[index] != 0) {"}, "260": {"line": 9, "text": "    while (value[index] != 0) {"}, "264": {"line": 10, "text": "        out(1, value[index]);"}, "268": {"line": 10, "text": "        out(1, value[index]);"}, "272": {"line": 10, "text": "        out(1, value[index]);"}, "276": {"line": 10, "text": "        out(1, value[index]);"}, "280": {"line": 10, "text": "        out(1, value[index]);"}, "284": {"line": 10, "text": "        out(1, value[index]);"}, "288": {"line": 10, "text": "        out(1, value[index]);"}, "292": {"line": 10, "text": "        out(1, value[index]);"}, "296": {"line": 10, "text": "        out(1, value[index]);"}, "300": {"line": 10, "text": "        out(1, value[index]);"}, "304": {"line": 10, "text": "        out(1, value[index]);"}, "308": {"line": 11, "text": "        index = index + 1;"}, "312": {"line": 11, "text": "        index = index + 1;"}, "316": {"line": 11, "text": "        index = index + 1;"}, "320": {"line": 11, "text": "        index = index + 1;"}, "324": {"line": 11, "text": "        index = index + 1;"}, "328": {"line": 11, "text": "        index = index + 1;"}, "332": {"line": 11, "text": "        index = index + 1;"}, "336": {"line": 11, "text": "        index = index + 1;"}, "340": {"line": 9, "text": "    while (value[index] != 0) {"}, "344": {"line": 0, "text": "<generated>"}, "348": {"line": 0, "text": "<generated>"}, "352": {"line": 0, "text": "<generated>"}, "356": {"line": 0, "text": "<generated>"}, "360": {"line": 0, "text": "<generated>"}, "364": {"line": 0, "text": "<generated>"}, "368": {"line": 0, "text": "<generated>"}, "372": {"line": 0, "text": "<generated>"}, "376": {"line": 0, "text": "<generated>"}, "380": {"line": 0, "text": "<generated>"}, "384": {"line": 0, "text": "<generated>"}, "388": {"line": 0, "text": "<generated>"}, "392": {"line": 0, "text": "<generated>"}, "396": {"line": 0, "text": "<generated>"}, "400": {"line": 0, "text": "<generated>"}, "404": {"line": 0, "text": "<generated>"}, "408": {"line": 0, "text": "<generated>"}, "412": {"line": 0, "text": "<generated>"}, "416": {"line": 0, "text": "<generated>"}, "420": {"line": 0, "text": "<generated>"}, "424": {"line": 0, "text": "<generated>"}, "428": {"line": 0, "text": "<generated>"}, "432": {"line": 0, "text": "<generated>"}, "436": {"line": 0, "text": "<generated>"}, "440": {"line": 0, "text": "<generated>"}, "444": {"line": 0, "text": "<generated>"}, "448": {"line": 0, "text": "<generated>"}, "452": {"line": 0, "text": "<generated>"}, "456": {"line": 0, "text": "<generated>"}, "460": {"line": 0, "text": "<generated>"}, "464": {"line": 0, "text": "<generated>"}, "468": {"line": 0, "text": "<generated>"}, "472": {"line": 0, "text": "<generated>"}, "476": {"line": 0, "text": "<generated>"}, "480": {"line": 0, "text": "<generated>"}, "484": {"line": 0, "text": "<generated>"}, "488": {"line": 0, "text": "<generated>"}, "492": {"line": 0, "text": "<generated>"}, "496": {"line": 0, "text": "<generated>"}, "500": {"line": 16, "text": "    var char = in(1);"}, "504": {"line": 16, "text": "    var char = in(1);"}, "508": {"line": 17, "text": "    if (char == '\\n') {"}, "512": {"line": 17, "text": "    if (char == '\\n') {"}, "516": {"line": 17, "text": "    if (char == '\\n') {"}, "520": {"line": 17, "text": "    if (char == '\\n') {"}, "524": {"line": 17, "text": "    if (char == '\\n') {"}, "528": {"line": 17, "text": "    if (char == '\\n') {"}, "532": {"line": 17, "text": "    if (char == '\\n') {"}, "536": {"line": 17, "text": "    if (char == '\\n') {"}, "540": {"line": 17, "text": "    if (char == '\\n') {"}, "544": {"line": 17, "text": "    if (char == '\\n') {"}, "548": {"line": 17, "text": "    if (char == '\\n') {"}, "552": {"line": 18, "text": "        name[length] = 0;"}, "556": {"line": 18, "text": "        name[length] = 0;"}, "560": {"line": 18, "text": "        name[length] = 0;"}, "564": {"line": 18, "text": "        name[length] = 0;"}, "568": {"line": 18, "text": "        name[length] = 0;"}, "572": {"line": 18, "text": "        name[length] = 0;"}, "576": {"line": 18, "text": "        name[length] = 0;"}, "580": {"line": 18, "text": "        name[length] = 0;"}, "584": {"line": 18, "text": "        name[length] = 0;"}, "588": {"line": 18, "text": "        name[length] = 0;"}, "592": {"line": 18, "text": "        name[length] = 0;"}, "596": {"line": 18, "text": "        name[length] = 0;"}, "600": {"line": 18, "text": "        name[length] = 0;"}, "604": {"line": 18, "text": "        name[length] = 0;"}, "608": {"line": 18, "text": "        name[length] = 0;"}, "612": {"line": 19, "text": "        done = 1;"}, "616": {"line": 19, "text": "        done = 1;"}, "620": {"line": 17, "text": "    if (char == '\\n') {"}, "624": {"line": 21, "text": "        if (length < 31) {"}, "628": {"line": 21, "text": "        if (length < 31) {"}, "632": {"line": 21, "text": "        if (length < 31) {"}, "636": {"line": 21, "text": "        if (length < 31) {"}, "640": {"line": 21, "text": "        if (length < 31) {"}, "644": {"line": 21, "text": "        if (length < 31) {"}, "648": {"line": 21, "text": "        if (length < 31) {"}, "652": {"line": 21, "text": "        if (length < 31) {"}, "656": {"line": 21, "text": "        if (length < 31) {"}, "660": {"line": 21, "text": "        if (length < 31) {"}, "664": {"line": 21, "text": "        if (length < 31) {"}, "668": {"line": 22, "text": "            name[length] = char;"}, "672": {"line": 22, "text": "            name[length] = char;"}, "676": {"line": 22, "text": "            name[length] = char;"}, "680": {"line": 22, "text": "            name[length] = char;"}, "684": {"line": 22, "text": "            name[length] = char;"}, "688": {"line": 22, "text": "            name[length] = char;"}, "692": {"line": 22, "text": "            name[length] = char;"}, "696": {"line": 22, "text": "            name[length] = char;"}, "700": {"line": 22, "text": "            name[length] = char;"}, "704": {"line": 22, "text": "            name[length] = char;"}, "708": {"line": 22, "text": "            name[length] = char;"}, "712": {"line": 22, "text": "            name[length] = char;"}, "716": {"line": 22, "text": "            name[length] = char;"}, "720": {"line": 22, "text": "            name[length] = char;"}, "724": {"line": 22, "text": "            name[length] = char;"}, "728": {"line": 23, "text": "            length = length + 1;"}, "732": {"line": 23, "text": "            length = length + 1;"}, "736": {"line": 23, "text": "            length = length + 1;"}, "740": {"line": 23, "text": "            length = length + 1;"}, "744": {"line": 23, "text": "            length = length + 1;"}, "748": {"line": 23, "text": "            length = length + 1;"}, "752": {"line": 23, "text": "            length = length + 1;"}, "756": {"line": 23, "text": "            length = length + 1;"}, "760": {"line": 0, "text": "<generated>"}, "764": {"line": 0, "text": "<generated>"}, "768": {"line": 0, "text": "<generated>"}, "772": {"line": 0, "text": "<generated>"}, "776": {"line": 0, "text": "<generated>"}, "780": {"line": 0, "text": "<generated>"}, "784": {"line": 0, "text": "<generated>"}, "788": {"line": 0, "text": "<generated>"}, "792": {"line": 0, "text": "<generated>"}, "796": {"line": 0, "text": "<generated>"}, "800": {"line": 0, "text": "<generated>"}, "804": {"line": 0, "text": "<generated>"}, "808": {"line": 0, "text": "<generated>"}, "812": {"line": 0, "text": "<generated>"}, "816": {"line": 0, "text": "<generated>"}, "820": {"line": 0, "text": "<generated>"}, "824": {"line": 0, "text": "<generated>"}, "828": {"line": 0, "text": "<generated>"}, "832": {"line": 0, "text": "<generated>"}, "836": {"line": 0, "text": "<generated>"}, "840": {"line": 0, "text": "<generated>"}, "844": {"line": 0, "text": "<generated>"}, "848": {"line": 0, "text": "<generated>"}, "852": {"line": 0, "text": "<generated>"}, "856": {"line": 0, "text": "<generated>"}, "860": {"line": 0, "text": "<generated>"}, "864": {"line": 0, "text": "<generated>"}, "868": {"line": 0, "text": "<generated>"}, "872": {"line": 0, "text": "<generated>"}, "876": {"line": 0, "text": "<generated>"}}
+data_words:
+- 87
+- 104
+- 97
+- 116
+- 32
+- 105
+- 115
+- 32
+- 121
+- 111
+- 117
+- 114
+- 32
+- 110
+- 97
+- 109
+- 101
+- 63
+- 10
+- 0
+- 0
+- 72
+- 101
+- 108
+- 108
+- 111
+- 44
+- 32
+- 0
+- 84
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 120
+- 0
+- 0
+instruction_memory_base64:
+  CAAAgHwBAIAAALRDAAAAlFAAQET8/3dDAAB0SAAAdEQEAHRDjAAAhAABQEQAAEQlAEBAJABARRwBAEBBAEBUCAgABFQoAACAdABARPz/d0MAAHRIAAB0RAQAdEOMAACE+ABARPz/d0MAAHRIAAB0RAQAdEOMAACEIQBAQAEAQGgKAEBAAQBAaAAAAJD8/3dDAAD0S/z/d0MAALRLAAC0Q/z/d0P8/3dDAAB0SgAAREIAAEBA/P97SAAAZED8/3dDAAB0SPz/e0QEAEBBAEBFDAAAdEUEAHRDAEBUBAAARET8/3dDAAB0SAAAQEAAAHRFBAB0QwwAVFgAAEBABAEAgAEAQEBUAARUAABkQPz/d0MAAHRI/P97RAQAQEEAQEUMAAB0RQQAdEMAQFQEAABERAEAQGj8/3tE/P93QwAAdEgBAEBAAAB0RQQAdEMAQFQE/P97SLgAAIAAAEBAAAB0RgQAdEMAAHhDAAC0RwQAdEMAAPRHBAB0QwAAAIj8/3dDAAB0SPz/d0MAALRI/P93QwAA9Ej8/3dDAAA0Sfz/d0MAAHRJ/P93QwAAtEn8/3dDAAD0Sfz/d0MAADRK/P93QwAAdEr8/3dDAAC0Svz/d0MAAPRK/P93QwAANEv8/3dDAAC0S/z/d0MAAPRLAAC0Q/z/d0MBAEBk/P97SPz/e0T8/3dDAAB0SAoAQEAAAHRFBAB0QwwAVFQAAEBAJAIAgAEAQEBMAARU+ABARPz/d0MAAHRI/ABARAQAQEEAQEUMAAB0RQQAdEMAQFQE/P93QwAAdEgAAEBAAAB0RQQAdEMAAFRIAQBAQAABQEj4AgCA/ABARPz/d0MAAHRIHwBAQAAAdEUEAHRDDABUXAAAQECYAgCAAQBAQGAABFT4AEBE/P93QwAAdEj8AEBEBABAQQBARQwAAHRFBAB0QwBAVAT8/3dDAAB0SPz/e0QAAHRFBAB0QwAAVEj8AEBE/P93QwAAdEgBAEBAAAB0RQQAdEMAQFQE/ABASAAAeEMAAPRHBAB0QwAAtEcEAHRDAAA0RwQAdEMAAPRGBAB0QwAAtEYEAHRDAAB0RgQAdEMAADRGBAB0QwAA9EUEAHRDAAC0RQQAdEMAAHRFBAB0QwAANEUEAHRDAAD0RAQAdEMAALREBAB0QwAAdEQEAHRDAAAAjA==
+program_file_base64:
+  AgAAAAgAAIB8AQCAAAC0QwAAAJRQAEBE/P93QwAAdEgAAHREBAB0Q4wAAIQAAUBEAABEJQBAQCQAQEUcAQBAQQBAVAgIAARUKAAAgHQAQET8/3dDAAB0SAAAdEQEAHRDjAAAhPgAQET8/3dDAAB0SAAAdEQEAHRDjAAAhCEAQEABAEBoCgBAQAEAQGgAAACQ/P93QwAA9Ev8/3dDAAC0SwAAtEP8/3dD/P93QwAAdEoAAERCAABAQPz/e0gAAGRA/P93QwAAdEj8/3tEBABAQQBARQwAAHRFBAB0QwBAVAQAAERE/P93QwAAdEgAAEBAAAB0RQQAdEMMAFRYAABAQAQBAIABAEBAVAAEVAAAZED8/3dDAAB0SPz/e0QEAEBBAEBFDAAAdEUEAHRDAEBUBAAAREQBAEBo/P97RPz/d0MAAHRIAQBAQAAAdEUEAHRDAEBUBPz/e0i4AACAAABAQAAAdEYEAHRDAAB4QwAAtEcEAHRDAAD0RwQAdEMAAACI/P93QwAAdEj8/3dDAAC0SPz/d0MAAPRI/P93QwAANEn8/3dDAAB0Sfz/d0MAALRJ/P93QwAA9En8/3dDAAA0Svz/d0MAAHRK/P93QwAAtEr8/3dDAAD0Svz/d0MAADRL/P93QwAAtEv8/3dDAAD0SwAAtEP8/3dDAQBAZPz/e0j8/3tE/P93QwAAdEgKAEBAAAB0RQQAdEMMAFRUAABAQCQCAIABAEBATAAEVPgAQET8/3dDAAB0SPwAQEQEAEBBAEBFDAAAdEUEAHRDAEBUBPz/d0MAAHRIAABAQAAAdEUEAHRDAABUSAEAQEAAAUBI+AIAgPwAQET8/3dDAAB0SB8AQEAAAHRFBAB0QwwAVFwAAEBAmAIAgAEAQEBgAARU+ABARPz/d0MAAHRI/ABARAQAQEEAQEUMAAB0RQQAdEMAQFQE/P93QwAAdEj8/3tEAAB0RQQAdEMAAFRI/ABARPz/d0MAAHRIAQBAQAAAdEUEAHRDAEBUBPwAQEgAAHhDAAD0RwQAdEMAALRHBAB0QwAANEcEAHRDAAD0RgQAdEMAALRGBAB0QwAAdEYEAHRDAAA0RgQAdEMAAPRFBAB0QwAAtEUEAHRDAAB0RQQAdEMAADRFBAB0QwAA9EQEAHRDAAC0RAQAdEMAAHREBAB0QwAAAIw=
+data_file_base64:
+  VwAAAGgAAABhAAAAdAAAACAAAABpAAAAcwAAACAAAAB5AAAAbwAAAHUAAAByAAAAIAAAAG4AAABhAAAAbQAAAGUAAAA/AAAACgAAAAAAAAAAAAAASAAAAGUAAABsAAAAbAAAAG8AAAAsAAAAIAAAAAAAAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA=
+debug_map: {'0': {line: 0, text: <generated>}, '4': {line: 0, text: <generated>},
+  '8': {line: 0, text: <generated>}, '12': {line: 0, text: <generated>}, '16': {
+      line: 28, text: print_string(prompt);}, '20': {line: 28, text:
+      print_string(prompt);}, '24': {line: 28, text: print_string(prompt);}, '28': {
+    line: 28, text: print_string(prompt);}, '32': {line: 28, text:
+      print_string(prompt);}, '36': {line: 28, text: print_string(prompt);}, '40': {
+    line: 29, text: 'while (!done) {'}, '44': {line: 29, text: 'while (!done) {'},
+  '48': {line: 29, text: 'while (!done) {'}, '52': {line: 29, text: 'while (!done)
+      {'}, '56': {line: 29, text: 'while (!done) {'}, '60': {line: 29, text: 'while
+      (!done) {'}, '64': {line: 29, text: 'while (!done) {'}, '68': {line: 29,
+      text: 'while (!done) {'}, '72': {line: 31, text: print_string(greeting);}, '76': {
+    line: 31, text: print_string(greeting);}, '80': {line: 31, text:
+      print_string(greeting);}, '84': {line: 31, text: print_string(greeting);}, '88': {
+    line: 31, text: print_string(greeting);}, '92': {line: 31, text:
+      print_string(greeting);}, '96': {line: 32, text: print_string(name);}, '100': {
+    line: 32, text: print_string(name);}, '104': {line: 32, text:
+      print_string(name);}, '108': {line: 32, text: print_string(name);}, '112': {
+    line: 32, text: print_string(name);}, '116': {line: 32, text:
+      print_string(name);}, '120': {line: 33, text: "out(1, '!');"}, '124': {
+      line: 33, text: "out(1, '!');"}, '128': {line: 34, text: "out(1, '\\n');"},
+  '132': {line: 34, text: "out(1, '\\n');"}, '136': {line: 0, text: <generated>},
+  '140': {line: 0, text: <generated>}, '144': {line: 0, text: <generated>}, '148': {
+    line: 0, text: <generated>}, '152': {line: 0, text: <generated>}, '156': {
+      line: 0, text: <generated>}, '160': {line: 0, text: <generated>}, '164': {
+      line: 0, text: <generated>}, '168': {line: 0, text: <generated>}, '172': {
+      line: 0, text: <generated>}, '176': {line: 8, text: '    var index = 0;'}, '180': {
+    line: 8, text: '    var index = 0;'}, '184': {line: 9, text: '    while (value[index]
+      != 0) {'}, '188': {line: 9, text: '    while (value[index] != 0) {'}, '192': {
+    line: 9, text: '    while (value[index] != 0) {'}, '196': {line: 9, text: '    while
+      (value[index] != 0) {'}, '200': {line: 9, text: '    while (value[index] !=
+      0) {'}, '204': {line: 9, text: '    while (value[index] != 0) {'}, '208': {
+    line: 9, text: '    while (value[index] != 0) {'}, '212': {line: 9, text: '    while
+      (value[index] != 0) {'}, '216': {line: 9, text: '    while (value[index] !=
+      0) {'}, '220': {line: 9, text: '    while (value[index] != 0) {'}, '224': {
+    line: 9, text: '    while (value[index] != 0) {'}, '228': {line: 9, text: '    while
+      (value[index] != 0) {'}, '232': {line: 9, text: '    while (value[index] !=
+      0) {'}, '236': {line: 9, text: '    while (value[index] != 0) {'}, '240': {
+    line: 9, text: '    while (value[index] != 0) {'}, '244': {line: 9, text: '    while
+      (value[index] != 0) {'}, '248': {line: 9, text: '    while (value[index] !=
+      0) {'}, '252': {line: 9, text: '    while (value[index] != 0) {'}, '256': {
+    line: 9, text: '    while (value[index] != 0) {'}, '260': {line: 9, text: '    while
+      (value[index] != 0) {'}, '264': {line: 10, text: '        out(1, value[index]);'},
+  '268': {line: 10, text: '        out(1, value[index]);'}, '272': {line: 10,
+      text: '        out(1, value[index]);'}, '276': {line: 10, text: '        out(1,
+      value[index]);'}, '280': {line: 10, text: '        out(1, value[index]);'},
+  '284': {line: 10, text: '        out(1, value[index]);'}, '288': {line: 10,
+      text: '        out(1, value[index]);'}, '292': {line: 10, text: '        out(1,
+      value[index]);'}, '296': {line: 10, text: '        out(1, value[index]);'},
+  '300': {line: 10, text: '        out(1, value[index]);'}, '304': {line: 10,
+      text: '        out(1, value[index]);'}, '308': {line: 11, text: '        index
+      = index + 1;'}, '312': {line: 11, text: '        index = index + 1;'}, '316': {
+    line: 11, text: '        index = index + 1;'}, '320': {line: 11, text: '        index
+      = index + 1;'}, '324': {line: 11, text: '        index = index + 1;'}, '328': {
+    line: 11, text: '        index = index + 1;'}, '332': {line: 11, text: '        index
+      = index + 1;'}, '336': {line: 11, text: '        index = index + 1;'}, '340': {
+    line: 9, text: '    while (value[index] != 0) {'}, '344': {line: 0, text:
+      <generated>}, '348': {line: 0, text: <generated>}, '352': {line: 0, text:
+      <generated>}, '356': {line: 0, text: <generated>}, '360': {line: 0, text:
+      <generated>}, '364': {line: 0, text: <generated>}, '368': {line: 0, text:
+      <generated>}, '372': {line: 0, text: <generated>}, '376': {line: 0, text:
+      <generated>}, '380': {line: 0, text: <generated>}, '384': {line: 0, text:
+      <generated>}, '388': {line: 0, text: <generated>}, '392': {line: 0, text:
+      <generated>}, '396': {line: 0, text: <generated>}, '400': {line: 0, text:
+      <generated>}, '404': {line: 0, text: <generated>}, '408': {line: 0, text:
+      <generated>}, '412': {line: 0, text: <generated>}, '416': {line: 0, text:
+      <generated>}, '420': {line: 0, text: <generated>}, '424': {line: 0, text:
+      <generated>}, '428': {line: 0, text: <generated>}, '432': {line: 0, text:
+      <generated>}, '436': {line: 0, text: <generated>}, '440': {line: 0, text:
+      <generated>}, '444': {line: 0, text: <generated>}, '448': {line: 0, text:
+      <generated>}, '452': {line: 0, text: <generated>}, '456': {line: 0, text:
+      <generated>}, '460': {line: 0, text: <generated>}, '464': {line: 0, text:
+      <generated>}, '468': {line: 0, text: <generated>}, '472': {line: 0, text:
+      <generated>}, '476': {line: 0, text: <generated>}, '480': {line: 0, text:
+      <generated>}, '484': {line: 0, text: <generated>}, '488': {line: 0, text:
+      <generated>}, '492': {line: 0, text: <generated>}, '496': {line: 0, text:
+      <generated>}, '500': {line: 16, text: '    var char = in(1);'}, '504': {
+      line: 16, text: '    var char = in(1);'}, '508': {line: 17, text: "    if (char
+      == '\\n') {"}, '512': {line: 17, text: "    if (char == '\\n') {"}, '516': {
+    line: 17, text: "    if (char == '\\n') {"}, '520': {line: 17, text: "    if (char
+      == '\\n') {"}, '524': {line: 17, text: "    if (char == '\\n') {"}, '528': {
+    line: 17, text: "    if (char == '\\n') {"}, '532': {line: 17, text: "    if (char
+      == '\\n') {"}, '536': {line: 17, text: "    if (char == '\\n') {"}, '540': {
+    line: 17, text: "    if (char == '\\n') {"}, '544': {line: 17, text: "    if (char
+      == '\\n') {"}, '548': {line: 17, text: "    if (char == '\\n') {"}, '552': {
+    line: 18, text: '        name[length] = 0;'}, '556': {line: 18, text: '        name[length]
+      = 0;'}, '560': {line: 18, text: '        name[length] = 0;'}, '564': {line:
+      18, text: '        name[length] = 0;'}, '568': {line: 18, text: '        name[length]
+      = 0;'}, '572': {line: 18, text: '        name[length] = 0;'}, '576': {line:
+      18, text: '        name[length] = 0;'}, '580': {line: 18, text: '        name[length]
+      = 0;'}, '584': {line: 18, text: '        name[length] = 0;'}, '588': {line:
+      18, text: '        name[length] = 0;'}, '592': {line: 18, text: '        name[length]
+      = 0;'}, '596': {line: 18, text: '        name[length] = 0;'}, '600': {line:
+      18, text: '        name[length] = 0;'}, '604': {line: 18, text: '        name[length]
+      = 0;'}, '608': {line: 18, text: '        name[length] = 0;'}, '612': {line:
+      19, text: '        done = 1;'}, '616': {line: 19, text: '        done = 1;'},
+  '620': {line: 17, text: "    if (char == '\\n') {"}, '624': {line: 21, text: '        if
+      (length < 31) {'}, '628': {line: 21, text: '        if (length < 31) {'}, '632': {
+    line: 21, text: '        if (length < 31) {'}, '636': {line: 21, text: '        if
+      (length < 31) {'}, '640': {line: 21, text: '        if (length < 31) {'}, '644': {
+    line: 21, text: '        if (length < 31) {'}, '648': {line: 21, text: '        if
+      (length < 31) {'}, '652': {line: 21, text: '        if (length < 31) {'}, '656': {
+    line: 21, text: '        if (length < 31) {'}, '660': {line: 21, text: '        if
+      (length < 31) {'}, '664': {line: 21, text: '        if (length < 31) {'}, '668': {
+    line: 22, text: '            name[length] = char;'}, '672': {line: 22, text: '            name[length]
+      = char;'}, '676': {line: 22, text: '            name[length] = char;'}, '680': {
+    line: 22, text: '            name[length] = char;'}, '684': {line: 22, text: '            name[length]
+      = char;'}, '688': {line: 22, text: '            name[length] = char;'}, '692': {
+    line: 22, text: '            name[length] = char;'}, '696': {line: 22, text: '            name[length]
+      = char;'}, '700': {line: 22, text: '            name[length] = char;'}, '704': {
+    line: 22, text: '            name[length] = char;'}, '708': {line: 22, text: '            name[length]
+      = char;'}, '712': {line: 22, text: '            name[length] = char;'}, '716': {
+    line: 22, text: '            name[length] = char;'}, '720': {line: 22, text: '            name[length]
+      = char;'}, '724': {line: 22, text: '            name[length] = char;'}, '728': {
+    line: 23, text: '            length = length + 1;'}, '732': {line: 23, text: '            length
+      = length + 1;'}, '736': {line: 23, text: '            length = length + 1;'},
+  '740': {line: 23, text: '            length = length + 1;'}, '744': {line: 23,
+      text: '            length = length + 1;'}, '748': {line: 23, text: '            length
+      = length + 1;'}, '752': {line: 23, text: '            length = length + 1;'},
+  '756': {line: 23, text: '            length = length + 1;'}, '760': {line: 0,
+      text: <generated>}, '764': {line: 0, text: <generated>}, '768': {line: 0,
+      text: <generated>}, '772': {line: 0, text: <generated>}, '776': {line: 0,
+      text: <generated>}, '780': {line: 0, text: <generated>}, '784': {line: 0,
+      text: <generated>}, '788': {line: 0, text: <generated>}, '792': {line: 0,
+      text: <generated>}, '796': {line: 0, text: <generated>}, '800': {line: 0,
+      text: <generated>}, '804': {line: 0, text: <generated>}, '808': {line: 0,
+      text: <generated>}, '812': {line: 0, text: <generated>}, '816': {line: 0,
+      text: <generated>}, '820': {line: 0, text: <generated>}, '824': {line: 0,
+      text: <generated>}, '828': {line: 0, text: <generated>}, '832': {line: 0,
+      text: <generated>}, '836': {line: 0, text: <generated>}, '840': {line: 0,
+      text: <generated>}, '844': {line: 0, text: <generated>}, '848': {line: 0,
+      text: <generated>}, '852': {line: 0, text: <generated>}, '856': {line: 0,
+      text: <generated>}, '860': {line: 0, text: <generated>}, '864': {line: 0,
+      text: <generated>}, '868': {line: 0, text: <generated>}, '872': {line: 0,
+      text: <generated>}, '876': {line: 0, text: <generated>}}
 listing: |-
   vector_start:
   0 - 80000008 - JMP start
