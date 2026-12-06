@@ -22,22 +22,25 @@ def test_division_and_modulo_by_zero() -> None:
 @pytest.mark.parametrize("address", [2, 4096])
 def test_invalid_memory_address(address: int) -> None:
     data_path = DataPath([], set())
+    data_path.alu_out = address
     with pytest.raises(ValueError):
-        data_path.read_memory(address)
+        data_path.signal_mem_read()
 
 
 def test_empty_and_unknown_input_port() -> None:
     data_path = DataPath([], {1})
     with pytest.raises(ValueError, match="empty input port"):
-        data_path.read_port(1)
+        data_path.signal_in_read(1)
     with pytest.raises(ValueError, match="unknown input port"):
-        data_path.read_port(2)
+        data_path.signal_in_read(2)
 
 
 def test_non_ascii_output() -> None:
     data_path = DataPath([], set())
+    data_path.registers[1] = 255
+    fields = {"rd": 1, "rs1": 0, "rs2": 0}
     with pytest.raises(ValueError, match="non-ASCII"):
-        data_path.write_port(1, 255)
+        data_path.signal_out_write(1, fields)
 
 
 def test_tick_limit() -> None:
@@ -70,6 +73,6 @@ def test_input_overrun_keeps_old_byte(caplog: pytest.LogCaptureFixture) -> None:
     data_path = DataPath([], {1})
     data_path.receive(1, "A", 1)
     data_path.receive(1, "B", 2)
-    data_path.read_port(1)
+    data_path.signal_in_read(1)
     assert data_path.input_data == ord("A")
     assert "INPUT_OVERRUN" in caplog.text
